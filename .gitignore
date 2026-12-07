@@ -1,0 +1,19 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+TestResults/
+
+# Local SQLite DB
+*.db
+*.db-shm
+*.db-wal
+
+# Environment & Secrets
+appsettings.Local.json
+.env

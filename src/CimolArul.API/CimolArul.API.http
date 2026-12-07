@@ -1,0 +1,51 @@
+@CimolArul_HostAddress = http://localhost:5150
+
+### 1. Login Karyawan (FR-01)
+POST {{CimolArul_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "karyawan",
+  "password": "karyawan123"
+}
+
+### 2. Lihat Persediaan Varian Cimol (FR-08)
+GET {{CimolArul_HostAddress}}/api/inventory
+Accept: application/json
+
+### 3. Catat Pesanan Baru (FR-02, FR-03, FR-04) -> otomatis dapat Nomor Antrean A-001 & stok berkurang
+POST {{CimolArul_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "recordedBy": "karyawan",
+  "notes": "Pedas sedang, daun jeruk banyak",
+  "items": [
+    { "menuVariantId": 1, "quantity": 2 },
+    { "menuVariantId": 2, "quantity": 1 }
+  ]
+}
+
+### 4. Lihat Daftar Antrean Pesanan (FR-05)
+GET {{CimolArul_HostAddress}}/api/orders/queue
+Accept: application/json
+
+### 5. Ubah Status: Menunggu -> Diproses (FR-06, BR-07)
+POST {{CimolArul_HostAddress}}/api/orders/1/process
+
+### 6. Ubah Status: Diproses -> Selesai (FR-06, BR-07)
+POST {{CimolArul_HostAddress}}/api/orders/1/complete
+
+### 7. Koreksi Stok Fisik (FR-08)
+POST {{CimolArul_HostAddress}}/api/inventory/1/correct-stock
+Content-Type: application/json
+
+{
+  "physicalQuantity": 45,
+  "recordedBy": "karyawan",
+  "reason": "Hasil penghitungan fisik sore hari"
+}
+
+### 8. Dashboard Owner Hari Ini (FR-09)
+GET {{CimolArul_HostAddress}}/api/dashboard/today
+Accept: application/json
