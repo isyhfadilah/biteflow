@@ -15,6 +15,7 @@ const listEl = document.getElementById("queue-list");
 async function loadQueue() {
   try {
     orders = await apiFetch("/api/orders/queue");
+    renderStats();
     renderFilters();
     renderList();
   } catch (err) {
@@ -22,14 +23,30 @@ async function loadQueue() {
   }
 }
 
+function renderStats() {
+  document.getElementById("queue-stat-waiting").textContent =
+    String(orders.filter((o) => o.status === "Menunggu").length);
+  document.getElementById("queue-stat-processing").textContent =
+    String(orders.filter((o) => o.status === "Diproses").length);
+  document.getElementById("queue-stat-done").textContent =
+    String(orders.filter((o) => o.status === "Selesai").length);
+}
+
+function getActiveFilterStyle(filter) {
+  if (filter === "Diproses") return "bg-amber-500 text-white border-amber-500";
+  if (filter === "Selesai") return "bg-emerald-500 text-white border-emerald-500";
+  if (filter === "Dibatalkan") return "bg-rose-500 text-white border-rose-500";
+  return "bg-sky-500 text-white border-sky-500";
+}
+
 function renderFilters() {
   filtersEl.innerHTML = FILTERS.map((f) => {
     const count = f === "Semua" ? orders.length : orders.filter((o) => o.status === f).length;
     const cls =
       activeFilter === f
-        ? "bg-sky-500 text-white shadow-sm"
-        : "bg-white text-slate-600 border border-sky-100";
-    return `<button data-filter="${f}" class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 ${cls}">${f} (${count})</button>`;
+        ? getActiveFilterStyle(f)
+        : "bg-white text-slate-600 border-slate-200 hover:border-sky-200";
+    return `<button data-filter="${f}" class="px-3 py-1.5 rounded-full border text-xs font-medium shrink-0 transition ${cls}">${f} (${count})</button>`;
   }).join("");
 }
 
@@ -37,11 +54,11 @@ function renderList() {
   const list = activeFilter === "Semua" ? orders : orders.filter((o) => o.status === activeFilter);
   if (list.length === 0) {
     listEl.innerHTML = `
-      <div class="bg-white rounded-3xl border-2 border-sky-100 p-7 text-center flex flex-col items-center gap-2.5 shadow-sm">
-        ${Mascot({ type: "cup", sizeClass: "w-24 h-24" })}
-        <div class="font-display font-bold text-slate-700 text-base">Belum Ada Antrean</div>
-        <p class="text-xs text-slate-400 max-w-[230px]">Pesanan pada status <strong>${activeFilter}</strong> masih kosong. Yuk catat pesanan baru!</p>
-        <a href="/" class="mt-1 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold shadow-sm">+ Catat Pesanan</a>
+      <div class="surface-card rounded-2xl p-6 text-center flex flex-col items-center gap-2">
+        ${Mascot({ type: "cup", sizeClass: "w-20 h-20" })}
+        <div class="font-semibold text-slate-800 text-sm">Belum Ada Antrean</div>
+        <p class="text-xs text-slate-400 max-w-[230px]">Pesanan pada status <span class="text-slate-600 font-medium">${activeFilter}</span> masih kosong.</p>
+        <a href="/" class="mt-1 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold transition">+ Catat Pesanan</a>
       </div>`;
     return;
   }
@@ -82,6 +99,6 @@ listEl.addEventListener("click", async (e) => {
   }
 });
 
-mountTopBar(document.getElementById("topbar-root"), { subtitle: "Antrean Pesanan", onRefresh: loadQueue });
+mountTopBar(document.getElementById("topbar-root"), { subtitle: "Antrean Pesanan" });
 mountBottomNav(document.getElementById("bottomnav-root"), "antrean");
 loadQueue();

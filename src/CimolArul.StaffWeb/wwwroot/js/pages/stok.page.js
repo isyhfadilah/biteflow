@@ -1,6 +1,5 @@
 import { apiFetch, CURRENT_STAFF, formatTime } from "/js/api.js";
 import { showToast } from "/components/atoms/Toast.js";
-import { Badge } from "/components/atoms/Badge.js";
 import { Button } from "/components/atoms/Button.js";
 import { Mascot } from "/components/atoms/Mascot.js";
 import { mountTopBar } from "/components/organisms/TopBar.js";
@@ -47,21 +46,23 @@ async function loadInventory() {
     const lowStock = currentStock.availableGrams <= 2000;
 
     stockCardEl.innerHTML = `
-      <div class="surface-card rounded-2xl p-4 space-y-4">
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center shrink-0">
-              ${Mascot({ type: "cup", sizeClass: "w-10 h-10" })}
+      <div class="space-y-2.5">
+        <div class="hero-cup-card bg-gradient-to-r from-sky-500 to-sky-400 rounded-2xl p-4 text-white flex items-center justify-between gap-3">
+          <div class="relative z-10">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-sky-100 font-medium">${currentStock.materialName}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${lowStock ? "bg-rose-500 text-white" : "bg-amber-400 text-slate-900"}">
+                ${lowStock ? "Menipis" : "Aman"}
+              </span>
             </div>
-            <div>
-              <div class="text-xs font-medium text-slate-500">${currentStock.materialName}</div>
-              <div class="font-display text-2xl font-semibold text-slate-800 leading-tight tabular-nums">
-                ${currentStock.availableKilograms} kg
-              </div>
-              <div class="text-[11px] text-slate-400 tabular-nums">${currentStock.availableGrams.toLocaleString("id-ID")} gram tersisa</div>
+            <div class="font-display text-2xl font-semibold leading-tight mt-1 tabular-nums">
+              ${currentStock.availableKilograms} kg
             </div>
+            <div class="text-xs text-sky-50/90 tabular-nums">${currentStock.availableGrams.toLocaleString("id-ID")} gram tersisa</div>
           </div>
-          ${Badge({ label: lowStock ? "Menipis" : "Aman", variant: lowStock ? "rose" : "sky" })}
+          <div class="relative z-10 mascot-sticker p-1.5 shrink-0">
+            ${Mascot({ type: "cup", sizeClass: "w-12 h-12" })}
+          </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
@@ -75,9 +76,9 @@ async function loadInventory() {
       .map(
         (p) => `
           <div class="surface-card rounded-xl p-3 text-center">
-            <div class="text-[11px] text-slate-500">${p.name.replace("Cimol ", "")}</div>
-            <div class="font-display text-lg font-semibold text-sky-600 tabular-nums mt-0.5">${p.estimatedMaxPortions}</div>
-            <div class="text-[10px] text-slate-400">porsi (${p.doughGramsPerPortion}g)</div>
+            <div class="text-[11px] font-medium text-slate-500">${p.name.replace("Cimol ", "")}</div>
+            <div class="font-display text-lg font-semibold text-amber-600 tabular-nums mt-0.5">${p.estimatedMaxPortions}</div>
+            <div class="text-[10px] text-slate-400">porsi · ${p.doughGramsPerPortion}g</div>
           </div>
         `
       )
@@ -115,6 +116,6 @@ stockCardEl.addEventListener("click", (e) => {
   modal.open(currentStock, btn.dataset.action);
 });
 
-mountTopBar(document.getElementById("topbar-root"), { subtitle: "Persediaan Adonan", onRefresh: loadInventory });
+mountTopBar(document.getElementById("topbar-root"), { subtitle: "Persediaan Adonan" });
 mountBottomNav(document.getElementById("bottomnav-root"), "stok");
 loadInventory();

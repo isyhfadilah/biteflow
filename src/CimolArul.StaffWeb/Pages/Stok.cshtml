@@ -3,11 +3,14 @@
     ViewData["Title"] = "Persediaan";
 }
 
-<h2 class="font-semibold text-slate-800 text-sm mb-2.5 px-0.5">Stok Bahan Cimol Keseluruhan</h2>
+<!-- Kartu Utama Stok Adonan (BiteFlow) -->
 <div id="main-stock-card" class="mb-4"></div>
 
-<h3 class="font-semibold text-slate-800 text-sm mb-2.5 px-0.5">Estimasi Sisa per Ukuran Porsi</h3>
-<div id="portion-estimates" class="grid grid-cols-3 gap-2 mb-5"></div>
+<div class="flex items-center justify-between mb-2 px-0.5">
+  <h2 class="font-semibold text-slate-800 text-sm">Estimasi Sisa per Porsi</h2>
+  <span class="text-[11px] text-slate-400">Otomatis dari stok adonan</span>
+</div>
+<div id="portion-estimates" class="grid grid-cols-3 gap-2 mb-4"></div>
 
 <div class="surface-card rounded-2xl p-4">
   <h3 class="font-semibold text-slate-800 text-sm mb-2.5">Riwayat Pergerakan Stok</h3>
