@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="4" y="4" width="56" height="56" rx="16" fill="#2B90E8"/>
-  <!-- 3 clean flat golden cimol dots -->
-  <circle cx="22.5" cy="25" r="5.5" fill="#FBBF24"/>
-  <circle cx="41.5" cy="25" r="5.5" fill="#FBBF24"/>
-  <circle cx="32" cy="19.5" r="6.5" fill="#FCD34D"/>
-  <!-- 1 crisp minimalist white cup silhouette -->
-  <path d="M17 31H47L43.8 47.2C43.3 49.4 41.4 51 39.1 51H24.9C22.6 51 20.7 49.4 20.2 47.2L17 31Z" fill="#FFFFFF"/>
-</svg>
