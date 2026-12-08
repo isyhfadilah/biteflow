@@ -11,11 +11,6 @@ body {
   letter-spacing: -0.015em;
 }
 
-.font-brand {
-  font-family: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
-  letter-spacing: -0.03em;
-}
-
 .bg-sky-cloud {
   background-color: var(--bf-bg-outer);
 }
