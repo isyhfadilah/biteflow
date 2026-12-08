@@ -35,10 +35,11 @@ if (app.Environment.IsDevelopment())
     var dbContext = scope.ServiceProvider.GetRequiredService<CimolArulDbContext>();
     await DbSeeder.SeedAsync(dbContext);
 }
+else
+{
+    app.UseHttpsRedirection();
+}
 
-app.UseHttpsRedirection();
-app.UseDefaultFiles();
-app.UseStaticFiles();
 app.UseCors("FrontendPolicy");
 app.UseAuthorization();
 app.MapControllers();
