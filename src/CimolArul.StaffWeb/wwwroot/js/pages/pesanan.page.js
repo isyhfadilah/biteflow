@@ -61,7 +61,7 @@ function renderCollapsedRow(row, idx, portion, rowSubtotal) {
           <span class="px-1.5 py-0.5 rounded-md bg-sky-50 text-sky-700 font-semibold text-[11px]">#${idx + 1}</span>
           <span class="font-semibold text-slate-800">${row.quantity}x ${portionLabel}</span>
           <span class="text-slate-300">·</span>
-          <span class="${missingFlavor ? "text-rose-500" : "text-amber-700"} truncate">${flavorText}</span>
+          <span class="${missingFlavor ? "text-rose-500" : "text-slate-600"} truncate">${flavorText}</span>
         </div>
       </button>
       <div class="flex items-center gap-2 shrink-0">
@@ -94,8 +94,8 @@ function renderExpandedRow(row, idx, rowSubtotal) {
     .map((flavor) => {
       const active = row.flavors.includes(flavor);
       const cls = active
-        ? "bg-amber-500 text-white border-amber-500"
-        : "bg-white text-slate-600 border-slate-200 hover:border-amber-300";
+        ? "bg-slate-800 text-white border-slate-800"
+        : "bg-white text-slate-600 border-slate-200 hover:border-slate-400";
       return `
         <button type="button" data-action="flavor" data-row="${idx}" data-flavor="${flavor}"
                 class="px-3 py-1 rounded-full border text-xs font-medium transition ${cls}">

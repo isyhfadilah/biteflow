@@ -9,7 +9,7 @@ export function OrderCard({ order }) {
         `<li class="flex items-start justify-between gap-2 text-xs py-1 border-b border-slate-50 last:border-0">
           <div>
             <div class="text-slate-800 font-medium">${i.quantity}x ${i.variantName}</div>
-            <div class="text-[11px] text-amber-700 font-medium">Bumbu: ${i.flavorSummary}</div>
+            <div class="text-[11px] text-slate-500">Bumbu: ${i.flavorSummary}</div>
           </div>
           <span class="font-medium text-slate-700 tabular-nums shrink-0">${formatRupiah(i.subtotal)}</span>
         </li>`
@@ -40,7 +40,7 @@ export function OrderCard({ order }) {
         ${Badge({ label: order.status, variant: order.status })}
       </div>
       <ul class="space-y-0.5 pt-0.5">${itemsHtml}</ul>
-      ${order.notes ? `<div class="text-xs bg-amber-50/70 text-amber-800 border border-amber-100 px-2.5 py-1.5 rounded-lg">Catatan: ${order.notes}</div>` : ""}
+      ${order.notes ? `<div class="text-xs bg-slate-50 text-slate-600 border border-slate-200/80 px-2.5 py-1.5 rounded-lg">Catatan: ${order.notes}</div>` : ""}
       <div class="flex justify-between items-center pt-2 border-t border-dashed border-slate-200/80">
         <span class="text-xs text-slate-500">Total Pesanan</span>
         <span class="font-display text-base font-semibold text-sky-600 tabular-nums">${formatRupiah(order.totalAmount)}</span>
