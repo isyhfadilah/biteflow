@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace CimolArul.API.Controllers;
 
 /// <summary>
-/// FR-08: Melihat persediaan per varian, mencatat stok awal, koreksi stok fisik, dan riwayat pergerakan stok.
+/// FR-08: Persediaan bahan adonan cimol keseluruhan, daftar ukuran porsi, daftar rasa bumbu, & riwayat stok.
 /// </summary>
 [ApiController]
 [Route("api/[controller]")]
@@ -19,36 +19,27 @@ public class InventoryController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<MenuVariantDto>>> GetAll(CancellationToken cancellationToken)
+    public async Task<ActionResult<InventoryOverviewDto>> GetOverview(CancellationToken cancellationToken)
     {
-        var variants = await _inventoryService.GetAllVariantsAsync(cancellationToken);
-        return Ok(variants);
+        var overview = await _inventoryService.GetOverviewAsync(cancellationToken);
+        return Ok(overview);
     }
 
-    [HttpGet("{id:int}")]
-    public async Task<ActionResult<MenuVariantDto>> GetById(int id, CancellationToken cancellationToken)
-    {
-        var variant = await _inventoryService.GetVariantByIdAsync(id, cancellationToken);
-        return variant is null ? NotFound() : Ok(variant);
-    }
-
-    [HttpPost("{id:int}/initial-stock")]
-    public async Task<ActionResult<MenuVariantDto>> SetInitialStock(
-        int id,
+    [HttpPost("initial-stock")]
+    public async Task<ActionResult<CimolStockDto>> SetInitialStock(
         [FromBody] SetInitialStockRequest request,
         CancellationToken cancellationToken)
     {
-        var updated = await _inventoryService.SetInitialStockAsync(id, request, cancellationToken);
+        var updated = await _inventoryService.SetInitialStockAsync(request, cancellationToken);
         return Ok(updated);
     }
 
-    [HttpPost("{id:int}/correct-stock")]
-    public async Task<ActionResult<MenuVariantDto>> CorrectStock(
-        int id,
+    [HttpPost("correct-stock")]
+    public async Task<ActionResult<CimolStockDto>> CorrectStock(
         [FromBody] CorrectStockRequest request,
         CancellationToken cancellationToken)
     {
-        var updated = await _inventoryService.CorrectStockAsync(id, request, cancellationToken);
+        var updated = await _inventoryService.CorrectStockAsync(request, cancellationToken);
         return Ok(updated);
     }
 
