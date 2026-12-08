@@ -6,9 +6,12 @@ export function OrderCard({ order }) {
   const itemsHtml = order.items
     .map(
       (i) =>
-        `<li class="flex justify-between text-xs text-slate-600 py-0.5">
-          <span>${i.quantity}x ${i.variantName}</span>
-          <span class="font-medium text-slate-700 tabular-nums">${formatRupiah(i.subtotal)}</span>
+        `<li class="flex items-start justify-between gap-2 text-xs py-1 border-b border-slate-50 last:border-0">
+          <div>
+            <div class="text-slate-700 font-medium">${i.quantity}x ${i.variantName}</div>
+            <div class="text-[11px] text-sky-600">Bumbu: ${i.flavorSummary}</div>
+          </div>
+          <span class="font-medium text-slate-700 tabular-nums shrink-0">${formatRupiah(i.subtotal)}</span>
         </li>`
     )
     .join("");
@@ -32,11 +35,11 @@ export function OrderCard({ order }) {
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="font-display px-2.5 py-0.5 rounded-lg bg-sky-500 text-white font-semibold text-sm">${order.queueCode}</span>
-          <span class="text-xs text-slate-400">${formatTime(order.createdAtUtc)} WIB</span>
+          <span class="text-xs text-slate-400">${formatTime(order.createdAtUtc)} WIB · ${order.totalDoughGrams}g</span>
         </div>
         ${Badge({ label: order.status, variant: order.status })}
       </div>
-      <ul class="space-y-1 pt-0.5">${itemsHtml}</ul>
+      <ul class="space-y-0.5 pt-0.5">${itemsHtml}</ul>
       ${order.notes ? `<div class="text-xs bg-amber-50/70 text-amber-800 border border-amber-100 px-2.5 py-1.5 rounded-lg">Catatan: ${order.notes}</div>` : ""}
       <div class="flex justify-between items-center pt-2 border-t border-dashed border-slate-200/80">
         <span class="text-xs text-slate-500">Total Pesanan</span>

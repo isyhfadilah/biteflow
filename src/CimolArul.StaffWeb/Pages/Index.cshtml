@@ -10,14 +10,14 @@
       Kenyal • Gurih • Nagih
     </span>
     <h1 class="font-display text-lg font-semibold leading-snug">Siap Catat Pesanan!</h1>
-    <p class="text-xs text-sky-50/90 mt-0.5 leading-relaxed">Pilih varian & porsi, antrean otomatis tercatat.</p>
+    <p id="hero-stock-info" class="text-xs text-sky-50/95 mt-0.5">Memuat sisa stok adonan...</p>
   </div>
   <div class="relative z-10 mascot-sticker p-1.5 shrink-0">
     <img src="/images/Kawaii%20Cimol%20Snack%20Cup.png" alt="Maskot Cimol Aa Arul" class="w-16 h-16 object-contain select-none" />
   </div>
 </section>
 
-<!-- Tiket Antrean Baru (muncul setelah simpan pesanan) -->
+<!-- Tiket Antrean Baru -->
 <div id="queue-created-banner" class="hidden mb-4 p-3.5 rounded-2xl queue-ticket">
   <div class="flex items-center justify-between gap-3">
     <div class="flex items-center gap-3">
@@ -36,12 +36,42 @@
   </div>
 </div>
 
-<div class="flex items-center justify-between mb-2.5 px-0.5">
-  <h2 class="font-semibold text-slate-800 text-sm">Pilih Varian Cimol</h2>
-  <span class="text-[11px] text-slate-400">Ketuk + untuk tambah</span>
-</div>
+<!-- Builder Pesanan: Pilih Porsi + Mix Bumbu -->
+<section class="surface-card rounded-2xl p-4 mb-4 space-y-4">
+  <div>
+    <div class="flex items-center justify-between mb-2">
+      <h2 class="font-semibold text-slate-800 text-sm">1. Pilih Ukuran Porsi</h2>
+      <span class="text-[11px] text-slate-400">Harga tetap</span>
+    </div>
+    <div id="portion-selector" class="grid grid-cols-3 gap-2"></div>
+  </div>
 
-<div id="menu-list" class="space-y-2.5 mb-5"></div>
+  <div>
+    <div class="flex items-center justify-between mb-2">
+      <h2 class="font-semibold text-slate-800 text-sm">2. Pilih Bumbu</h2>
+      <span class="text-[11px] text-sky-600 font-medium">Bisa 1 rasa atau mix</span>
+    </div>
+    <div id="flavor-selector" class="flex flex-wrap gap-2"></div>
+  </div>
+
+  <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+    <div class="flex items-center gap-2">
+      <span class="text-xs font-medium text-slate-500">Jumlah</span>
+      <div class="flex items-center gap-1.5">
+        <button id="builder-dec" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-medium">-</button>
+        <span id="builder-qty" class="w-6 text-center font-semibold text-sm text-slate-800 tabular-nums">1</span>
+        <button id="builder-inc" type="button" class="w-8 h-8 rounded-lg bg-sky-500 hover:bg-sky-600 text-white font-medium">+</button>
+      </div>
+    </div>
+
+    <button id="builder-add-btn" type="button"
+            class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 disabled:opacity-40 text-white text-xs font-semibold transition">
+      + Tambah ke Keranjang
+    </button>
+  </div>
+</section>
+
+<!-- Ringkasan Keranjang -->
 <div id="cart-container"></div>
 
 @section Scripts {
