@@ -3,76 +3,62 @@
     ViewData["Title"] = "Catat Pesanan";
 }
 
-<!-- Hero Brand Card dengan Maskot Cup Cimol -->
-<section class="hero-cup-card bg-gradient-to-br from-sky-400 to-sky-500 rounded-2xl p-4 mb-4 text-white flex items-center justify-between gap-3">
+<!-- Hero Ringkas dengan Maskot Cup -->
+<section class="hero-cup-card bg-gradient-to-br from-sky-400 to-sky-500 rounded-2xl px-4 py-3 mb-3 text-white flex items-center justify-between gap-3">
   <div class="relative z-10">
-    <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-medium mb-1.5">
-      Kenyal • Gurih • Nagih
-    </span>
-    <h1 class="font-display text-lg font-semibold leading-snug">Siap Catat Pesanan!</h1>
-    <p id="hero-stock-info" class="text-xs text-sky-50/95 mt-0.5">Memuat sisa stok adonan...</p>
+    <h1 class="font-display text-base font-semibold leading-snug">Catat Pesanan (1 Orang = 1 Antrean)</h1>
+    <p id="hero-stock-info" class="text-xs text-sky-50/95 mt-0.5">Memuat sisa adonan...</p>
   </div>
-  <div class="relative z-10 mascot-sticker p-1.5 shrink-0">
-    <img src="/images/Kawaii%20Cimol%20Snack%20Cup.png" alt="Maskot Cimol Aa Arul" class="w-16 h-16 object-contain select-none" />
+  <div class="relative z-10 mascot-sticker p-1 shrink-0">
+    <img src="/images/Kawaii%20Cimol%20Snack%20Cup.png" alt="Maskot Cimol Aa Arul" class="w-12 h-12 object-contain select-none" />
   </div>
 </section>
 
 <!-- Tiket Antrean Baru -->
-<div id="queue-created-banner" class="hidden mb-4 p-3.5 rounded-2xl queue-ticket">
+<div id="queue-created-banner" class="hidden mb-3 p-3 rounded-2xl queue-ticket">
   <div class="flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2.5">
       <div class="mascot-sticker p-1 shrink-0">
-        <img src="/images/Kawaii%20Golden%20Snack%20Ball.png" alt="Cimol Happy" class="w-10 h-10 object-contain" />
+        <img src="/images/Kawaii%20Golden%20Snack%20Ball.png" alt="Cimol Happy" class="w-9 h-9 object-contain" />
       </div>
       <div>
-        <div class="text-[11px] font-medium text-sky-600">Nomor Antrean Baru</div>
-        <div id="created-queue-code" class="font-display text-2xl font-semibold text-slate-800 leading-none mt-0.5">A-001</div>
-        <div id="created-queue-meta" class="text-xs text-slate-500 mt-1"></div>
+        <div class="text-[11px] font-medium text-sky-600">Antrean Tercatat</div>
+        <div class="flex items-baseline gap-2">
+          <span id="created-queue-code" class="font-display text-2xl font-semibold text-slate-800 leading-none">A-001</span>
+          <span id="created-queue-meta" class="text-xs text-slate-500"></span>
+        </div>
       </div>
     </div>
-    <a href="/Antrean" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold shrink-0 transition">
+    <a href="/Antrean" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold shrink-0 transition">
       Antrean &rarr;
     </a>
   </div>
 </div>
 
-<!-- Builder Pesanan: Pilih Porsi + Mix Bumbu -->
-<section class="surface-card rounded-2xl p-4 mb-4 space-y-4">
-  <div>
-    <div class="flex items-center justify-between mb-2">
-      <h2 class="font-semibold text-slate-800 text-sm">1. Pilih Ukuran Porsi</h2>
-      <span class="text-[11px] text-slate-400">Harga tetap</span>
-    </div>
-    <div id="portion-selector" class="grid grid-cols-3 gap-2"></div>
+<!-- Daftar Porsi dalam 1 Antrean -->
+<div id="portion-rows" class="space-y-3 mb-3"></div>
+
+<!-- Tombol Tambah Porsi Beda Rasa/Ukuran dalam Antrean yang Sama -->
+<button id="add-row-btn" type="button"
+        class="w-full mb-3 py-2.5 px-4 rounded-xl border border-dashed border-sky-300 bg-sky-50/60 hover:bg-sky-50 text-sky-700 text-xs font-semibold transition">
+  + Tambah Porsi Rasa / Ukuran Lain (Masih 1 Antrean)
+</button>
+
+<!-- Catatan & 1 Tombol Utama Simpan Antrean -->
+<section class="surface-card rounded-2xl p-4 space-y-3">
+  <input id="order-notes" type="text" placeholder="Catatan pembeli (opsional, mis. pisah bumbu, goreng kering)"
+         class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-xs placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-300" />
+
+  <div class="flex items-center justify-between text-xs text-slate-500 px-0.5">
+    <span id="order-summary-meta">0 porsi</span>
+    <span id="order-total" class="font-display text-lg font-semibold text-sky-600 tabular-nums">Rp 0</span>
   </div>
 
-  <div>
-    <div class="flex items-center justify-between mb-2">
-      <h2 class="font-semibold text-slate-800 text-sm">2. Pilih Bumbu</h2>
-      <span class="text-[11px] text-sky-600 font-medium">Bisa 1 rasa atau mix</span>
-    </div>
-    <div id="flavor-selector" class="flex flex-wrap gap-2"></div>
-  </div>
-
-  <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
-    <div class="flex items-center gap-2">
-      <span class="text-xs font-medium text-slate-500">Jumlah</span>
-      <div class="flex items-center gap-1.5">
-        <button id="builder-dec" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-medium">-</button>
-        <span id="builder-qty" class="w-6 text-center font-semibold text-sm text-slate-800 tabular-nums">1</span>
-        <button id="builder-inc" type="button" class="w-8 h-8 rounded-lg bg-sky-500 hover:bg-sky-600 text-white font-medium">+</button>
-      </div>
-    </div>
-
-    <button id="builder-add-btn" type="button"
-            class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 disabled:opacity-40 text-white text-xs font-semibold transition">
-      + Tambah ke Keranjang
-    </button>
-  </div>
+  <button id="submit-order-btn" type="button" disabled
+          class="w-full py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-600 active:scale-[0.99] disabled:opacity-40 text-white text-sm font-semibold transition">
+    Buat 1 Antrean
+  </button>
 </section>
-
-<!-- Ringkasan Keranjang -->
-<div id="cart-container"></div>
 
 @section Scripts {
   <script type="module" src="/js/pages/pesanan.page.js"></script>
