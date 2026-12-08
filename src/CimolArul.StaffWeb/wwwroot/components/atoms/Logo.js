@@ -1,5 +1,5 @@
-export const BRAND_MARK_SRC = "/images/brand/biteflow-mark.svg?v=6";
-export const BRAND_MARK_WHITE_SRC = "/images/brand/biteflow-mark-white.svg?v=6";
+export const BRAND_MARK_SRC = "/images/brand/biteflow-mark.svg?v=7";
+export const BRAND_MARK_WHITE_SRC = "/images/brand/biteflow-mark-white.svg?v=7";
 
 /**
  * Reusable BiteFlow Logo Atom (1-Color Negative-Space Identity)
