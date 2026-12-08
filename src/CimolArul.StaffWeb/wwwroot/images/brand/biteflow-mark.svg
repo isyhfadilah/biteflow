@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bfm-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3BA0F2"/>
+      <stop offset="100%" stop-color="#1E7AD0"/>
+    </linearGradient>
+    <linearGradient id="bfm-gold" x1="16" y1="16" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <mask id="bfm-bite">
+      <rect width="64" height="64" fill="white"/>
+      <circle cx="44.5" cy="20.5" r="10.5" fill="black"/>
+    </mask>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#bfm-bg)"/>
+  <circle cx="30.5" cy="33.5" r="16.5" fill="url(#bfm-gold)" mask="url(#bfm-bite)"/>
+  <path d="M21 28C22.4 24.3 25.7 21.8 29.6 21.2" stroke="#FEF3C7" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="44" cy="17.5" r="2.3" fill="#FDE68A"/>
+  <circle cx="48.5" cy="23" r="1.5" fill="#FEF3C7"/>
+</svg>

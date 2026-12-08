@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 132" fill="none">
+  <defs>
+    <linearGradient id="bfs-bg" x1="62" y1="10" x2="118" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3BA0F2"/>
+      <stop offset="100%" stop-color="#1E7AD0"/>
+    </linearGradient>
+    <linearGradient id="bfs-gold" x1="72" y1="20" x2="106" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <mask id="bfs-bite">
+      <rect width="180" height="132" fill="white"/>
+      <circle cx="103" cy="26" r="10.5" fill="black"/>
+    </mask>
+  </defs>
+  <rect x="60" y="8" width="60" height="60" rx="17" fill="url(#bfs-bg)"/>
+  <circle cx="88.5" cy="39.5" r="17.5" fill="url(#bfs-gold)" mask="url(#bfs-bite)"/>
+  <path d="M78.5 33.5C80 29.5 83.5 27 87.5 26.5" stroke="#FEF3C7" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="102.5" cy="22.5" r="2.4" fill="#FDE68A"/>
+  <circle cx="107.5" cy="28.5" r="1.6" fill="#FEF3C7"/>
+  <text x="90" y="98" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.6">
+    <tspan fill="#0F172A">Bite</tspan><tspan fill="#2B90E8">Flow</tspan>
+  </text>
+  <text x="90" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="2.2" fill="#64748B">
+    OPERATIONAL POS
+  </text>
+</svg>
