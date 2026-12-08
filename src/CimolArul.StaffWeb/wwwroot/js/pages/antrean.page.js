@@ -1,0 +1,80 @@
+import { apiFetch, CURRENT_STAFF } from "/js/api.js";
+import { showToast } from "/components/atoms/Toast.js";
+import { OrderCard } from "/components/molecules/OrderCard.js";
+import { mountTopBar } from "/components/organisms/TopBar.js";
+import { mountBottomNav } from "/components/organisms/BottomNav.js";
+
+const FILTERS = ["Menunggu", "Diproses", "Selesai", "Dibatalkan", "Semua"];
+let orders = [];
+let activeFilter = "Menunggu";
+
+const filtersEl = document.getElementById("queue-filters");
+const listEl = document.getElementById("queue-list");
+
+async function loadQueue() {
+  try {
+    orders = await apiFetch("/api/orders/queue");
+    renderFilters();
+    renderList();
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
+function renderFilters() {
+  filtersEl.innerHTML = FILTERS.map((f) => {
+    const count = f === "Semua" ? orders.length : orders.filter((o) => o.status === f).length;
+    const cls =
+      activeFilter === f
+        ? "bg-sky-500 text-white shadow-sm"
+        : "bg-white text-slate-600 border border-sky-100";
+    return `<button data-filter="${f}" class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 ${cls}">${f} (${count})</button>`;
+  }).join("");
+}
+
+function renderList() {
+  const list = activeFilter === "Semua" ? orders : orders.filter((o) => o.status === activeFilter);
+  if (list.length === 0) {
+    listEl.innerHTML = `<div class="bg-white rounded-2xl border border-sky-100 p-6 text-center text-xs text-slate-400">Tidak ada antrean pada status ini.</div>`;
+    return;
+  }
+  listEl.innerHTML = list.map((order) => OrderCard({ order })).join("");
+}
+
+filtersEl.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-filter]");
+  if (!btn) return;
+  activeFilter = btn.dataset.filter;
+  renderFilters();
+  renderList();
+});
+
+listEl.addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+  const id = Number(btn.dataset.id);
+  const action = btn.dataset.action;
+
+  try {
+    if (action === "process") {
+      await apiFetch(`/api/orders/${id}/process`, { method: "POST" });
+      showToast("Pesanan sedang diproses.");
+    } else if (action === "complete") {
+      await apiFetch(`/api/orders/${id}/complete`, { method: "POST" });
+      showToast("Pesanan selesai!");
+    } else if (action === "cancel") {
+      if (!confirm("Batalkan pesanan? Stok akan otomatis dikembalikan.")) return;
+      await apiFetch(`/api/orders/${id}/cancel?cancelledBy=${encodeURIComponent(CURRENT_STAFF.username)}`, {
+        method: "POST"
+      });
+      showToast("Pesanan dibatalkan & stok dikembalikan.");
+    }
+    await loadQueue();
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+});
+
+mountTopBar(document.getElementById("topbar-root"), { subtitle: "Antrean Pesanan", onRefresh: loadQueue });
+mountBottomNav(document.getElementById("bottomnav-root"), "antrean");
+loadQueue();

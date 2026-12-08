@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>@ViewData["Title"] — Cimol Aa Arul</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/config.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-sky-50/70 text-slate-800 min-h-screen antialiased">
+  <div class="min-h-screen max-w-lg mx-auto bg-slate-50 shadow-sm flex flex-col pb-20">
+    <div id="topbar-root"></div>
+
+    <main class="flex-1 p-4">
+      @RenderBody()
+    </main>
+
+    <div id="bottomnav-root"></div>
+  </div>
+
+  @await RenderSectionAsync("Modals", required: false)
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

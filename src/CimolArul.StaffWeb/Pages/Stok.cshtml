@@ -1,0 +1,20 @@
+@page
+@{
+    ViewData["Title"] = "Persediaan";
+}
+
+<h2 class="font-bold text-slate-800 text-base mb-3">Stok Siap Jual</h2>
+<div id="inventory-list" class="space-y-3 mb-5"></div>
+
+<div class="bg-white rounded-2xl border border-sky-100 p-4 shadow-sm">
+  <h3 class="font-bold text-slate-800 text-sm mb-2.5">Riwayat Stok Terbaru</h3>
+  <div id="movements-list" class="space-y-2 text-xs"></div>
+</div>
+
+@section Modals {
+  <div id="modal-root"></div>
+}
+
+@section Scripts {
+  <script type="module" src="/js/pages/stok.page.js"></script>
+}

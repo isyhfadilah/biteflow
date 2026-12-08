@@ -1,0 +1,12 @@
+@page
+@{
+    ViewData["Title"] = "Antrean Pesanan";
+}
+
+<h2 class="font-bold text-slate-800 text-base mb-3">Daftar Antrean (FIFO)</h2>
+<div id="queue-filters" class="flex gap-1.5 overflow-x-auto pb-2 mb-3"></div>
+<div id="queue-list" class="space-y-3"></div>
+
+@section Scripts {
+  <script type="module" src="/js/pages/antrean.page.js"></script>
+}

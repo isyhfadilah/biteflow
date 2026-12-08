@@ -1,0 +1,25 @@
+@page
+@{
+    ViewData["Title"] = "Catat Pesanan";
+}
+
+<div id="queue-created-banner" class="hidden mb-4 p-4 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-md shadow-sky-500/20">
+  <div class="flex items-center justify-between gap-2">
+    <div>
+      <div class="text-xs text-sky-100">Nomor Antrean Baru</div>
+      <div id="created-queue-code" class="text-3xl font-extrabold tracking-wide">A-001</div>
+      <div id="created-queue-meta" class="text-xs text-sky-50 mt-0.5"></div>
+    </div>
+    <a href="/Antrean" class="px-3.5 py-2 rounded-xl bg-white text-sky-700 text-xs font-bold shadow-sm">
+      Antrean &rarr;
+    </a>
+  </div>
+</div>
+
+<h2 class="font-bold text-slate-800 text-base mb-3">Pilih Varian Cimol</h2>
+<div id="menu-list" class="space-y-3 mb-4"></div>
+<div id="cart-container"></div>
+
+@section Scripts {
+  <script type="module" src="/js/pages/pesanan.page.js"></script>
+}
