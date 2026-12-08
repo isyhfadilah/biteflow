@@ -30,6 +30,7 @@ public static class DependencyInjection
 
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<CimolArulDbContext>());
         services.AddScoped<IUserAccountRepository, UserAccountRepository>();
+        services.AddScoped<ICimolStockRepository, CimolStockRepository>();
         services.AddScoped<IMenuVariantRepository, MenuVariantRepository>();
         services.AddScoped<IOrderRepository, OrderRepository>();
         services.AddScoped<IStockMovementRepository, StockMovementRepository>();

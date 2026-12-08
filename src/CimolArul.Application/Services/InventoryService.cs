@@ -1,76 +1,78 @@
 using CimolArul.Application.DTOs;
 using CimolArul.Application.Mappings;
 using CimolArul.Domain.Repositories;
+using CimolArul.Domain.ValueObjects;
 
 namespace CimolArul.Application.Services;
 
 public class InventoryService : IInventoryService
 {
-    private readonly IMenuVariantRepository _menuVariantRepository;
-    private readonly IStockMovementRepository _stockMovementRepository;
+    private readonly ICimolStockRepository _stockRepository;
+    private readonly IMenuVariantRepository _portionRepository;
+    private readonly IStockMovementRepository _movementRepository;
     private readonly IUnitOfWork _unitOfWork;
 
     public InventoryService(
-        IMenuVariantRepository menuVariantRepository,
-        IStockMovementRepository stockMovementRepository,
+        ICimolStockRepository stockRepository,
+        IMenuVariantRepository portionRepository,
+        IStockMovementRepository movementRepository,
         IUnitOfWork unitOfWork)
     {
-        _menuVariantRepository = menuVariantRepository;
-        _stockMovementRepository = stockMovementRepository;
+        _stockRepository = stockRepository;
+        _portionRepository = portionRepository;
+        _movementRepository = movementRepository;
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<IReadOnlyList<MenuVariantDto>> GetAllVariantsAsync(CancellationToken cancellationToken = default)
+    public async Task<InventoryOverviewDto> GetOverviewAsync(CancellationToken cancellationToken = default)
     {
-        var variants = await _menuVariantRepository.GetAllAsync(cancellationToken);
-        return variants.Select(v => v.ToDto()).ToList();
+        var stock = await _stockRepository.GetMainStockAsync(cancellationToken)
+            ?? throw new KeyNotFoundException("Data stok bahan cimol belum tersedia.");
+        var portions = await _portionRepository.GetAllAsync(cancellationToken);
+
+        return new InventoryOverviewDto(
+            stock.ToDto(),
+            portions.Select(p => p.ToDto(stock.AvailableGrams)).ToList(),
+            FlavorMix.AllowedFlavors);
     }
 
-    public async Task<MenuVariantDto?> GetVariantByIdAsync(int id, CancellationToken cancellationToken = default)
-    {
-        var variant = await _menuVariantRepository.GetByIdAsync(id, cancellationToken);
-        return variant?.ToDto();
-    }
-
-    public async Task<MenuVariantDto> SetInitialStockAsync(
-        int variantId,
+    public async Task<CimolStockDto> SetInitialStockAsync(
         SetInitialStockRequest request,
         CancellationToken cancellationToken = default)
     {
-        var variant = await _menuVariantRepository.GetByIdAsync(variantId, cancellationToken)
-            ?? throw new KeyNotFoundException($"Varian menu dengan Id {variantId} tidak ditemukan.");
+        var stock = await _stockRepository.GetMainStockAsync(cancellationToken)
+            ?? throw new KeyNotFoundException("Data stok bahan cimol belum tersedia.");
 
-        var movement = variant.SetInitialStock(request.Quantity, request.RecordedBy, request.Note);
+        var movement = stock.SetInitialStock(request.Grams, request.RecordedBy, request.Note);
 
-        _menuVariantRepository.Update(variant);
-        await _stockMovementRepository.AddAsync(movement, cancellationToken);
+        _stockRepository.Update(stock);
+        await _movementRepository.AddAsync(movement, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return variant.ToDto();
+        return stock.ToDto();
     }
 
-    public async Task<MenuVariantDto> CorrectStockAsync(
-        int variantId,
+    public async Task<CimolStockDto> CorrectStockAsync(
         CorrectStockRequest request,
         CancellationToken cancellationToken = default)
     {
-        var variant = await _menuVariantRepository.GetByIdAsync(variantId, cancellationToken)
-            ?? throw new KeyNotFoundException($"Varian menu dengan Id {variantId} tidak ditemukan.");
+        var stock = await _stockRepository.GetMainStockAsync(cancellationToken)
+            ?? throw new KeyNotFoundException("Data stok bahan cimol belum tersedia.");
 
-        var movement = variant.CorrectStock(request.PhysicalQuantity, request.RecordedBy, request.Reason);
+        var movement = stock.CorrectStock(request.PhysicalGrams, request.RecordedBy, request.Reason);
 
-        _menuVariantRepository.Update(variant);
-        await _stockMovementRepository.AddAsync(movement, cancellationToken);
+        _stockRepository.Update(stock);
+        await _movementRepository.AddAsync(movement, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return variant.ToDto();
+        return stock.ToDto();
     }
 
     public async Task<IReadOnlyList<StockMovementDto>> GetRecentMovementsAsync(
         int limit = 50,
         CancellationToken cancellationToken = default)
     {
-        var movements = await _stockMovementRepository.GetRecentAsync(limit, cancellationToken);
+        var movements = await _movementRepository.GetRecentAsync(limit, cancellationToken);
         return movements.Select(m => m.ToDto()).ToList();
     }
 }

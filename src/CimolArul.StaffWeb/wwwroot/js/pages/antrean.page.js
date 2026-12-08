@@ -1,5 +1,6 @@
 import { apiFetch, CURRENT_STAFF } from "/js/api.js";
 import { showToast } from "/components/atoms/Toast.js";
+import { Mascot } from "/components/atoms/Mascot.js";
 import { OrderCard } from "/components/molecules/OrderCard.js";
 import { mountTopBar } from "/components/organisms/TopBar.js";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
@@ -35,7 +36,13 @@ function renderFilters() {
 function renderList() {
   const list = activeFilter === "Semua" ? orders : orders.filter((o) => o.status === activeFilter);
   if (list.length === 0) {
-    listEl.innerHTML = `<div class="bg-white rounded-2xl border border-sky-100 p-6 text-center text-xs text-slate-400">Tidak ada antrean pada status ini.</div>`;
+    listEl.innerHTML = `
+      <div class="bg-white rounded-3xl border-2 border-sky-100 p-7 text-center flex flex-col items-center gap-2.5 shadow-sm">
+        ${Mascot({ type: "cup", sizeClass: "w-24 h-24" })}
+        <div class="font-display font-bold text-slate-700 text-base">Belum Ada Antrean</div>
+        <p class="text-xs text-slate-400 max-w-[230px]">Pesanan pada status <strong>${activeFilter}</strong> masih kosong. Yuk catat pesanan baru!</p>
+        <a href="/" class="mt-1 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold shadow-sm">+ Catat Pesanan</a>
+      </div>`;
     return;
   }
   listEl.innerHTML = list.map((order) => OrderCard({ order })).join("");

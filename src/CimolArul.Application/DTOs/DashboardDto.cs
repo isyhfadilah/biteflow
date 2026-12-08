@@ -7,7 +7,8 @@ public sealed record OwnerDashboardDto(
     string Currency,
     OrderStatusSummaryDto StatusSummary,
     IReadOnlyList<OrderDto> TodayOrders,
-    IReadOnlyList<MenuVariantDto> InventorySnapshot);
+    CimolStockDto MainStock,
+    IReadOnlyList<MenuVariantDto> Portions);
 
 public sealed record OrderStatusSummaryDto(
     int Menunggu,

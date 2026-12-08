@@ -19,7 +19,7 @@ public class MenuVariantConfiguration : IEntityTypeConfiguration<MenuVariant>
         builder.Property(v => v.Description)
             .HasMaxLength(500);
 
-        builder.Property(v => v.StockQuantity)
+        builder.Property(v => v.DoughGramsPerPortion)
             .IsRequired();
 
         builder.OwnsOne(v => v.Price, money =>
@@ -35,7 +35,6 @@ public class MenuVariantConfiguration : IEntityTypeConfiguration<MenuVariant>
                 .IsRequired();
         });
 
-        builder.Ignore(v => v.IsAvailable);
         builder.Ignore(v => v.DomainEvents);
     }
 }

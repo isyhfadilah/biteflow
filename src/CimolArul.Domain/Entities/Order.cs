@@ -19,6 +19,7 @@ public class Order : AggregateRoot
     public string RecordedBy { get; private set; } = null!;
     public string? Notes { get; private set; }
     public Money TotalAmount { get; private set; } = Money.Zero();
+    public int TotalDoughGrams { get; private set; }
     public bool IsStockRestored { get; private set; }
 
     public IReadOnlyCollection<OrderItem> Items => _items.AsReadOnly();
@@ -38,31 +39,38 @@ public class Order : AggregateRoot
         CreatedAtUtc = DateTime.UtcNow;
         Status = OrderStatus.Menunggu;
         TotalAmount = Money.Zero();
+        TotalDoughGrams = 0;
         IsStockRestored = false;
     }
 
-    public void AddItem(MenuVariant variant, int quantity)
+    public void AddItem(MenuVariant portion, FlavorMix flavors, int quantity)
     {
         if (Status != OrderStatus.Menunggu)
             throw new DomainException("Item hanya dapat ditambahkan saat pesanan berstatus Menunggu.");
-        if (variant is null)
-            throw new DomainException("Varian menu tidak boleh kosong.");
+        if (portion is null)
+            throw new DomainException("Porsi cimol tidak boleh kosong.");
+        if (flavors is null)
+            throw new DomainException("Pilihan rasa bumbu wajib diisi.");
         if (quantity <= 0)
             throw new DomainException("Jumlah setiap item harus lebih dari 0 (BR-01).");
-        if (variant.StockQuantity < quantity)
-            throw new DomainException($"Stok '{variant.Name}' tidak mencukupi (BR-04). Tersisa: {variant.StockQuantity}.");
 
-        var existingItem = _items.FirstOrDefault(i => i.MenuVariantId == variant.Id);
+        var existingItem = _items.FirstOrDefault(i => i.MenuVariantId == portion.Id && i.Flavors == flavors);
         if (existingItem is not null)
         {
             existingItem.IncreaseQuantity(quantity);
         }
         else
         {
-            _items.Add(new OrderItem(variant.Id, variant.Name, variant.Price, quantity));
+            _items.Add(new OrderItem(
+                portion.Id,
+                portion.Name,
+                flavors,
+                portion.Price,
+                portion.DoughGramsPerPortion,
+                quantity));
         }
 
-        RecalculateTotal();
+        RecalculateTotals();
     }
 
     public void FinalizeCreation()
@@ -73,9 +81,6 @@ public class Order : AggregateRoot
         AddDomainEvent(new OrderCreatedEvent(Id, QueueNumber.Code, TotalAmount.Amount, DateTime.UtcNow));
     }
 
-    /// <summary>
-    /// BR-07: Menunggu -> Diproses
-    /// </summary>
     public void StartProcessing()
     {
         if (Status != OrderStatus.Menunggu)
@@ -84,9 +89,6 @@ public class Order : AggregateRoot
         Status = OrderStatus.Diproses;
     }
 
-    /// <summary>
-    /// BR-07: Diproses -> Selesai
-    /// </summary>
     public void Complete()
     {
         if (Status != OrderStatus.Diproses)
@@ -95,9 +97,6 @@ public class Order : AggregateRoot
         Status = OrderStatus.Selesai;
     }
 
-    /// <summary>
-    /// BR-08: Pembatalan hanya diperbolehkan saat status masih Menunggu.
-    /// </summary>
     public void Cancel()
     {
         if (Status != OrderStatus.Menunggu)
@@ -107,9 +106,6 @@ public class Order : AggregateRoot
         AddDomainEvent(new OrderCancelledEvent(Id, QueueNumber.Code, DateTime.UtcNow));
     }
 
-    /// <summary>
-    /// BR-08: Menjamin stok dikembalikan tepat satu kali saat pembatalan.
-    /// </summary>
     public void MarkStockRestored()
     {
         if (Status != OrderStatus.Dibatalkan)
@@ -120,8 +116,9 @@ public class Order : AggregateRoot
         IsStockRestored = true;
     }
 
-    private void RecalculateTotal()
+    private void RecalculateTotals()
     {
         TotalAmount = _items.Aggregate(Money.Zero(), (acc, item) => acc.Add(item.Subtotal));
+        TotalDoughGrams = _items.Sum(i => i.TotalDoughGrams);
     }
 }

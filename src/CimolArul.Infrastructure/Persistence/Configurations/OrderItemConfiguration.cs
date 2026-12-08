@@ -22,6 +22,19 @@ public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItem>
             .IsRequired()
             .HasMaxLength(150);
 
+        builder.OwnsOne(i => i.Flavors, f =>
+        {
+            f.Property(x => x.Summary)
+                .HasColumnName("FlavorSummary")
+                .HasMaxLength(150)
+                .IsRequired();
+
+            f.Ignore(x => x.Flavors);
+        });
+
+        builder.Property(i => i.DoughGramsPerPortion)
+            .IsRequired();
+
         builder.Property(i => i.Quantity)
             .IsRequired();
 
@@ -39,5 +52,6 @@ public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItem>
         });
 
         builder.Ignore(i => i.Subtotal);
+        builder.Ignore(i => i.TotalDoughGrams);
     }
 }

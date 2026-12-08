@@ -5,10 +5,10 @@ namespace CimolArul.Domain.Entities;
 
 public class StockMovement : Entity
 {
-    public int MenuVariantId { get; private set; }
+    public int CimolStockId { get; private set; }
     public StockMovementType Type { get; private set; }
-    public int QuantityDelta { get; private set; }
-    public int StockAfter { get; private set; }
+    public int GramsDelta { get; private set; }
+    public int GramsAfter { get; private set; }
     public string RecordedBy { get; private set; } = null!;
     public string? Note { get; private set; }
     public DateTime OccurredAtUtc { get; private set; }
@@ -16,17 +16,17 @@ public class StockMovement : Entity
     private StockMovement() { } // For ORM materialization
 
     public StockMovement(
-        int menuVariantId,
+        int cimolStockId,
         StockMovementType type,
-        int quantityDelta,
-        int stockAfter,
+        int gramsDelta,
+        int gramsAfter,
         string recordedBy,
         string? note = null)
     {
-        MenuVariantId = menuVariantId;
+        CimolStockId = cimolStockId;
         Type = type;
-        QuantityDelta = quantityDelta;
-        StockAfter = stockAfter;
+        GramsDelta = gramsDelta;
+        GramsAfter = gramsAfter;
         RecordedBy = string.IsNullOrWhiteSpace(recordedBy) ? "system" : recordedBy.Trim();
         Note = note?.Trim();
         OccurredAtUtc = DateTime.UtcNow;

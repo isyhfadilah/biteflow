@@ -10,12 +10,16 @@ public sealed record OrderDto(
     string? Notes,
     decimal TotalAmount,
     string Currency,
+    int TotalDoughGrams,
     IReadOnlyList<OrderItemDto> Items);
 
 public sealed record OrderItemDto(
     int MenuVariantId,
     string VariantName,
+    IReadOnlyList<string> Flavors,
+    string FlavorSummary,
     decimal UnitPrice,
+    int DoughGramsPerPortion,
     int Quantity,
     decimal Subtotal);
 
@@ -26,4 +30,5 @@ public sealed record CreateOrderRequest(
 
 public sealed record OrderItemRequest(
     int MenuVariantId,
+    IReadOnlyList<string> Flavors,
     int Quantity);

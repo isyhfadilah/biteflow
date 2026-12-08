@@ -43,6 +43,9 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
         builder.Property(o => o.Notes)
             .HasMaxLength(500);
 
+        builder.Property(o => o.TotalDoughGrams)
+            .IsRequired();
+
         builder.Property(o => o.IsStockRestored)
             .IsRequired();
 

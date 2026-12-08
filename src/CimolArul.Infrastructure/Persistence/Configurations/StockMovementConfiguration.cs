@@ -12,7 +12,7 @@ public class StockMovementConfiguration : IEntityTypeConfiguration<StockMovement
 
         builder.HasKey(m => m.Id);
 
-        builder.Property(m => m.MenuVariantId)
+        builder.Property(m => m.CimolStockId)
             .IsRequired();
 
         builder.Property(m => m.Type)
@@ -20,10 +20,10 @@ public class StockMovementConfiguration : IEntityTypeConfiguration<StockMovement
             .HasMaxLength(40)
             .IsRequired();
 
-        builder.Property(m => m.QuantityDelta)
+        builder.Property(m => m.GramsDelta)
             .IsRequired();
 
-        builder.Property(m => m.StockAfter)
+        builder.Property(m => m.GramsAfter)
             .IsRequired();
 
         builder.Property(m => m.RecordedBy)

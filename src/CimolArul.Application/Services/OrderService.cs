@@ -10,20 +10,23 @@ namespace CimolArul.Application.Services;
 public class OrderService : IOrderService
 {
     private readonly IOrderRepository _orderRepository;
-    private readonly IMenuVariantRepository _menuVariantRepository;
+    private readonly IMenuVariantRepository _portionRepository;
+    private readonly ICimolStockRepository _stockRepository;
     private readonly IStockMovementRepository _stockMovementRepository;
     private readonly OrderDomainService _orderDomainService;
     private readonly IUnitOfWork _unitOfWork;
 
     public OrderService(
         IOrderRepository orderRepository,
-        IMenuVariantRepository menuVariantRepository,
+        IMenuVariantRepository portionRepository,
+        ICimolStockRepository stockRepository,
         IStockMovementRepository stockMovementRepository,
         OrderDomainService orderDomainService,
         IUnitOfWork unitOfWork)
     {
         _orderRepository = orderRepository;
-        _menuVariantRepository = menuVariantRepository;
+        _portionRepository = portionRepository;
+        _stockRepository = stockRepository;
         _stockMovementRepository = stockMovementRepository;
         _orderDomainService = orderDomainService;
         _unitOfWork = unitOfWork;
@@ -43,34 +46,37 @@ public class OrderService : IOrderService
 
     public async Task<OrderDto> CreateOrderAsync(CreateOrderRequest request, CancellationToken cancellationToken = default)
     {
-        var variantIds = request.Items.Select(i => i.MenuVariantId).Distinct().ToList();
-        var variants = await _menuVariantRepository.GetByIdsAsync(variantIds, cancellationToken);
-        var variantsById = variants.ToDictionary(v => v.Id);
+        var stock = await _stockRepository.GetMainStockAsync(cancellationToken)
+            ?? throw new KeyNotFoundException("Data stok bahan cimol belum tersedia.");
 
-        var requestedItems = new List<(MenuVariant Variant, int Quantity)>();
+        var portionIds = request.Items.Select(i => i.MenuVariantId).Distinct().ToList();
+        var portions = await _portionRepository.GetByIdsAsync(portionIds, cancellationToken);
+        var portionsById = portions.ToDictionary(p => p.Id);
+
+        var requestedItems = new List<(MenuVariant Portion, FlavorMix Flavors, int Quantity)>();
         foreach (var item in request.Items)
         {
-            if (!variantsById.TryGetValue(item.MenuVariantId, out var variant))
-                throw new KeyNotFoundException($"Varian menu dengan Id {item.MenuVariantId} tidak ditemukan.");
+            if (!portionsById.TryGetValue(item.MenuVariantId, out var portion))
+                throw new KeyNotFoundException($"Ukuran porsi dengan Id {item.MenuVariantId} tidak ditemukan.");
 
-            requestedItems.Add((variant, item.Quantity));
+            var flavorMix = new FlavorMix(item.Flavors);
+            requestedItems.Add((portion, flavorMix, item.Quantity));
         }
 
         var today = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7)); // WIB (UTC+7)
         var nextSequence = await _orderRepository.GetNextQueueSequenceAsync(today, cancellationToken);
         var queueNumber = new QueueNumber(today, nextSequence);
 
-        var (order, movements) = _orderDomainService.CreateOrderWithStockDeduction(
+        var (order, movement) = _orderDomainService.CreateOrderWithStockDeduction(
             queueNumber,
             request.RecordedBy,
             request.Notes,
+            stock,
             requestedItems);
 
-        foreach (var variant in variants)
-            _menuVariantRepository.Update(variant);
-
+        _stockRepository.Update(stock);
         await _orderRepository.AddAsync(order, cancellationToken);
-        await _stockMovementRepository.AddRangeAsync(movements, cancellationToken);
+        await _stockMovementRepository.AddAsync(movement, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         return order.ToDto();
@@ -103,16 +109,13 @@ public class OrderService : IOrderService
         var order = await _orderRepository.GetByIdAsync(orderId, cancellationToken)
             ?? throw new KeyNotFoundException($"Pesanan dengan Id {orderId} tidak ditemukan.");
 
-        var variantIds = order.Items.Select(i => i.MenuVariantId).Distinct().ToList();
-        var variants = await _menuVariantRepository.GetByIdsAsync(variantIds, cancellationToken);
-        var variantsById = variants.ToDictionary(v => v.Id);
+        var stock = await _stockRepository.GetMainStockAsync(cancellationToken)
+            ?? throw new KeyNotFoundException("Data stok bahan cimol belum tersedia.");
 
-        var movements = _orderDomainService.CancelOrderAndRestoreStock(order, variantsById, cancelledBy);
+        var movement = _orderDomainService.CancelOrderAndRestoreStock(order, stock, cancelledBy);
 
-        foreach (var variant in variants)
-            _menuVariantRepository.Update(variant);
-
-        await _stockMovementRepository.AddRangeAsync(movements, cancellationToken);
+        _stockRepository.Update(stock);
+        await _stockMovementRepository.AddAsync(movement, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         return order.ToDto();

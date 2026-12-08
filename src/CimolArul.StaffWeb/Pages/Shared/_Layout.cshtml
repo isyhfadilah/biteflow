@@ -4,15 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>@ViewData["Title"] — Cimol Aa Arul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/config.js"></script>
-  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true" />
 </head>
-<body class="bg-sky-50/70 text-slate-800 min-h-screen antialiased">
-  <div class="min-h-screen max-w-lg mx-auto bg-slate-50 shadow-sm flex flex-col pb-20">
+<body class="bg-sky-cloud text-slate-800 min-h-screen antialiased">
+  <div class="min-h-screen max-w-lg mx-auto bg-sky-canvas border-x border-sky-100/80 flex flex-col pb-24 relative overflow-x-hidden">
     <div id="topbar-root"></div>
 
-    <main class="flex-1 p-4">
+    <main class="flex-1 px-4 pt-4 pb-6">
       @RenderBody()
     </main>
 

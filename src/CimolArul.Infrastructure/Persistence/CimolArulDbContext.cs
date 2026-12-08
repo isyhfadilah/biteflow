@@ -12,6 +12,7 @@ public class CimolArulDbContext : DbContext, IUnitOfWork
     }
 
     public DbSet<UserAccount> UserAccounts => Set<UserAccount>();
+    public DbSet<CimolStock> CimolStocks => Set<CimolStock>();
     public DbSet<MenuVariant> MenuVariants => Set<MenuVariant>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();

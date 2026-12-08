@@ -3,21 +3,45 @@
     ViewData["Title"] = "Catat Pesanan";
 }
 
-<div id="queue-created-banner" class="hidden mb-4 p-4 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-md shadow-sky-500/20">
-  <div class="flex items-center justify-between gap-2">
-    <div>
-      <div class="text-xs text-sky-100">Nomor Antrean Baru</div>
-      <div id="created-queue-code" class="text-3xl font-extrabold tracking-wide">A-001</div>
-      <div id="created-queue-meta" class="text-xs text-sky-50 mt-0.5"></div>
+<!-- Hero Brand Card dengan Maskot Cup Cimol -->
+<section class="hero-cup-card bg-gradient-to-br from-sky-400 to-sky-500 rounded-2xl p-4 mb-4 text-white flex items-center justify-between gap-3">
+  <div class="relative z-10">
+    <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-medium mb-1.5">
+      Kenyal • Gurih • Nagih
+    </span>
+    <h1 class="font-display text-lg font-semibold leading-snug">Siap Catat Pesanan!</h1>
+    <p class="text-xs text-sky-50/90 mt-0.5 leading-relaxed">Pilih varian & porsi, antrean otomatis tercatat.</p>
+  </div>
+  <div class="relative z-10 mascot-sticker p-1.5 shrink-0">
+    <img src="/images/Kawaii%20Cimol%20Snack%20Cup.png" alt="Maskot Cimol Aa Arul" class="w-16 h-16 object-contain select-none" />
+  </div>
+</section>
+
+<!-- Tiket Antrean Baru (muncul setelah simpan pesanan) -->
+<div id="queue-created-banner" class="hidden mb-4 p-3.5 rounded-2xl queue-ticket">
+  <div class="flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="mascot-sticker p-1 shrink-0">
+        <img src="/images/Kawaii%20Golden%20Snack%20Ball.png" alt="Cimol Happy" class="w-10 h-10 object-contain" />
+      </div>
+      <div>
+        <div class="text-[11px] font-medium text-sky-600">Nomor Antrean Baru</div>
+        <div id="created-queue-code" class="font-display text-2xl font-semibold text-slate-800 leading-none mt-0.5">A-001</div>
+        <div id="created-queue-meta" class="text-xs text-slate-500 mt-1"></div>
+      </div>
     </div>
-    <a href="/Antrean" class="px-3.5 py-2 rounded-xl bg-white text-sky-700 text-xs font-bold shadow-sm">
+    <a href="/Antrean" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold shrink-0 transition">
       Antrean &rarr;
     </a>
   </div>
 </div>
 
-<h2 class="font-bold text-slate-800 text-base mb-3">Pilih Varian Cimol</h2>
-<div id="menu-list" class="space-y-3 mb-4"></div>
+<div class="flex items-center justify-between mb-2.5 px-0.5">
+  <h2 class="font-semibold text-slate-800 text-sm">Pilih Varian Cimol</h2>
+  <span class="text-[11px] text-slate-400">Ketuk + untuk tambah</span>
+</div>
+
+<div id="menu-list" class="space-y-2.5 mb-5"></div>
 <div id="cart-container"></div>
 
 @section Scripts {

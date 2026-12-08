@@ -4,9 +4,8 @@ namespace CimolArul.Application.Services;
 
 public interface IInventoryService
 {
-    Task<IReadOnlyList<MenuVariantDto>> GetAllVariantsAsync(CancellationToken cancellationToken = default);
-    Task<MenuVariantDto?> GetVariantByIdAsync(int id, CancellationToken cancellationToken = default);
-    Task<MenuVariantDto> SetInitialStockAsync(int variantId, SetInitialStockRequest request, CancellationToken cancellationToken = default);
-    Task<MenuVariantDto> CorrectStockAsync(int variantId, CorrectStockRequest request, CancellationToken cancellationToken = default);
+    Task<InventoryOverviewDto> GetOverviewAsync(CancellationToken cancellationToken = default);
+    Task<CimolStockDto> SetInitialStockAsync(SetInitialStockRequest request, CancellationToken cancellationToken = default);
+    Task<CimolStockDto> CorrectStockAsync(CorrectStockRequest request, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<StockMovementDto>> GetRecentMovementsAsync(int limit = 50, CancellationToken cancellationToken = default);
 }

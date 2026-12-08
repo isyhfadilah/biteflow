@@ -1,0 +1,8 @@
+{
+  "name": "cimol-arul",
+  "private": true,
+  "scripts": {
+    "auto-commit": "bun scripts/auto-commit.mjs",
+    "auto-commit:dry": "bun scripts/auto-commit.mjs --dry-run"
+  }
+}

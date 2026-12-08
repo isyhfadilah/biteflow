@@ -7,7 +7,8 @@ using Microsoft.EntityFrameworkCore;
 namespace CimolArul.Infrastructure.Persistence;
 
 /// <summary>
-/// Data awal akun internal (FR-01) serta varian menu, harga, dan stok awal (BR-03).
+/// Data awal akun internal (FR-01), stok bahan adonan cimol keseluruhan (15 kg),
+/// dan ukuran porsi Cimol Aa Arul (BR-03).
 /// </summary>
 public static class DbSeeder
 {
@@ -23,14 +24,17 @@ public static class DbSeeder
             );
         }
 
+        if (!await dbContext.CimolStocks.AnyAsync())
+        {
+            dbContext.CimolStocks.Add(new CimolStock("Adonan Cimol Siap Goreng", 15000)); // 15 kg
+        }
+
         if (!await dbContext.MenuVariants.AnyAsync())
         {
             dbContext.MenuVariants.AddRange(
-                new MenuVariant("Cimol Original Gurih", new Money(10000m), 50, "Cimol kopong renyah dengan bumbu asin gurih."),
-                new MenuVariant("Cimol Bojot Pedas Daun Jeruk", new Money(12000m), 50, "Cimol hangat dibalur minyak bawang pedas dan daun jeruk."),
-                new MenuVariant("Cimol Balado Manis Pedas", new Money(12000m), 40, "Cimol dengan taburan bumbu balado pedas manis."),
-                new MenuVariant("Cimol Keju Lumer", new Money(15000m), 30, "Cimol isi keju mozzarella lumer di dalam."),
-                new MenuVariant("Cimol BBQ", new Money(12000m), 40, "Cimol renyah dengan bumbu barbeque.")
+                new MenuVariant("Cimol Kecil", new Money(5000m), 100, "Porsi ringan (±100g), bebas pilih atau mix bumbu."),
+                new MenuVariant("Cimol Sedang", new Money(10000m), 200, "Porsi reguler favorit (±200g), bebas pilih atau mix bumbu."),
+                new MenuVariant("Cimol Jumbo", new Money(15000m), 300, "Porsi puas buat rame-rame (±300g), bebas pilih atau mix bumbu.")
             );
         }
 

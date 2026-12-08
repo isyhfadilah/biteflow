@@ -5,23 +5,31 @@ namespace CimolArul.Application.Mappings;
 
 public static class DomainToDtoExtensions
 {
-    public static MenuVariantDto ToDto(this MenuVariant variant) =>
+    public static CimolStockDto ToDto(this CimolStock stock) =>
         new(
-            variant.Id,
-            variant.Name,
-            variant.Description,
-            variant.Price.Amount,
-            variant.Price.Currency,
-            variant.StockQuantity,
-            variant.IsAvailable);
+            stock.Id,
+            stock.MaterialName,
+            stock.AvailableGrams,
+            Math.Round(stock.AvailableGrams / 1000m, 2),
+            stock.UpdatedAtUtc);
+
+    public static MenuVariantDto ToDto(this MenuVariant portion, int availableGrams) =>
+        new(
+            portion.Id,
+            portion.Name,
+            portion.Description,
+            portion.Price.Amount,
+            portion.Price.Currency,
+            portion.DoughGramsPerPortion,
+            portion.DoughGramsPerPortion > 0 ? availableGrams / portion.DoughGramsPerPortion : 0);
 
     public static StockMovementDto ToDto(this StockMovement movement) =>
         new(
             movement.Id,
-            movement.MenuVariantId,
+            movement.CimolStockId,
             movement.Type.ToString(),
-            movement.QuantityDelta,
-            movement.StockAfter,
+            movement.GramsDelta,
+            movement.GramsAfter,
             movement.RecordedBy,
             movement.Note,
             movement.OccurredAtUtc);
@@ -30,7 +38,10 @@ public static class DomainToDtoExtensions
         new(
             item.MenuVariantId,
             item.VariantName,
+            item.Flavors.Flavors,
+            item.Flavors.Summary,
             item.UnitPrice.Amount,
+            item.DoughGramsPerPortion,
             item.Quantity,
             item.Subtotal.Amount);
 
@@ -45,5 +56,6 @@ public static class DomainToDtoExtensions
             order.Notes,
             order.TotalAmount.Amount,
             order.TotalAmount.Currency,
+            order.TotalDoughGrams,
             order.Items.Select(i => i.ToDto()).ToList());
 }
