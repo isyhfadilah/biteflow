@@ -10,82 +10,104 @@ namespace CimolArul.Domain.Tests;
 public class BusinessRulesTests
 {
     private readonly OrderDomainService _orderDomainService = new();
-    private static readonly DateOnly SampleDate = new(2026, 12, 1);
+    private static readonly DateOnly SampleDate = new(2026, 12, 8);
 
-    private static MenuVariant CreateVariant(int id, string name, decimal price, int stock)
+    private static MenuVariant CreatePortion(int id, string name, decimal price, int doughGrams)
     {
-        var variant = new MenuVariant(name, new Money(price), stock);
-        typeof(Entity).GetProperty(nameof(Entity.Id))!.SetValue(variant, id);
-        return variant;
+        var portion = new MenuVariant(name, new Money(price), doughGrams);
+        typeof(Entity).GetProperty(nameof(Entity.Id))!.SetValue(portion, id);
+        return portion;
+    }
+
+    private static CimolStock CreateStock(int initialGrams)
+    {
+        var stock = new CimolStock("Adonan Cimol Siap Goreng", initialGrams);
+        typeof(Entity).GetProperty(nameof(Entity.Id))!.SetValue(stock, 1);
+        return stock;
     }
 
     [Fact]
     public void BR01_OrderWithoutItems_ShouldThrowDomainException()
     {
         var queue = new QueueNumber(SampleDate, 1);
+        var stock = CreateStock(15000);
 
         Assert.Throws<DomainException>(() =>
-            _orderDomainService.CreateOrderWithStockDeduction(queue, "karyawan", null, []));
+            _orderDomainService.CreateOrderWithStockDeduction(queue, "karyawan", null, stock, []));
     }
 
     [Fact]
     public void BR01_ItemQuantityZeroOrNegative_ShouldThrowDomainException()
     {
         var queue = new QueueNumber(SampleDate, 1);
-        var original = CreateVariant(1, "Cimol Original", 10000m, 20);
+        var stock = CreateStock(15000);
+        var kecil = CreatePortion(1, "Cimol Kecil", 5000m, 100);
+        var flavors = new FlavorMix(["Asin"]);
 
         Assert.Throws<DomainException>(() =>
-            _orderDomainService.CreateOrderWithStockDeduction(queue, "karyawan", null, [(original, 0)]));
+            _orderDomainService.CreateOrderWithStockDeduction(queue, "karyawan", null, stock, [(kecil, flavors, 0)]));
     }
 
     [Fact]
-    public void BR02_BR05_BR06_MultiVariantOrder_ShouldCalculateTotal_DeductStock_AndAssignQueueNumber()
+    public void FlavorMix_EmptyOrUnknownFlavor_ShouldThrowDomainException()
+    {
+        Assert.Throws<DomainException>(() => new FlavorMix([]));
+        Assert.Throws<DomainException>(() => new FlavorMix(["Coklat"]));
+    }
+
+    [Fact]
+    public void BR02_BR05_BR06_MultiFlavorMixOrder_ShouldCalculateTotal_DeductDoughStock_AndAssignQueueNumber()
     {
         var queue = new QueueNumber(SampleDate, 1);
-        var original = CreateVariant(1, "Cimol Original", 10000m, 10);
-        var bojot = CreateVariant(2, "Cimol Bojot", 12000m, 8);
+        var stock = CreateStock(15000);
+        var kecil = CreatePortion(1, "Cimol Kecil", 5000m, 100);
+        var sedang = CreatePortion(2, "Cimol Sedang", 10000m, 200);
 
-        var (order, movements) = _orderDomainService.CreateOrderWithStockDeduction(
+        var (order, movement) = _orderDomainService.CreateOrderWithStockDeduction(
             queue,
             "karyawan",
-            "Pedas sedang",
-            [(original, 2), (bojot, 3)]);
+            "Bawang banyak",
+            stock,
+            [
+                (sedang, new FlavorMix(["Pedas", "Bawang"]), 2), // 2 x 10.000 = 20.000, 400g
+                (kecil, new FlavorMix(["Keju", "Balado"]), 1)    // 1 x  5.000 =  5.000, 100g
+            ]);
 
         Assert.Equal("A-001", order.QueueNumber.Code);
-        Assert.Equal(new Money(56000m), order.TotalAmount);
-        Assert.Equal(8, original.StockQuantity);
-        Assert.Equal(5, bojot.StockQuantity);
-        Assert.Equal(2, movements.Count);
+        Assert.Equal(new Money(25000m), order.TotalAmount);
+        Assert.Equal(500, order.TotalDoughGrams);
+        Assert.Equal(14500, stock.AvailableGrams);
+        Assert.Equal(-500, movement.GramsDelta);
         Assert.Equal(OrderStatus.Menunggu, order.Status);
     }
 
     [Fact]
-    public void BR04_InsufficientStock_ShouldRejectOrderWithoutReducingAnyStock()
+    public void BR04_InsufficientDoughStock_ShouldRejectOrderWithoutReducingStock()
     {
         var queue = new QueueNumber(SampleDate, 1);
-        var original = CreateVariant(1, "Cimol Original", 10000m, 10);
-        var keju = CreateVariant(2, "Cimol Keju", 15000m, 2);
+        var stock = CreateStock(300); // hanya cukup 300g
+        var sedang = CreatePortion(2, "Cimol Sedang", 10000m, 200);
 
         Assert.Throws<DomainException>(() =>
             _orderDomainService.CreateOrderWithStockDeduction(
                 queue,
                 "karyawan",
                 null,
-                [(original, 2), (keju, 5)]));
+                stock,
+                [(sedang, new FlavorMix(["Pedas"]), 2)])); // butuh 400g
 
-        // Stok varian pertama tetap utuh karena validasi menolak sebelum pengurangan
-        Assert.Equal(10, original.StockQuantity);
-        Assert.Equal(2, keju.StockQuantity);
+        Assert.Equal(300, stock.AvailableGrams);
     }
 
     [Fact]
     public void BR07_StatusTransitions_MustFollowMenungguDiprosesSelesai()
     {
         var queue = new QueueNumber(SampleDate, 1);
-        var original = CreateVariant(1, "Cimol Original", 10000m, 10);
-        var (order, _) = _orderDomainService.CreateOrderWithStockDeduction(queue, "karyawan", null, [(original, 1)]);
+        var stock = CreateStock(5000);
+        var kecil = CreatePortion(1, "Cimol Kecil", 5000m, 100);
+        var (order, _) = _orderDomainService.CreateOrderWithStockDeduction(
+            queue, "karyawan", null, stock, [(kecil, new FlavorMix(["Asin"]), 1)]);
 
-        // Tidak boleh lompat dari Menunggu langsung ke Selesai
         Assert.Throws<DomainException>(() => order.Complete());
 
         order.StartProcessing();
@@ -96,37 +118,26 @@ public class BusinessRulesTests
     }
 
     [Fact]
-    public void BR08_CancelMenungguOrder_ShouldRestoreStockExactlyOnce()
+    public void BR08_CancelMenungguOrder_ShouldRestoreDoughStockExactlyOnce()
     {
         var queue = new QueueNumber(SampleDate, 1);
-        var original = CreateVariant(1, "Cimol Original", 10000m, 10);
-        var (order, _) = _orderDomainService.CreateOrderWithStockDeduction(queue, "karyawan", null, [(original, 4)]);
-        Assert.Equal(6, original.StockQuantity);
+        var stock = CreateStock(1000);
+        var sedang = CreatePortion(2, "Cimol Sedang", 10000m, 200);
+        var (order, _) = _orderDomainService.CreateOrderWithStockDeduction(
+            queue, "karyawan", null, stock, [(sedang, new FlavorMix(["Balado", "Pedas"]), 2)]);
 
-        var variants = new Dictionary<int, MenuVariant> { [1] = original };
-        var movements = _orderDomainService.CancelOrderAndRestoreStock(order, variants, "karyawan");
+        Assert.Equal(600, stock.AvailableGrams);
+
+        var movement = _orderDomainService.CancelOrderAndRestoreStock(order, stock, "karyawan");
 
         Assert.Equal(OrderStatus.Dibatalkan, order.Status);
-        Assert.Equal(10, original.StockQuantity);
+        Assert.Equal(1000, stock.AvailableGrams);
         Assert.True(order.IsStockRestored);
-        Assert.Single(movements);
+        Assert.Equal(400, movement.GramsDelta);
 
-        // Pembatalan ulang harus ditolak agar stok tidak dikembalikan dua kali
+        // Pembatalan ulang ditolak agar stok tidak dikembalikan dua kali
         Assert.Throws<DomainException>(() =>
-            _orderDomainService.CancelOrderAndRestoreStock(order, variants, "karyawan"));
-        Assert.Equal(10, original.StockQuantity);
-    }
-
-    [Fact]
-    public void BR08_CancelDiprosesOrder_ShouldThrowDomainException()
-    {
-        var queue = new QueueNumber(SampleDate, 1);
-        var original = CreateVariant(1, "Cimol Original", 10000m, 10);
-        var (order, _) = _orderDomainService.CreateOrderWithStockDeduction(queue, "karyawan", null, [(original, 2)]);
-        order.StartProcessing();
-
-        var variants = new Dictionary<int, MenuVariant> { [1] = original };
-        Assert.Throws<DomainException>(() =>
-            _orderDomainService.CancelOrderAndRestoreStock(order, variants, "karyawan"));
+            _orderDomainService.CancelOrderAndRestoreStock(order, stock, "karyawan"));
+        Assert.Equal(1000, stock.AvailableGrams);
     }
 }

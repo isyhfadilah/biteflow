@@ -9,20 +9,20 @@ Content-Type: application/json
   "password": "karyawan123"
 }
 
-### 2. Lihat Persediaan Varian Cimol (FR-08)
+### 2. Lihat Stok Adonan, Ukuran Porsi, & Pilihan Bumbu (FR-08)
 GET {{CimolArul_HostAddress}}/api/inventory
 Accept: application/json
 
-### 3. Catat Pesanan Baru (FR-02, FR-03, FR-04) -> otomatis dapat Nomor Antrean A-001 & stok berkurang
+### 3. Catat Pesanan Baru (FR-02, FR-03, FR-04) -> Mix bumbu bebas!
 POST {{CimolArul_HostAddress}}/api/orders
 Content-Type: application/json
 
 {
   "recordedBy": "karyawan",
-  "notes": "Pedas sedang, daun jeruk banyak",
+  "notes": "Pedas sedang, bawang banyak",
   "items": [
-    { "menuVariantId": 1, "quantity": 2 },
-    { "menuVariantId": 2, "quantity": 1 }
+    { "menuVariantId": 2, "flavors": ["Pedas", "Bawang"], "quantity": 2 },
+    { "menuVariantId": 1, "flavors": ["Keju", "Balado"], "quantity": 1 }
   ]
 }
 
@@ -30,22 +30,22 @@ Content-Type: application/json
 GET {{CimolArul_HostAddress}}/api/orders/queue
 Accept: application/json
 
-### 5. Ubah Status: Menunggu -> Diproses (FR-06, BR-07)
+### 5. Ubah Status: Menunggu -> Diproses -> Selesai (FR-06, BR-07)
 POST {{CimolArul_HostAddress}}/api/orders/1/process
 
-### 6. Ubah Status: Diproses -> Selesai (FR-06, BR-07)
+###
 POST {{CimolArul_HostAddress}}/api/orders/1/complete
 
-### 7. Koreksi Stok Fisik (FR-08)
-POST {{CimolArul_HostAddress}}/api/inventory/1/correct-stock
+### 6. Koreksi Stok Fisik Adonan (FR-08)
+POST {{CimolArul_HostAddress}}/api/inventory/correct-stock
 Content-Type: application/json
 
 {
-  "physicalQuantity": 45,
+  "physicalGrams": 12500,
   "recordedBy": "karyawan",
-  "reason": "Hasil penghitungan fisik sore hari"
+  "reason": "Hasil timbang fisik sore hari"
 }
 
-### 8. Dashboard Owner Hari Ini (FR-09)
+### 7. Dashboard Owner Hari Ini (FR-09)
 GET {{CimolArul_HostAddress}}/api/dashboard/today
 Accept: application/json
