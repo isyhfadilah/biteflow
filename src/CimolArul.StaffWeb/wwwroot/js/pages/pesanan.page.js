@@ -29,14 +29,19 @@ function createEmptyRow(defaultFlavor = true) {
 
 async function loadData() {
   try {
-    overview = await apiFetch("/api/inventory");
+    const [inv, queue] = await Promise.all([
+      apiFetch("/api/inventory"),
+      apiFetch("/api/orders/queue")
+    ]);
+    overview = inv;
     if (rows.length === 0) {
       rows = [createEmptyRow(true)];
       activeRowIndex = 0;
     }
 
-    document.getElementById("hero-stock-info").textContent =
-      `Sisa adonan: ${overview.stock.availableKilograms} kg (${overview.stock.availableGrams.toLocaleString("id-ID")} g)`;
+    const activeCount = queue.filter((o) => o.status === "Menunggu" || o.status === "Diproses").length;
+    document.getElementById("hero-stock-info").textContent = `${overview.stock.availableKilograms} kg`;
+    document.getElementById("hero-queue-info").textContent = `${activeCount} aktif`;
 
     renderAll();
   } catch (err) {
