@@ -1,5 +1,5 @@
 export function Logo({ sizeClass = "w-9 h-9", showWordmark = true, subtitle = "" }) {
-  const icon = `<img src="/images/biteflow-logo.svg?v=2" alt="BiteFlow Logo" class="${sizeClass} shrink-0 select-none" />`;
+  const icon = `<img src="/images/biteflow-logo.svg?v=3" alt="BiteFlow Logo" class="${sizeClass} shrink-0 select-none" />`;
 
   if (!showWordmark) return icon;
 
