@@ -1,25 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="bfm-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#3BA0F2"/>
-      <stop offset="100%" stop-color="#1E7AD0"/>
-    </linearGradient>
-    <linearGradient id="bfm-ball" x1="20" y1="14" x2="44" y2="36" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FDE047"/>
-      <stop offset="100%" stop-color="#F59E0B"/>
-    </linearGradient>
-  </defs>
-  <!-- Sky Blue App Icon -->
-  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#bfm-bg)"/>
-  <!-- 3 Smooth Golden Cimol Balls -->
-  <circle cx="23.5" cy="27" r="7.5" fill="#F59E0B"/>
-  <circle cx="40.5" cy="27" r="7.5" fill="#F59E0B"/>
-  <circle cx="32" cy="22.5" r="8.5" fill="url(#bfm-ball)"/>
-  <path d="M28.5 18.8C29.6 17.6 31.2 17.1 32.8 17.2" stroke="#FEF9C3" stroke-width="2" stroke-linecap="round"/>
-  <!-- Crisp Minimalist White Snack Cup -->
-  <path d="M16 30.5H48L44.2 50C43.8 51.8 42.2 53 40.3 53H23.7C21.8 53 20.2 51.8 19.8 50L16 30.5Z" fill="#FFFFFF"/>
-  <rect x="14.5" y="28.5" width="35" height="4.2" rx="2.1" fill="#F8FAFC"/>
-  <!-- Subtle Flow Accent Line on Cup -->
-  <path d="M24 41.5C26.5 39.2 29.5 39.2 32 41.5C34.5 43.8 37.5 43.8 40 41.5"
-        stroke="#2B90E8" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#2B90E8"/>
+  <!-- 3 clean flat golden cimol dots -->
+  <circle cx="22.5" cy="25" r="5.5" fill="#FBBF24"/>
+  <circle cx="41.5" cy="25" r="5.5" fill="#FBBF24"/>
+  <circle cx="32" cy="19.5" r="6.5" fill="#FCD34D"/>
+  <!-- 1 crisp minimalist white cup silhouette -->
+  <path d="M17 31H47L43.8 47.2C43.3 49.4 41.4 51 39.1 51H24.9C22.6 51 20.7 49.4 20.2 47.2L17 31Z" fill="#FFFFFF"/>
 </svg>

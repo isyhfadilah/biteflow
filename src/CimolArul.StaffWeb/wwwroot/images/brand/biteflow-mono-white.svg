@@ -1,13 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 56" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 56" fill="none">
   <rect x="4" y="4" width="48" height="48" rx="14" fill="#FFFFFF" fill-opacity="0.18"/>
-  <circle cx="20.8" cy="23.5" r="6" fill="#FFFFFF" fill-opacity="0.82"/>
-  <circle cx="35.2" cy="23.5" r="6" fill="#FFFFFF" fill-opacity="0.82"/>
-  <circle cx="28" cy="19.8" r="6.8" fill="#FFFFFF"/>
-  <path d="M14.5 26.5H41.5L38.3 43C38 44.5 36.6 45.5 35 45.5H21C19.4 45.5 18 44.5 17.7 43L14.5 26.5Z" fill="#FFFFFF"/>
-  <rect x="13.2" y="24.8" width="29.6" height="3.6" rx="1.8" fill="#FFFFFF"/>
-  <path d="M21.2 35.8C23.3 33.9 25.8 33.9 28 35.8C30.2 37.7 32.7 37.7 34.8 35.8"
-        stroke="#2B90E8" stroke-width="2.2" stroke-linecap="round"/>
-  <text x="64" y="36.5" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.6" fill="#FFFFFF">
+  <circle cx="20" cy="22" r="4.6" fill="#FFFFFF" fill-opacity="0.78"/>
+  <circle cx="36" cy="22" r="4.6" fill="#FFFFFF" fill-opacity="0.78"/>
+  <circle cx="28" cy="17.5" r="5.4" fill="#FFFFFF"/>
+  <path d="M15.2 27H40.8L38.1 40.8C37.7 42.6 36.1 44 34.2 44H21.8C19.9 44 18.3 42.6 17.9 40.8L15.2 27Z" fill="#FFFFFF"/>
+  <text x="64" y="36.5" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.6" fill="#FFFFFF">
     BiteFlow
   </text>
 </svg>
