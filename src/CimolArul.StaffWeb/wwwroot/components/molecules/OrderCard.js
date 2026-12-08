@@ -8,8 +8,8 @@ export function OrderCard({ order }) {
       (i) =>
         `<li class="flex items-start justify-between gap-2 text-xs py-1 border-b border-slate-50 last:border-0">
           <div>
-            <div class="text-slate-700 font-medium">${i.quantity}x ${i.variantName}</div>
-            <div class="text-[11px] text-sky-600">Bumbu: ${i.flavorSummary}</div>
+            <div class="text-slate-800 font-medium">${i.quantity}x ${i.variantName}</div>
+            <div class="text-[11px] text-amber-700 font-medium">Bumbu: ${i.flavorSummary}</div>
           </div>
           <span class="font-medium text-slate-700 tabular-nums shrink-0">${formatRupiah(i.subtotal)}</span>
         </li>`

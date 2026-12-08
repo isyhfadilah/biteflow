@@ -4,7 +4,7 @@ export const API_BASE =
 // Mode sementara tanpa login (nanti diambil dari session login di tahap akhir)
 export const CURRENT_STAFF = {
   username: "karyawan",
-  fullName: "Karyawan Cimol Aa Arul",
+  fullName: "Karyawan BiteFlow",
   role: "Karyawan"
 };
 
