@@ -38,7 +38,7 @@ body {
   width: 140px;
   height: 140px;
   border-radius: 9999px;
-  background: rgba(52, 211, 153, 0.16);
+  background: rgba(251, 191, 36, 0.16);
   top: -60px;
   right: -20px;
 }
@@ -54,8 +54,8 @@ body {
 }
 
 .queue-ticket {
-  background: var(--bf-mint-soft);
-  border: 1.5px dashed var(--bf-mint);
+  background: var(--bf-surface);
+  border: 1.5px dashed var(--bf-accent);
 }
 
 .bottom-nav-btn {
@@ -93,6 +93,6 @@ body {
 }
 
 .badge-Menunggu { background: var(--bf-primary-soft); color: var(--bf-primary-hover); }
-.badge-Diproses { background: var(--bf-navy-soft); color: var(--bf-navy); }
-.badge-Selesai { background: var(--bf-mint-soft); color: var(--bf-mint-dark); }
+.badge-Diproses { background: var(--bf-accent-soft); color: var(--bf-accent-dark); }
+.badge-Selesai { background: var(--bf-success-bg); color: var(--bf-success-text); }
 .badge-Dibatalkan { background: var(--bf-danger-bg); color: var(--bf-danger-text); }
