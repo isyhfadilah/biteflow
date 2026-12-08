@@ -51,7 +51,7 @@ async function loadInventory() {
           <div class="relative z-10">
             <div class="flex items-center gap-2">
               <span class="text-[11px] text-sky-100 font-medium">${currentStock.materialName}</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${lowStock ? "bg-rose-500 text-white" : "bg-emerald-400 text-slate-900"}">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${lowStock ? "bg-rose-500 text-white" : "bg-amber-400 text-slate-900"}">
                 ${lowStock ? "Menipis" : "Aman"}
               </span>
             </div>
@@ -77,7 +77,7 @@ async function loadInventory() {
         (p) => `
           <div class="surface-card rounded-xl p-3 text-center">
             <div class="text-[11px] font-medium text-slate-500">${p.name.replace("Cimol ", "")}</div>
-            <div class="font-display text-lg font-semibold text-slate-800 tabular-nums mt-0.5">${p.estimatedMaxPortions}</div>
+            <div class="font-display text-lg font-semibold text-amber-600 tabular-nums mt-0.5">${p.estimatedMaxPortions}</div>
             <div class="text-[10px] text-slate-400">porsi · ${p.doughGramsPerPortion}g</div>
           </div>
         `

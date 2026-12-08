@@ -33,7 +33,7 @@ function renderStats() {
 }
 
 function getActiveFilterStyle(filter) {
-  if (filter === "Diproses") return "bg-slate-800 text-white border-slate-800";
+  if (filter === "Diproses") return "bg-amber-500 text-white border-amber-500";
   if (filter === "Selesai") return "bg-emerald-500 text-white border-emerald-500";
   if (filter === "Dibatalkan") return "bg-rose-500 text-white border-rose-500";
   return "bg-sky-500 text-white border-sky-500";
