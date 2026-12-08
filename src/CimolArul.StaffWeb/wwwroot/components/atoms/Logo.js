@@ -1,29 +1,30 @@
-export const BRAND_MARK_SRC = "/images/brand/biteflow-mark.png";
+export const BRAND_MARK_SRC = "/images/brand/biteflow-mark.svg?v=6";
+export const BRAND_MARK_WHITE_SRC = "/images/brand/biteflow-mark-white.svg?v=6";
 
 /**
- * Reusable BiteFlow Logo Atom (Studio Brand Identity)
+ * Reusable BiteFlow Logo Atom (1-Color Negative-Space Identity)
  * @param {"mark" | "horizontal" | "stacked" | "mono"} variant
  * @param {"sm" | "md" | "lg"} size
  * @param {string} subtitle - Opsional, dipakai pada variant "horizontal"
  */
 export function Logo({ variant = "horizontal", size = "md", subtitle = "" } = {}) {
   const markSizes = {
-    sm: "w-7 h-7 rounded-lg",
-    md: "w-9 h-9 rounded-xl",
-    lg: "w-14 h-14 rounded-2xl"
+    sm: "w-7 h-7",
+    md: "w-9 h-9",
+    lg: "w-14 h-14"
   };
   const markCls = markSizes[size] || markSizes.md;
 
   if (variant === "mark") {
-    return `<img src="${BRAND_MARK_SRC}" alt="BiteFlow" class="${markCls} object-cover shrink-0 select-none" />`;
+    return `<img src="${BRAND_MARK_SRC}" alt="BiteFlow" class="${markCls} shrink-0 select-none" />`;
   }
 
   if (variant === "stacked") {
-    const iconCls = size === "sm" ? "w-11 h-11 rounded-xl" : size === "lg" ? "w-20 h-20 rounded-3xl" : "w-16 h-16 rounded-2xl";
+    const iconCls = size === "sm" ? "w-11 h-11" : size === "lg" ? "w-20 h-20" : "w-16 h-16";
     const textCls = size === "sm" ? "text-base" : size === "lg" ? "text-2xl" : "text-xl";
     return `
       <div class="inline-flex flex-col items-center gap-2 select-none">
-        <img src="${BRAND_MARK_SRC}" alt="BiteFlow" class="${iconCls} object-cover" />
+        <img src="${BRAND_MARK_SRC}" alt="BiteFlow" class="${iconCls}" />
         <div class="text-center leading-tight">
           <div class="font-bold text-slate-900 ${textCls} tracking-tight">
             Bite<span class="text-sky-600">Flow</span>
@@ -40,17 +41,16 @@ export function Logo({ variant = "horizontal", size = "md", subtitle = "" } = {}
     const textCls = size === "sm" ? "text-sm" : size === "lg" ? "text-xl" : "text-base";
     return `
       <div class="inline-flex items-center gap-2.5 select-none">
-        <img src="${BRAND_MARK_SRC}" alt="BiteFlow" class="${markCls} object-cover ring-2 ring-white/30 shrink-0" />
+        <img src="${BRAND_MARK_WHITE_SRC}" alt="BiteFlow" class="${markCls} shrink-0" />
         <span class="font-bold text-white ${textCls} tracking-tight">BiteFlow</span>
       </div>
     `;
   }
 
-  // Default: horizontal lockup
   const textCls = size === "sm" ? "text-sm" : size === "lg" ? "text-xl" : "text-[15px]";
   return `
     <div class="inline-flex items-center gap-2.5 select-none">
-      <img src="${BRAND_MARK_SRC}" alt="BiteFlow" class="${markCls} object-cover shrink-0" />
+      <img src="${BRAND_MARK_SRC}" alt="BiteFlow" class="${markCls} shrink-0" />
       <div>
         <div class="font-bold text-slate-900 ${textCls} leading-tight tracking-tight">
           Bite<span class="text-sky-600">Flow</span>

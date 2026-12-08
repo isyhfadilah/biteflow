@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <mask id="bf-truway-cut">
+      <rect width="64" height="64" fill="white"/>
+      <!-- Sweeping tapered Flow arc 1 (upper lane, Truway-inspired) -->
+      <path d="M4 46 C 14 28, 30 16, 52 12 C 34 21, 22 33, 15 56 L 4 56 Z" fill="black"/>
+      <!-- Sweeping tapered Flow arc 2 (lower fast lane) -->
+      <path d="M24 60 C 29 42, 39 30, 56 22 C 44 33, 38 45, 35 60 Z" fill="black"/>
+      <!-- Crisp circular Bite negative-space dot -->
+      <circle cx="49" cy="48" r="6.2" fill="black"/>
+    </mask>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="#2B90E8" mask="url(#bf-truway-cut)"/>
+</svg>
