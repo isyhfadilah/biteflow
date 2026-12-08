@@ -11,12 +11,6 @@ body {
   letter-spacing: -0.015em;
 }
 
-.font-script {
-  font-family: "Lobster Two", cursive;
-  font-style: italic;
-  font-weight: 700;
-}
-
 .bg-sky-cloud {
   background-color: var(--bf-bg-outer);
 }
