@@ -1,8 +1,8 @@
 export const BRAND_LOGOS = {
-  mark: "/images/brand/biteflow-mark.svg",
-  horizontal: "/images/brand/biteflow-horizontal.svg",
-  stacked: "/images/brand/biteflow-stacked.svg",
-  monoWhite: "/images/brand/biteflow-mono-white.svg"
+  mark: "/images/brand/biteflow-mark.svg?v=2",
+  horizontal: "/images/brand/biteflow-horizontal.svg?v=2",
+  stacked: "/images/brand/biteflow-stacked.svg?v=2",
+  monoWhite: "/images/brand/biteflow-mono-white.svg?v=2"
 };
 
 /**
