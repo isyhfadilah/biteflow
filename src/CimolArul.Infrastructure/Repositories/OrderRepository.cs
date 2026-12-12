@@ -37,6 +37,18 @@ public class OrderRepository : IOrderRepository
             .OrderBy(o => o.CreatedAtUtc)
             .ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<Order>> GetByDateRangeAsync(
+        DateOnly from,
+        DateOnly to,
+        CancellationToken cancellationToken = default)
+        => await _dbContext.Orders
+            .Include(o => o.Items)
+            .AsNoTracking()
+            .Where(o => o.QueueNumber.QueueDate >= from && o.QueueNumber.QueueDate <= to)
+            .OrderBy(o => o.QueueNumber.QueueDate)
+            .ThenBy(o => o.CreatedAtUtc)
+            .ToListAsync(cancellationToken);
+
     public async Task<int> GetNextQueueSequenceAsync(DateOnly date, CancellationToken cancellationToken = default)
     {
         var maxSequence = await _dbContext.Orders
