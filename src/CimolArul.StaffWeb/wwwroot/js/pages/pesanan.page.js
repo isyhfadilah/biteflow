@@ -385,6 +385,11 @@ if (closeBannerBtn) {
   });
 }
 
+const heroHomeMascot = document.getElementById("hero-home-mascot");
+if (heroHomeMascot) {
+  heroHomeMascot.innerHTML = CimolMascot({ variant: "happy", sizeClass: "w-10 h-10", animate: true });
+}
+
 mountTopBar(document.getElementById("topbar-root"), { subtitle: "Catat Pesanan" });
 mountBottomNav(document.getElementById("bottomnav-root"), "pesanan");
 loadData();
