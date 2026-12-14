@@ -75,22 +75,17 @@ function renderCollapsedRow(row, idx, portion, rowSubtotal) {
 }
 
 function renderExpandedRow(row, idx, rowSubtotal) {
-  const portionIcons = ["happy", "spicy", "cup"];
   const portionsHtml = overview.portions
-    .map((p, pIdx) => {
+    .map((p) => {
       const active = p.id === row.portionId;
       const cls = active
         ? "border-sky-400 bg-sky-50/70 text-sky-800"
         : "border-slate-200 bg-white text-slate-700 hover:border-sky-200";
-      const iconVariant = portionIcons[pIdx] || "happy";
       return `
         <button type="button" data-action="portion" data-row="${idx}" data-portion-id="${p.id}"
-                class="rounded-xl border p-2 text-left transition flex items-center justify-between gap-1 ${cls}">
-          <div class="min-w-0">
-            <div class="text-xs font-semibold truncate">${p.name.replace("Cimol ", "")}</div>
-            <div class="text-[11px] font-semibold text-sky-600 tabular-nums">${formatRupiah(p.price)}</div>
-          </div>
-          ${CimolMascot({ variant: iconVariant, sizeClass: "w-7 h-7" })}
+                class="rounded-xl border px-2.5 py-2 text-left transition ${cls}">
+          <div class="text-xs font-semibold truncate">${p.name.replace("Cimol ", "")}</div>
+          <div class="text-[11px] font-semibold text-sky-600 tabular-nums mt-0.5">${formatRupiah(p.price)}</div>
         </button>
       `;
     })
@@ -250,6 +245,14 @@ submitBtn.addEventListener("click", async () => {
     activeRowIndex = 0;
     notesInput.value = "";
 
+    const hasSpicy = created.items.some((i) =>
+      i.flavors.includes("Pedas") || i.flavors.includes("Balado")
+    );
+    document.getElementById("created-queue-mascot").innerHTML = CimolMascot({
+      variant: hasSpicy ? "spicy" : "happy",
+      sizeClass: "w-10 h-10",
+      animate: true
+    });
     document.getElementById("created-queue-code").textContent = created.queueCode;
     document.getElementById("created-queue-meta").textContent =
       `${formatRupiah(created.totalAmount)} · ${created.items.reduce((s, i) => s + i.quantity, 0)} porsi`;
