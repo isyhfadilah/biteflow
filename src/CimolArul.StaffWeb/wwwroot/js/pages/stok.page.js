@@ -69,7 +69,8 @@ async function loadInventory() {
           <div class="relative z-10">
             <div class="flex items-center gap-2">
               <span class="text-[11px] text-sky-100 font-medium">${currentStock.materialName}</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${lowStock ? "bg-rose-500 text-white" : "bg-amber-400 text-slate-900"}">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${lowStock ? "bg-rose-500 text-white shadow-sm" : "bg-white/20 text-white border border-white/25"}">
+                <span class="w-1.5 h-1.5 rounded-full ${lowStock ? "bg-white animate-pulse" : "bg-emerald-300"}"></span>
                 ${lowStock ? "Menipis" : "Aman"}
               </span>
             </div>
