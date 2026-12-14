@@ -4,9 +4,11 @@ import { CimolMascot } from "/components/atoms/CimolMascots.js";
 import { mountTopBar } from "/components/organisms/TopBar.js";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
 
+const CUSTOM_QUICK_PRICES = [3000, 7000, 20000, 25000];
+
 let overview = null;
-let rows = []; // Setiap row = 1 pilihan (portionId, flavors[], quantity) dalam 1 antrean
-let activeRowIndex = 0; // Hanya 1 kartu yang terbuka penuh agar layar tetap ringkas
+let rows = []; // { isCustom, portionId, customPrice, flavors[], quantity }
+let activeRowIndex = 0;
 
 const rowsEl = document.getElementById("portion-rows");
 const addRowBtn = document.getElementById("add-row-btn");
@@ -22,9 +24,40 @@ function defaultPortionId() {
 
 function createEmptyRow(defaultFlavor = true) {
   return {
+    isCustom: false,
     portionId: defaultPortionId(),
+    customPrice: 7000,
     flavors: defaultFlavor ? ["Asin"] : [],
     quantity: 1
+  };
+}
+
+function getRowMetrics(row) {
+  if (row.isCustom) {
+    const unitPrice = Number(row.customPrice) || 0;
+    const doughPerPortion = unitPrice >= 1000 ? Math.max(20, Math.round(unitPrice / 50)) : 0;
+    const valid = unitPrice >= 1000 && row.flavors.length > 0 && row.quantity > 0;
+    return {
+      label: unitPrice >= 1000 ? `Custom (${formatRupiah(unitPrice)})` : "Custom",
+      unitPrice,
+      doughPerPortion,
+      subtotal: unitPrice * row.quantity,
+      totalGrams: doughPerPortion * row.quantity,
+      valid
+    };
+  }
+
+  const portion = overview?.portions.find((p) => p.id === row.portionId);
+  if (!portion) {
+    return { label: "-", unitPrice: 0, doughPerPortion: 0, subtotal: 0, totalGrams: 0, valid: false };
+  }
+  return {
+    label: portion.name.replace("Cimol ", ""),
+    unitPrice: portion.price,
+    doughPerPortion: portion.doughGramsPerPortion,
+    subtotal: portion.price * row.quantity,
+    totalGrams: portion.doughGramsPerPortion * row.quantity,
+    valid: row.flavors.length > 0 && row.quantity > 0
   };
 }
 
@@ -50,23 +83,22 @@ async function loadData() {
   }
 }
 
-function renderCollapsedRow(row, idx, portion, rowSubtotal) {
-  const portionLabel = portion ? portion.name.replace("Cimol ", "") : "-";
+function renderCollapsedRow(row, idx, metrics) {
   const flavorText = row.flavors.length > 0 ? row.flavors.join(", ") : "Belum pilih bumbu";
-  const missingFlavor = row.flavors.length === 0;
+  const invalid = !metrics.valid;
 
   return `
-    <div class="surface-card rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 ${missingFlavor ? "border-rose-200 bg-rose-50/40" : ""}">
+    <div class="surface-card rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 ${invalid ? "border-rose-200 bg-rose-50/40" : ""}">
       <button type="button" data-action="expand" data-row="${idx}" class="flex-1 text-left min-w-0">
         <div class="flex items-center gap-1.5 text-xs">
           <span class="px-1.5 py-0.5 rounded-md bg-sky-50 text-sky-700 font-semibold text-[11px]">#${idx + 1}</span>
-          <span class="font-semibold text-slate-800">${row.quantity}x ${portionLabel}</span>
+          <span class="font-semibold text-slate-800 truncate">${row.quantity}x ${metrics.label}</span>
           <span class="text-slate-300">·</span>
-          <span class="${missingFlavor ? "text-rose-500" : "text-amber-700"} truncate">${flavorText}</span>
+          <span class="${row.flavors.length === 0 ? "text-rose-500" : "text-amber-700"} truncate">${flavorText}</span>
         </div>
       </button>
       <div class="flex items-center gap-2 shrink-0">
-        <span class="text-xs font-semibold text-slate-700 tabular-nums">${formatRupiah(rowSubtotal)}</span>
+        <span class="text-xs font-semibold text-slate-700 tabular-nums">${formatRupiah(metrics.subtotal)}</span>
         <button type="button" data-action="expand" data-row="${idx}" class="text-[11px] text-sky-600 font-medium hover:underline">Ubah</button>
         <button type="button" data-action="remove" data-row="${idx}" class="text-slate-400 hover:text-rose-500 text-sm leading-none px-0.5" title="Hapus">&times;</button>
       </div>
@@ -74,22 +106,66 @@ function renderCollapsedRow(row, idx, portion, rowSubtotal) {
   `;
 }
 
-function renderExpandedRow(row, idx, rowSubtotal) {
+function renderExpandedRow(row, idx, metrics) {
   const portionsHtml = overview.portions
     .map((p) => {
-      const active = p.id === row.portionId;
+      const active = !row.isCustom && p.id === row.portionId;
       const cls = active
         ? "border-sky-400 bg-sky-50/70 text-sky-800"
         : "border-slate-200 bg-white text-slate-700 hover:border-sky-200";
       return `
         <button type="button" data-action="portion" data-row="${idx}" data-portion-id="${p.id}"
-                class="rounded-xl border px-2.5 py-2 text-left transition ${cls}">
+                class="rounded-xl border px-3 py-2 text-left transition ${cls}">
           <div class="text-xs font-semibold truncate">${p.name.replace("Cimol ", "")}</div>
           <div class="text-[11px] font-semibold text-sky-600 tabular-nums mt-0.5">${formatRupiah(p.price)}</div>
         </button>
       `;
     })
     .join("");
+
+  const customCardCls = row.isCustom
+    ? "border-sky-400 bg-sky-50/70 text-sky-800"
+    : "border-dashed border-slate-300 bg-slate-50/50 text-slate-700 hover:border-sky-300";
+
+  const customPanelHtml = row.isCustom
+    ? `
+      <div class="rounded-xl bg-sky-50/50 border border-sky-100 p-3 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <label class="text-[11px] font-semibold text-slate-700" for="custom-price-input-${idx}">Nominal Harga Manual</label>
+          <span id="custom-grams-hint-${idx}" class="text-[11px] text-sky-700 font-medium tabular-nums">
+            ${metrics.doughPerPortion > 0 ? `≈ ${metrics.doughPerPortion}g adonan` : "Min. Rp 1.000"}
+          </span>
+        </div>
+        <div class="relative flex items-center">
+          <span class="absolute left-3 text-xs font-semibold text-slate-400">Rp</span>
+          <input id="custom-price-input-${idx}"
+                 data-action="custom-input"
+                 data-row="${idx}"
+                 type="number"
+                 inputmode="numeric"
+                 min="1000"
+                 step="500"
+                 value="${row.customPrice || ""}"
+                 placeholder="Contoh: 7000 atau 20000"
+                 class="w-full pl-9 pr-3 py-2 rounded-xl border border-sky-200 bg-white text-sm font-semibold text-slate-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-300" />
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${CUSTOM_QUICK_PRICES.map(
+            (amt) => `
+              <button type="button" data-action="custom-preset" data-row="${idx}" data-amount="${amt}"
+                      class="px-2.5 py-1 rounded-lg text-[11px] font-medium border transition ${
+                        Number(row.customPrice) === amt
+                          ? "bg-sky-500 text-white border-sky-500"
+                          : "bg-white text-slate-600 border-slate-200 hover:border-sky-300"
+                      }">
+                ${formatRupiah(amt)}
+              </button>
+            `
+          ).join("")}
+        </div>
+      </div>
+    `
+    : "";
 
   const flavorsHtml = overview.allowedFlavors
     .map((flavor) => {
@@ -113,7 +189,7 @@ function renderExpandedRow(row, idx, rowSubtotal) {
           ${rows.length > 1 ? `Porsi #${idx + 1} (Sedang Diisi)` : "Detail Pesanan"}
         </span>
         <div class="flex items-center gap-2">
-          <span class="text-xs font-semibold text-sky-600 tabular-nums">${formatRupiah(rowSubtotal)}</span>
+          <span id="row-subtotal-${idx}" class="text-xs font-semibold text-sky-600 tabular-nums">${formatRupiah(metrics.subtotal)}</span>
           ${
             rows.length > 1
               ? `<button type="button" data-action="remove" data-row="${idx}" class="text-[11px] text-rose-500 hover:text-rose-600 font-medium">Hapus</button>`
@@ -122,7 +198,17 @@ function renderExpandedRow(row, idx, rowSubtotal) {
         </div>
       </div>
 
-      <div class="grid grid-cols-3 gap-2">${portionsHtml}</div>
+      <!-- 2x2 Clean Grid: 3 Preset + 1 Custom -->
+      <div class="grid grid-cols-2 gap-2">
+        ${portionsHtml}
+        <button type="button" data-action="select-custom" data-row="${idx}"
+                class="rounded-xl border px-3 py-2 text-left transition ${customCardCls}">
+          <div class="text-xs font-semibold">Custom</div>
+          <div class="text-[11px] ${row.isCustom ? "text-sky-600 font-semibold" : "text-slate-400"} mt-0.5">Nominal lain</div>
+        </button>
+      </div>
+
+      ${customPanelHtml}
 
       <div>
         <div class="text-[11px] text-slate-400 mb-1.5">Bumbu (bisa pilih 1 atau mix):</div>
@@ -143,6 +229,31 @@ function renderExpandedRow(row, idx, rowSubtotal) {
   `;
 }
 
+function updateOrderTotalsUI() {
+  let totalPrice = 0;
+  let totalPorsi = 0;
+  let totalGrams = 0;
+  let allValid = rows.length > 0;
+
+  for (const row of rows) {
+    const m = getRowMetrics(row);
+    if (!m.valid) {
+      allValid = false;
+      continue;
+    }
+    totalPrice += m.subtotal;
+    totalPorsi += row.quantity;
+    totalGrams += m.totalGrams;
+  }
+
+  summaryMetaEl.textContent = `${totalPorsi} porsi · ${totalGrams}g adonan`;
+  totalEl.textContent = formatRupiah(totalPrice);
+  submitBtn.disabled = !allValid;
+  submitBtn.textContent = allValid
+    ? `Buat 1 Antrean (${totalPorsi} porsi) · ${formatRupiah(totalPrice)}`
+    : "Lengkapi nominal & minimal 1 bumbu";
+}
+
 function renderAll() {
   if (!overview) return;
 
@@ -151,36 +262,14 @@ function renderAll() {
 
   rowsEl.innerHTML = rows
     .map((row, idx) => {
-      const portion = overview.portions.find((p) => p.id === row.portionId);
-      const rowSubtotal = portion ? portion.price * row.quantity : 0;
+      const metrics = getRowMetrics(row);
       return idx === activeRowIndex
-        ? renderExpandedRow(row, idx, rowSubtotal)
-        : renderCollapsedRow(row, idx, portion, rowSubtotal);
+        ? renderExpandedRow(row, idx, metrics)
+        : renderCollapsedRow(row, idx, metrics);
     })
     .join("");
 
-  let totalPrice = 0;
-  let totalPorsi = 0;
-  let totalGrams = 0;
-  let allValid = rows.length > 0;
-
-  for (const row of rows) {
-    const p = overview.portions.find((x) => x.id === row.portionId);
-    if (!p || row.flavors.length === 0 || row.quantity <= 0) {
-      allValid = false;
-      continue;
-    }
-    totalPrice += p.price * row.quantity;
-    totalPorsi += row.quantity;
-    totalGrams += p.doughGramsPerPortion * row.quantity;
-  }
-
-  summaryMetaEl.textContent = `${totalPorsi} porsi · ${totalGrams}g adonan`;
-  totalEl.textContent = formatRupiah(totalPrice);
-  submitBtn.disabled = !allValid;
-  submitBtn.textContent = allValid
-    ? `Buat 1 Antrean (${totalPorsi} porsi) · ${formatRupiah(totalPrice)}`
-    : "Pilih minimal 1 bumbu di setiap porsi";
+  updateOrderTotalsUI();
 }
 
 rowsEl.addEventListener("click", (e) => {
@@ -195,7 +284,17 @@ rowsEl.addEventListener("click", (e) => {
   if (action === "expand") {
     activeRowIndex = idx;
   } else if (action === "portion") {
+    row.isCustom = false;
     row.portionId = Number(btn.dataset.portionId);
+  } else if (action === "select-custom") {
+    row.isCustom = true;
+    renderAll();
+    const input = document.getElementById(`custom-price-input-${idx}`);
+    if (input) input.focus();
+    return;
+  } else if (action === "custom-preset") {
+    row.isCustom = true;
+    row.customPrice = Number(btn.dataset.amount);
   } else if (action === "flavor") {
     const f = btn.dataset.flavor;
     if (row.flavors.includes(f)) row.flavors = row.flavors.filter((x) => x !== f);
@@ -212,10 +311,33 @@ rowsEl.addEventListener("click", (e) => {
   renderAll();
 });
 
+// Update harga manual tanpa kehilangan fokus keyboard HP
+rowsEl.addEventListener("input", (e) => {
+  const input = e.target.closest('input[data-action="custom-input"]');
+  if (!input) return;
+
+  const idx = Number(input.dataset.row);
+  const row = rows[idx];
+  if (!row) return;
+
+  row.customPrice = Number(input.value) || 0;
+  const m = getRowMetrics(row);
+
+  const subEl = document.getElementById(`row-subtotal-${idx}`);
+  if (subEl) subEl.textContent = formatRupiah(m.subtotal);
+
+  const hintEl = document.getElementById(`custom-grams-hint-${idx}`);
+  if (hintEl) {
+    hintEl.textContent = m.doughPerPortion > 0 ? `≈ ${m.doughPerPortion}g adonan` : "Min. Rp 1.000";
+  }
+
+  updateOrderTotalsUI();
+});
+
 addRowBtn.addEventListener("click", () => {
   const current = rows[activeRowIndex];
-  if (current && current.flavors.length === 0) {
-    showToast("Pilih minimal 1 bumbu dulu sebelum tambah porsi lain.", "info");
+  if (current && !getRowMetrics(current).valid) {
+    showToast("Lengkapi nominal & minimal 1 bumbu dulu sebelum tambah porsi lain.", "info");
     return;
   }
   rows.push(createEmptyRow(false));
@@ -225,7 +347,8 @@ addRowBtn.addEventListener("click", () => {
 
 submitBtn.addEventListener("click", async () => {
   const payloadItems = rows.map((r) => ({
-    menuVariantId: r.portionId,
+    menuVariantId: r.isCustom ? null : r.portionId,
+    customPrice: r.isCustom ? Number(r.customPrice) : null,
     flavors: overview.allowedFlavors.filter((f) => r.flavors.includes(f)),
     quantity: r.quantity
   }));
@@ -266,6 +389,6 @@ submitBtn.addEventListener("click", async () => {
   }
 });
 
-mountTopBar(document.getElementById("topbar-root"), { subtitle: "Catat Pesanan", onRefresh: loadData });
+mountTopBar(document.getElementById("topbar-root"), { subtitle: "Catat Pesanan" });
 mountBottomNav(document.getElementById("bottomnav-root"), "pesanan");
 loadData();
