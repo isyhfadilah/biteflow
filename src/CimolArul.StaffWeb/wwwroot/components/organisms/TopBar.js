@@ -1,5 +1,5 @@
 import { Logo } from "/components/atoms/Logo.js";
-import { createConfirmModal } from "/components/organisms/ConfirmModal.js";
+import { Button } from "/components/atoms/Button.js";
 import { clearStaffSession, getStaffSession } from "/js/api.js?v=2";
 
 function formatTodayShort() {
@@ -10,33 +10,96 @@ function formatTodayShort() {
   });
 }
 
-let logoutModal = null;
-function getLogoutModal() {
-  if (!logoutModal) {
+function formatTodayLong() {
+  return new Date().toLocaleDateString("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+}
+
+function getInitials(name) {
+  if (!name) return "K";
+  const parts = name.trim().split(/\s+/);
+  return parts.length >= 2
+    ? (parts[0][0] + parts[1][0]).toUpperCase()
+    : parts[0].slice(0, 2).toUpperCase();
+}
+
+let accountSheet = null;
+function openAccountSheet(staff) {
+  if (!accountSheet) {
     const host = document.createElement("div");
+    host.innerHTML = `
+      <div id="account-sheet-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-3">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-5 border border-slate-200 space-y-4" style="animation: fadeSlideUp 0.18s ease-out;">
+          <div class="flex items-center gap-3">
+            <div id="account-sheet-avatar" class="w-11 h-11 rounded-full bg-sky-100 text-sky-700 font-display text-sm font-bold flex items-center justify-center shrink-0"></div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <h3 id="account-sheet-name" class="text-sm font-semibold text-slate-900 truncate"></h3>
+                <span id="account-sheet-role" class="badge badge-Menunggu shrink-0"></span>
+              </div>
+              <p id="account-sheet-username" class="text-xs text-slate-500 truncate mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 flex items-center justify-between text-xs">
+            <span class="text-slate-500">Shift Hari Ini</span>
+            <span id="account-sheet-date" class="font-medium text-slate-700"></span>
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            ${Button({ id: "account-sheet-close", label: "Tutup", variant: "neutral", className: "flex-1 py-2.5 text-xs" })}
+            ${Button({ id: "account-sheet-logout", label: "Keluar dari Akun", variant: "dangerSoft", className: "flex-1 py-2.5 text-xs" })}
+          </div>
+        </div>
+      </div>
+    `;
     document.body.appendChild(host);
-    logoutModal = createConfirmModal(host);
+
+    const backdrop = host.querySelector("#account-sheet-backdrop");
+    const close = () => backdrop.classList.add("hidden");
+
+    host.querySelector("#account-sheet-close").addEventListener("click", close);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) close();
+    });
+    host.querySelector("#account-sheet-logout").addEventListener("click", () => {
+      clearStaffSession();
+      window.location.replace("/Login");
+    });
+
+    accountSheet = {
+      open(s) {
+        host.querySelector("#account-sheet-avatar").textContent = getInitials(s.fullName || s.username);
+        host.querySelector("#account-sheet-name").textContent = s.fullName || s.username;
+        host.querySelector("#account-sheet-role").textContent = s.role || "Karyawan";
+        host.querySelector("#account-sheet-username").textContent = `@${s.username}`;
+        host.querySelector("#account-sheet-date").textContent = formatTodayLong();
+        backdrop.classList.remove("hidden");
+      }
+    };
   }
-  return logoutModal;
+
+  accountSheet.open(staff);
 }
 
 export function mountTopBar(targetEl, { subtitle }) {
   const staff = getStaffSession();
+  const initials = staff ? getInitials(staff.fullName || staff.username) : "";
 
   targetEl.innerHTML = `
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/70 px-4 py-2.5 flex items-center justify-between gap-2">
       ${Logo({ variant: "horizontal", size: "md", subtitle })}
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2.5 shrink-0">
         <span class="text-xs font-medium text-slate-400">${formatTodayShort()}</span>
         ${
           staff
-            ? `<button id="topbar-logout-btn" type="button" title="Keluar (${staff.username})" aria-label="Keluar"
-                       class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
-                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                   <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                   <polyline points="16 17 21 12 16 7"/>
-                   <line x1="21" x2="9" y1="12" y2="12"/>
-                 </svg>
+            ? `<button id="topbar-account-btn" type="button" title="Akun: ${staff.fullName}" aria-label="Menu Akun"
+                       class="w-8 h-8 rounded-full bg-sky-50 border border-sky-200 text-sky-700 font-display text-xs font-semibold flex items-center justify-center hover:bg-sky-100 active:scale-95 transition">
+                 ${initials}
                </button>`
             : ""
         }
@@ -44,18 +107,8 @@ export function mountTopBar(targetEl, { subtitle }) {
     </header>
   `;
 
-  const logoutBtn = targetEl.querySelector("#topbar-logout-btn");
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", () => {
-      getLogoutModal().open({
-        title: "Keluar dari BiteFlow?",
-        message: `Sesi aktif (${staff.fullName}) akan diakhiri dan kamu akan kembali ke halaman login.`,
-        confirmLabel: "Ya, Keluar",
-        onConfirm: () => {
-          clearStaffSession();
-          window.location.replace("/Login");
-        }
-      });
-    });
+  const accountBtn = targetEl.querySelector("#topbar-account-btn");
+  if (accountBtn && staff) {
+    accountBtn.addEventListener("click", () => openAccountSheet(staff));
   }
 }
