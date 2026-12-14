@@ -6,9 +6,9 @@ import { mountTopBar } from "/components/organisms/TopBar.js";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
 import { createConfirmModal } from "/components/organisms/ConfirmModal.js";
 
-const FILTERS = ["Menunggu", "Diproses", "Selesai", "Dibatalkan", "Semua"];
+const FILTERS = ["Aktif", "Menunggu", "Diproses", "Selesai", "Dibatalkan"];
 let orders = [];
-let activeFilter = "Menunggu";
+let activeFilter = "Aktif";
 
 const filtersEl = document.getElementById("queue-filters");
 const listEl = document.getElementById("queue-list");
@@ -41,9 +41,18 @@ function getActiveFilterStyle(filter) {
   return "bg-sky-500 text-white border-sky-500";
 }
 
+function getOrdersByFilter(filter) {
+  if (filter === "Aktif") {
+    const processing = orders.filter((o) => o.status === "Diproses");
+    const waiting = orders.filter((o) => o.status === "Menunggu");
+    return [...processing, ...waiting];
+  }
+  return orders.filter((o) => o.status === filter);
+}
+
 function renderFilters() {
   filtersEl.innerHTML = FILTERS.map((f) => {
-    const count = f === "Semua" ? orders.length : orders.filter((o) => o.status === f).length;
+    const count = getOrdersByFilter(f).length;
     const cls =
       activeFilter === f
         ? getActiveFilterStyle(f)
@@ -53,7 +62,7 @@ function renderFilters() {
 }
 
 function renderList() {
-  const list = activeFilter === "Semua" ? orders : orders.filter((o) => o.status === activeFilter);
+  const list = getOrdersByFilter(activeFilter);
   if (list.length === 0) {
     listEl.innerHTML = `
       <div class="surface-card rounded-2xl p-6 text-center flex flex-col items-center gap-2">
