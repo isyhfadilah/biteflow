@@ -1,8 +1,8 @@
-import { apiFetch, CURRENT_STAFF } from "/js/api.js";
+import { apiFetch, CURRENT_STAFF } from "/js/api.js?v=2";
 import { showToast } from "/components/atoms/Toast.js";
 import { CimolMascot } from "/components/atoms/CimolMascots.js";
 import { OrderCard } from "/components/molecules/OrderCard.js";
-import { mountTopBar } from "/components/organisms/TopBar.js";
+import { mountTopBar } from "/components/organisms/TopBar.js?v=2";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
 import { createConfirmModal } from "/components/organisms/ConfirmModal.js";
 
