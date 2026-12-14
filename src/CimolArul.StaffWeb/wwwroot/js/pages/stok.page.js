@@ -15,19 +15,22 @@ const movementsEl = document.getElementById("movements-list");
 const modal = createStockModal(document.getElementById("modal-root"), {
   onSave: async ({ mode, grams, note, close }) => {
     try {
+      let updated;
       if (mode === "initial") {
-        await apiFetch("/api/inventory/initial-stock", {
+        updated = await apiFetch("/api/inventory/initial-stock", {
           method: "POST",
           body: JSON.stringify({ grams, recordedBy: CURRENT_STAFF.username, note })
         });
+        close();
+        showToast(`Stok awal dicatat: ${updated.availableKilograms} kg (${updated.availableGrams.toLocaleString("id-ID")} g).`, "success");
       } else {
-        await apiFetch("/api/inventory/correct-stock", {
+        updated = await apiFetch("/api/inventory/correct-stock", {
           method: "POST",
           body: JSON.stringify({ physicalGrams: grams, recordedBy: CURRENT_STAFF.username, reason: note })
         });
+        close();
+        showToast(`Koreksi fisik tersimpan: ${updated.availableKilograms} kg.`, "success");
       }
-      close();
-      showToast("Stok adonan berhasil diperbarui!");
       await loadInventory();
     } catch (err) {
       showToast(err.message, "error");

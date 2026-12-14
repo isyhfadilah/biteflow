@@ -4,6 +4,7 @@ import { CimolMascot } from "/components/atoms/CimolMascots.js";
 import { OrderCard } from "/components/molecules/OrderCard.js";
 import { mountTopBar } from "/components/organisms/TopBar.js";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
+import { createConfirmModal } from "/components/organisms/ConfirmModal.js";
 
 const FILTERS = ["Menunggu", "Diproses", "Selesai", "Dibatalkan", "Semua"];
 let orders = [];
@@ -11,6 +12,7 @@ let activeFilter = "Menunggu";
 
 const filtersEl = document.getElementById("queue-filters");
 const listEl = document.getElementById("queue-list");
+const confirmModal = createConfirmModal(document.getElementById("modal-root"));
 
 async function loadQueue() {
   try {
@@ -78,20 +80,36 @@ listEl.addEventListener("click", async (e) => {
   if (!btn) return;
   const id = Number(btn.dataset.id);
   const action = btn.dataset.action;
+  const targetOrder = orders.find((o) => o.id === id);
+  const code = targetOrder ? targetOrder.queueCode : `#${id}`;
+
+  if (action === "cancel") {
+    confirmModal.open({
+      title: `Batalkan Antrean ${code}?`,
+      message: `Pesanan ${code} (${targetOrder?.totalDoughGrams || 0}g adonan) akan dibatalkan dan stok adonan otomatis dikembalikan.`,
+      confirmLabel: "Ya, Batalkan",
+      onConfirm: async () => {
+        try {
+          await apiFetch(`/api/orders/${id}/cancel?cancelledBy=${encodeURIComponent(CURRENT_STAFF.username)}`, {
+            method: "POST"
+          });
+          showToast(`Antrean ${code} dibatalkan · Stok adonan dikembalikan.`, "info");
+          await loadQueue();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      }
+    });
+    return;
+  }
 
   try {
     if (action === "process") {
       await apiFetch(`/api/orders/${id}/process`, { method: "POST" });
-      showToast("Pesanan sedang diproses.");
+      showToast(`Antrean ${code} mulai diproses.`, "info");
     } else if (action === "complete") {
       await apiFetch(`/api/orders/${id}/complete`, { method: "POST" });
-      showToast("Pesanan selesai!");
-    } else if (action === "cancel") {
-      if (!confirm("Batalkan pesanan? Stok akan otomatis dikembalikan.")) return;
-      await apiFetch(`/api/orders/${id}/cancel?cancelledBy=${encodeURIComponent(CURRENT_STAFF.username)}`, {
-        method: "POST"
-      });
-      showToast("Pesanan dibatalkan & stok dikembalikan.");
+      showToast(`Antrean ${code} selesai!`, "success");
     }
     await loadQueue();
   } catch (err) {
