@@ -38,6 +38,23 @@
         </div>
       </div>
     </div>
+    <script>
+      (function () {
+        var splash = document.getElementById("splash-screen");
+        if (!splash) return;
+        try {
+          if (sessionStorage.getItem("biteflow_splash_seen")) {
+            splash.remove();
+            return;
+          }
+          sessionStorage.setItem("biteflow_splash_seen", "1");
+        } catch (e) {}
+        setTimeout(function () {
+          splash.classList.add("splash-hide");
+          setTimeout(function () { splash.remove(); }, 360);
+        }, 1150);
+      })();
+    </script>
 
     <!-- Top Brand Header -->
     <div class="hero-cup-card px-6 pt-10 pb-12 text-white relative">

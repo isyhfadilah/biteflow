@@ -1,4 +1,4 @@
-import { apiFetch, getStaffSession, setStaffSession } from "/js/api.js";
+import { apiFetch, getStaffSession, setStaffSession } from "/js/api.js?v=2";
 
 const SPLASH_KEY = "biteflow_splash_seen";
 
@@ -7,7 +7,6 @@ if (getStaffSession()) {
   window.location.replace("/");
 }
 
-const splashEl = document.getElementById("splash-screen");
 const formEl = document.getElementById("login-form");
 const usernameEl = document.getElementById("login-username");
 const passwordEl = document.getElementById("login-password");
@@ -16,22 +15,6 @@ const eyeIconEl = document.getElementById("eye-icon");
 const submitBtn = document.getElementById("login-submit");
 const errorBoxEl = document.getElementById("login-error");
 const errorTextEl = document.getElementById("login-error-text");
-
-function initSplash() {
-  if (!splashEl) return;
-
-  // Tampilkan splash sekali per sesi browser agar tidak mengganggu saat pindah/logout
-  if (sessionStorage.getItem(SPLASH_KEY)) {
-    splashEl.remove();
-    return;
-  }
-
-  sessionStorage.setItem(SPLASH_KEY, "1");
-  setTimeout(() => {
-    splashEl.classList.add("splash-hide");
-    setTimeout(() => splashEl.remove(), 360);
-  }, 1150);
-}
 
 function showError(message) {
   errorTextEl.textContent = message;
@@ -89,5 +72,3 @@ formEl.addEventListener("submit", async (e) => {
     submitBtn.textContent = "Masuk";
   }
 });
-
-initSplash();

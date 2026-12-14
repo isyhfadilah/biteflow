@@ -1,6 +1,6 @@
 import { Logo } from "/components/atoms/Logo.js";
 import { createConfirmModal } from "/components/organisms/ConfirmModal.js";
-import { clearStaffSession, getStaffSession } from "/js/api.js";
+import { clearStaffSession, getStaffSession } from "/js/api.js?v=2";
 
 function formatTodayShort() {
   return new Date().toLocaleDateString("id-ID", {
