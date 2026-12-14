@@ -4,7 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>@ViewData["Title"] — BiteFlow</title>
-  <link rel="icon" type="image/svg+xml" href="/images/brand/biteflow-mark.svg?v=7" />
+  <link rel="icon" type="image/svg+xml" href="/images/brand/biteflow-mark.svg?v=11" />
+  <script>
+    (function () {
+      var path = window.location.pathname.toLowerCase();
+      if (path === "/login" || path === "/brand") return;
+      try {
+        var raw = sessionStorage.getItem("biteflow_staff_session");
+        var s = raw ? JSON.parse(raw) : null;
+        if (!s || !s.username || s.role !== "Karyawan") {
+          window.location.replace("/Login");
+        }
+      } catch (e) {
+        window.location.replace("/Login");
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
