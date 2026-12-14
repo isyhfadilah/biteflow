@@ -1,7 +1,5 @@
 import { apiFetch, getStaffSession, setStaffSession } from "/js/api.js?v=2";
 
-const SPLASH_KEY = "biteflow_splash_seen";
-
 // Jika sudah login sebagai Karyawan, langsung arahkan ke beranda
 if (getStaffSession()) {
   window.location.replace("/");
