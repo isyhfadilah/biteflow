@@ -4,8 +4,6 @@ import { CimolMascot } from "/components/atoms/CimolMascots.js";
 import { mountTopBar } from "/components/organisms/TopBar.js";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
 
-const CUSTOM_QUICK_PRICES = [3000, 7000, 20000, 25000];
-
 let overview = null;
 let rows = []; // { isCustom, portionId, customPrice, flavors[], quantity }
 let activeRowIndex = 0;
@@ -26,7 +24,7 @@ function createEmptyRow(defaultFlavor = true) {
   return {
     isCustom: false,
     portionId: defaultPortionId(),
-    customPrice: 7000,
+    customPrice: "",
     flavors: defaultFlavor ? ["Asin"] : [],
     quantity: 1
   };
@@ -115,57 +113,13 @@ function renderExpandedRow(row, idx, metrics) {
         : "border-slate-200 bg-white text-slate-700 hover:border-sky-200";
       return `
         <button type="button" data-action="portion" data-row="${idx}" data-portion-id="${p.id}"
-                class="rounded-xl border px-3 py-2 text-left transition ${cls}">
+                class="rounded-xl border px-2.5 py-2 text-left transition ${cls}">
           <div class="text-xs font-semibold truncate">${p.name.replace("Cimol ", "")}</div>
           <div class="text-[11px] font-semibold text-sky-600 tabular-nums mt-0.5">${formatRupiah(p.price)}</div>
         </button>
       `;
     })
     .join("");
-
-  const customCardCls = row.isCustom
-    ? "border-sky-400 bg-sky-50/70 text-sky-800"
-    : "border-dashed border-slate-300 bg-slate-50/50 text-slate-700 hover:border-sky-300";
-
-  const customPanelHtml = row.isCustom
-    ? `
-      <div class="rounded-xl bg-sky-50/50 border border-sky-100 p-3 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <label class="text-[11px] font-semibold text-slate-700" for="custom-price-input-${idx}">Nominal Harga Manual</label>
-          <span id="custom-grams-hint-${idx}" class="text-[11px] text-sky-700 font-medium tabular-nums">
-            ${metrics.doughPerPortion > 0 ? `≈ ${metrics.doughPerPortion}g adonan` : "Min. Rp 1.000"}
-          </span>
-        </div>
-        <div class="relative flex items-center">
-          <span class="absolute left-3 text-xs font-semibold text-slate-400">Rp</span>
-          <input id="custom-price-input-${idx}"
-                 data-action="custom-input"
-                 data-row="${idx}"
-                 type="number"
-                 inputmode="numeric"
-                 min="1000"
-                 step="500"
-                 value="${row.customPrice || ""}"
-                 placeholder="Contoh: 7000 atau 20000"
-                 class="w-full pl-9 pr-3 py-2 rounded-xl border border-sky-200 bg-white text-sm font-semibold text-slate-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-300" />
-        </div>
-        <div class="flex flex-wrap gap-1.5">
-          ${CUSTOM_QUICK_PRICES.map(
-            (amt) => `
-              <button type="button" data-action="custom-preset" data-row="${idx}" data-amount="${amt}"
-                      class="px-2.5 py-1 rounded-lg text-[11px] font-medium border transition ${
-                        Number(row.customPrice) === amt
-                          ? "bg-sky-500 text-white border-sky-500"
-                          : "bg-white text-slate-600 border-slate-200 hover:border-sky-300"
-                      }">
-                ${formatRupiah(amt)}
-              </button>
-            `
-          ).join("")}
-        </div>
-      </div>
-    `
-    : "";
 
   const flavorsHtml = overview.allowedFlavors
     .map((flavor) => {
@@ -181,6 +135,10 @@ function renderExpandedRow(row, idx, metrics) {
       `;
     })
     .join("");
+
+  const customInputBorder = row.isCustom
+    ? "border-sky-400 bg-sky-50/40"
+    : "border-slate-200 bg-slate-50/60";
 
   return `
     <section class="surface-card rounded-2xl p-3.5 space-y-3 border-sky-200">
@@ -198,17 +156,26 @@ function renderExpandedRow(row, idx, metrics) {
         </div>
       </div>
 
-      <!-- 2x2 Clean Grid: 3 Preset + 1 Custom -->
-      <div class="grid grid-cols-2 gap-2">
-        ${portionsHtml}
-        <button type="button" data-action="select-custom" data-row="${idx}"
-                class="rounded-xl border px-3 py-2 text-left transition ${customCardCls}">
-          <div class="text-xs font-semibold">Custom</div>
-          <div class="text-[11px] ${row.isCustom ? "text-sky-600 font-semibold" : "text-slate-400"} mt-0.5">Nominal lain</div>
-        </button>
+      <!-- 3 Tombol Porsi Cepat + 1 Input Nominal Langsung -->
+      <div class="space-y-2">
+        <div id="portion-grid-${idx}" class="grid grid-cols-3 gap-2">${portionsHtml}</div>
+        <div class="relative flex items-center">
+          <span class="absolute left-3 text-xs font-medium text-slate-400">Rp</span>
+          <input id="custom-price-input-${idx}"
+                 data-action="custom-input"
+                 data-row="${idx}"
+                 type="number"
+                 inputmode="numeric"
+                 min="1000"
+                 step="500"
+                 value="${row.isCustom ? row.customPrice : ""}"
+                 placeholder="Atau ketik nominal lain (mis. 7000)"
+                 class="w-full pl-9 pr-20 py-2 rounded-xl border text-xs font-medium text-slate-800 placeholder:text-slate-400 tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-300 focus:border-sky-400 transition ${customInputBorder}" />
+          <span id="custom-grams-hint-${idx}" class="absolute right-3 text-[11px] text-sky-600 font-medium tabular-nums pointer-events-none">
+            ${row.isCustom && metrics.doughPerPortion > 0 ? `≈ ${metrics.doughPerPortion}g` : ""}
+          </span>
+        </div>
       </div>
-
-      ${customPanelHtml}
 
       <div>
         <div class="text-[11px] text-slate-400 mb-1.5">Bumbu (bisa pilih 1 atau mix):</div>
@@ -251,7 +218,7 @@ function updateOrderTotalsUI() {
   submitBtn.disabled = !allValid;
   submitBtn.textContent = allValid
     ? `Buat 1 Antrean (${totalPorsi} porsi) · ${formatRupiah(totalPrice)}`
-    : "Lengkapi nominal & minimal 1 bumbu";
+    : "Lengkapi nominal (min. Rp 1.000) & bumbu";
 }
 
 function renderAll() {
@@ -285,16 +252,8 @@ rowsEl.addEventListener("click", (e) => {
     activeRowIndex = idx;
   } else if (action === "portion") {
     row.isCustom = false;
+    row.customPrice = "";
     row.portionId = Number(btn.dataset.portionId);
-  } else if (action === "select-custom") {
-    row.isCustom = true;
-    renderAll();
-    const input = document.getElementById(`custom-price-input-${idx}`);
-    if (input) input.focus();
-    return;
-  } else if (action === "custom-preset") {
-    row.isCustom = true;
-    row.customPrice = Number(btn.dataset.amount);
   } else if (action === "flavor") {
     const f = btn.dataset.flavor;
     if (row.flavors.includes(f)) row.flavors = row.flavors.filter((x) => x !== f);
@@ -311,7 +270,7 @@ rowsEl.addEventListener("click", (e) => {
   renderAll();
 });
 
-// Update harga manual tanpa kehilangan fokus keyboard HP
+// Ketik nominal langsung -> otomatis pindah ke mode Custom tanpa kehilangan fokus keyboard
 rowsEl.addEventListener("input", (e) => {
   const input = e.target.closest('input[data-action="custom-input"]');
   if (!input) return;
@@ -320,15 +279,35 @@ rowsEl.addEventListener("input", (e) => {
   const row = rows[idx];
   if (!row) return;
 
-  row.customPrice = Number(input.value) || 0;
-  const m = getRowMetrics(row);
+  const raw = input.value.trim();
+  if (raw === "") {
+    row.isCustom = false;
+    row.customPrice = "";
+  } else {
+    row.isCustom = true;
+    row.customPrice = Number(raw) || 0;
+  }
 
+  // Update highlight tombol porsi tanpa re-render input
+  const grid = document.getElementById(`portion-grid-${idx}`);
+  if (grid) {
+    grid.querySelectorAll('button[data-action="portion"]').forEach((btn) => {
+      const isSelected = !row.isCustom && Number(btn.dataset.portionId) === row.portionId;
+      btn.className = `rounded-xl border px-2.5 py-2 text-left transition ${
+        isSelected
+          ? "border-sky-400 bg-sky-50/70 text-sky-800"
+          : "border-slate-200 bg-white text-slate-700 hover:border-sky-200"
+      }`;
+    });
+  }
+
+  const m = getRowMetrics(row);
   const subEl = document.getElementById(`row-subtotal-${idx}`);
   if (subEl) subEl.textContent = formatRupiah(m.subtotal);
 
   const hintEl = document.getElementById(`custom-grams-hint-${idx}`);
   if (hintEl) {
-    hintEl.textContent = m.doughPerPortion > 0 ? `≈ ${m.doughPerPortion}g adonan` : "Min. Rp 1.000";
+    hintEl.textContent = row.isCustom && m.doughPerPortion > 0 ? `≈ ${m.doughPerPortion}g` : "";
   }
 
   updateOrderTotalsUI();
