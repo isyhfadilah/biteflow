@@ -62,18 +62,6 @@ async function loadInventory() {
 
     currentStock = overview.stock;
     const lowStock = currentStock.availableGrams <= 2000;
-    const initialOrHighestStock = movementData.reduce(
-      (highest, movement) => Math.max(highest, movement.gramsAfter - movement.gramsDelta),
-      currentStock.availableGrams
-    );
-    const usedGrams = Math.max(0, initialOrHighestStock - currentStock.availableGrams);
-    const usedPercent = initialOrHighestStock > 0
-      ? Math.min(100, Math.round((usedGrams / initialOrHighestStock) * 100))
-      : 0;
-
-    document.getElementById("stock-used-value").textContent =
-      `${usedGrams.toLocaleString("id-ID")} g`;
-    document.getElementById("stock-used-percent").textContent = `${usedPercent}%`;
 
     stockCardEl.innerHTML = `
       <div class="space-y-2.5">
