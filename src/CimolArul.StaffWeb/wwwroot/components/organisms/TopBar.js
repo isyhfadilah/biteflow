@@ -1,5 +1,6 @@
 import { Logo } from "/components/atoms/Logo.js";
 import { Button } from "/components/atoms/Button.js";
+import { CimolMascot } from "/components/atoms/CimolMascots.js";
 import { clearStaffSession, getStaffSession } from "/js/api.js?v=2";
 
 function formatTodayShort() {
@@ -71,9 +72,9 @@ function openAccountSheet(staff) {
       window.location.replace("/Login");
     });
 
-    accountSheet = {
+      accountSheet = {
       open(s) {
-        host.querySelector("#account-sheet-avatar").textContent = getInitials(s.fullName || s.username);
+        host.querySelector("#account-sheet-avatar").innerHTML = CimolMascot({ mood: "chef", size: 34 });
         host.querySelector("#account-sheet-name").textContent = s.fullName || s.username;
         host.querySelector("#account-sheet-role").textContent = s.role || "Karyawan";
         host.querySelector("#account-sheet-username").textContent = `@${s.username}`;
@@ -88,7 +89,6 @@ function openAccountSheet(staff) {
 
 export function mountTopBar(targetEl, { subtitle }) {
   const staff = getStaffSession();
-  const initials = staff ? getInitials(staff.fullName || staff.username) : "";
 
   targetEl.innerHTML = `
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/70 px-4 py-2.5 flex items-center justify-between gap-2">
@@ -98,8 +98,8 @@ export function mountTopBar(targetEl, { subtitle }) {
         ${
           staff
             ? `<button id="topbar-account-btn" type="button" title="Akun: ${staff.fullName}" aria-label="Menu Akun"
-                       class="w-8 h-8 rounded-full bg-sky-50 border border-sky-200 text-sky-700 font-display text-xs font-semibold flex items-center justify-center hover:bg-sky-100 active:scale-95 transition">
-                 ${initials}
+                       class="w-9 h-9 rounded-full bg-sky-50 border border-sky-200/90 flex items-center justify-center hover:bg-sky-100 active:scale-95 transition overflow-hidden">
+                 ${CimolMascot({ mood: "chef", size: 28 })}
                </button>`
             : ""
         }
