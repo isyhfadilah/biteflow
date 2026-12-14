@@ -378,6 +378,13 @@ submitBtn.addEventListener("click", async () => {
   }
 });
 
+const closeBannerBtn = document.getElementById("close-queue-banner");
+if (closeBannerBtn) {
+  closeBannerBtn.addEventListener("click", () => {
+    document.getElementById("queue-created-banner").classList.add("hidden");
+  });
+}
+
 mountTopBar(document.getElementById("topbar-root"), { subtitle: "Catat Pesanan" });
 mountBottomNav(document.getElementById("bottomnav-root"), "pesanan");
 loadData();
