@@ -350,11 +350,14 @@ submitBtn.addEventListener("click", async () => {
     const hasSpicy = created.items.some((i) =>
       i.flavors.includes("Pedas") || i.flavors.includes("Balado")
     );
-    document.getElementById("created-queue-mascot").innerHTML = CimolMascot({
-      variant: hasSpicy ? "spicy" : "happy",
-      sizeClass: "w-10 h-10",
-      animate: true
-    });
+    const mascotEl = document.getElementById("created-queue-mascot");
+    if (mascotEl) {
+      mascotEl.innerHTML = CimolMascot({
+        variant: hasSpicy ? "spicy" : "happy",
+        sizeClass: "w-10 h-10",
+        animate: true
+      });
+    }
     document.getElementById("created-queue-code").textContent = created.queueCode;
     document.getElementById("created-queue-meta").textContent =
       `${formatRupiah(created.totalAmount)} · ${created.items.reduce((s, i) => s + i.quantity, 0)} porsi`;
