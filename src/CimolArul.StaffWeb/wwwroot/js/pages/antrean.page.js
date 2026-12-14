@@ -34,13 +34,6 @@ function renderStats() {
     String(orders.filter((o) => o.status === "Selesai").length);
 }
 
-function getActiveFilterStyle(filter) {
-  if (filter === "Diproses") return "bg-amber-500 text-white border-amber-500";
-  if (filter === "Selesai") return "bg-emerald-500 text-white border-emerald-500";
-  if (filter === "Dibatalkan") return "bg-rose-500 text-white border-rose-500";
-  return "bg-sky-500 text-white border-sky-500";
-}
-
 function getOrdersByFilter(filter) {
   if (filter === "Aktif") {
     const processing = orders.filter((o) => o.status === "Diproses");
@@ -55,7 +48,7 @@ function renderFilters() {
     const count = getOrdersByFilter(f).length;
     const cls =
       activeFilter === f
-        ? getActiveFilterStyle(f)
+        ? "bg-sky-500 text-white border-sky-500"
         : "bg-white text-slate-600 border-slate-200 hover:border-sky-200";
     return `<button data-filter="${f}" class="px-3 py-1.5 rounded-full border text-xs font-medium shrink-0 transition ${cls}">${f} (${count})</button>`;
   }).join("");
