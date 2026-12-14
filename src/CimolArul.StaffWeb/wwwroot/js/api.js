@@ -1,11 +1,50 @@
 export const API_BASE =
   (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) || "http://localhost:5150";
 
-// Mode sementara tanpa login (nanti diambil dari session login di tahap akhir)
+const SESSION_KEY = "biteflow_staff_session";
+
+export function getStaffSession() {
+  try {
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.username || parsed.role !== "Karyawan") return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+export function setStaffSession(user) {
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
+}
+
+export function clearStaffSession() {
+  sessionStorage.removeItem(SESSION_KEY);
+}
+
+export function requireStaffAuth() {
+  const session = getStaffSession();
+  if (!session) {
+    window.location.replace("/Login");
+    return null;
+  }
+  return session;
+}
+
 export const CURRENT_STAFF = {
-  username: "karyawan",
-  fullName: "Karyawan BiteFlow",
-  role: "Karyawan"
+  get userId() {
+    return getStaffSession()?.userId ?? 0;
+  },
+  get username() {
+    return getStaffSession()?.username ?? "karyawan";
+  },
+  get fullName() {
+    return getStaffSession()?.fullName ?? "Karyawan BiteFlow";
+  },
+  get role() {
+    return getStaffSession()?.role ?? "Karyawan";
+  }
 };
 
 export function formatRupiah(amount) {
