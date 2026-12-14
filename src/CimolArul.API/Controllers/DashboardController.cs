@@ -26,4 +26,14 @@ public class DashboardController : ControllerBase
         var summary = await _dashboardService.GetTodaySummaryAsync(date, cancellationToken);
         return Ok(summary);
     }
+
+    [HttpGet("report")]
+    public async Task<ActionResult<SalesReportDto>> GetSalesReport(
+        [FromQuery] DateOnly from,
+        [FromQuery] DateOnly to,
+        CancellationToken cancellationToken = default)
+    {
+        var report = await _dashboardService.GetSalesReportAsync(from, to, cancellationToken);
+        return Ok(report);
+    }
 }

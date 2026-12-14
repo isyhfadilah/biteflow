@@ -6,6 +6,17 @@
 <!-- Kartu Utama Stok Adonan (BiteFlow) -->
 <div id="main-stock-card" class="mb-4"></div>
 
+<section class="grid grid-cols-2 gap-2 mb-4">
+  <div class="surface-card rounded-2xl p-3">
+    <div class="text-[11px] text-slate-500">Pemakaian Stok</div>
+    <div id="stock-used-value" class="font-display text-xl font-semibold text-slate-900 mt-1 tabular-nums">-</div>
+  </div>
+  <div class="surface-card rounded-2xl p-3">
+    <div class="text-[11px] text-slate-500">Persentase Terpakai</div>
+    <div id="stock-used-percent" class="font-display text-xl font-semibold text-orange-600 mt-1 tabular-nums">-</div>
+  </div>
+</section>
+
 <div class="flex items-center justify-between mb-2 px-0.5">
   <h2 class="font-semibold text-slate-800 text-sm">Estimasi Sisa per Porsi</h2>
   <span class="text-[11px] text-slate-400">Otomatis dari stok adonan</span>
