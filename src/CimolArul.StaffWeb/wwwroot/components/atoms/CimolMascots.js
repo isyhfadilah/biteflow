@@ -1,11 +1,50 @@
 /**
  * BiteFlow Kawaii Cimol Mascots — Pure Coded SVG Illustrations
- * Variants: "happy" | "spicy" | "cooking" | "sleepy" | "worried" | "cup"
+ * Variants: "happy" | "spicy" | "cooking" | "staff" | "sleepy" | "worried" | "cup"
  */
 export function CimolMascot({ variant = "happy", sizeClass = "w-12 h-12", animate = false, className = "" } = {}) {
   const animCls = animate ? "cimol-float" : "";
   const wrap = (inner, viewBox = "0 0 64 64") =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" fill="none" class="${sizeClass} shrink-0 select-none ${animCls} ${className}" aria-hidden="true">${inner}</svg>`;
+
+  if (variant === "staff") {
+    return wrap(`
+      <!-- Staff Body / Shoulders with Flow Sky Apron -->
+      <path d="M13 64C13 51.5 21 45 32 45C43 45 51 51.5 51 64H13Z" fill="#2B90E8"/>
+      <!-- Apron Straps & Chest Bib -->
+      <path d="M22 47.5L23.5 64H40.5L42 47.5C39 46.2 35.6 45.5 32 45.5C28.4 45.5 25 46.2 22 47.5Z" fill="#1D78CA"/>
+      <rect x="26.5" y="53.5" width="11" height="6.5" rx="2" fill="#FFFFFF" opacity="0.22"/>
+      <!-- White Collar Trim -->
+      <path d="M25.5 46.2C27.5 48.8 36.5 48.8 38.5 46.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <!-- Tiny Cute Hands -->
+      <circle cx="17.5" cy="57.5" r="3.4" fill="#FBBF24"/>
+      <circle cx="46.5" cy="57.5" r="3.4" fill="#FBBF24"/>
+      <!-- Mini Chef Hat -->
+      <path d="M23 16.5C20.5 16.5 19.2 14 21 12.2C21.8 11.4 23 11.2 24 11.5C25 9 28 7.5 32 7.5C36 7.5 39 9 40 11.5C41 11.2 42.2 11.4 43 12.2C44.8 14 43.5 16.5 41 16.5H23Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+      <rect x="23" y="15.5" width="18" height="3.8" rx="1.4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+      <!-- Golden Cimol Head -->
+      <circle cx="32" cy="33" r="15.5" fill="#FBBF24"/>
+      <circle cx="32" cy="33" r="15.5" fill="url(#cm-grad-staff)"/>
+      <defs>
+        <radialGradient id="cm-grad-staff" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(26 26) rotate(50) scale(21)">
+          <stop stop-color="#FEF08A"/>
+          <stop offset="0.55" stop-color="#FBBF24"/>
+          <stop offset="1" stop-color="#EA8C15"/>
+        </radialGradient>
+      </defs>
+      <!-- Subtle bumbu speckles -->
+      <ellipse cx="23.5" cy="25" rx="1.6" ry="1" transform="rotate(-18 23.5 25)" fill="#4D7C0F"/>
+      <circle cx="41" cy="27" r="1.2" fill="#DC2626"/>
+      <!-- Warm Kawaii Face -->
+      <circle cx="26.5" cy="33" r="2.1" fill="#3B1D0A"/>
+      <circle cx="37.5" cy="33" r="2.1" fill="#3B1D0A"/>
+      <circle cx="25.8" cy="32.2" r="0.7" fill="#FFFFFF"/>
+      <circle cx="36.8" cy="32.2" r="0.7" fill="#FFFFFF"/>
+      <ellipse cx="22.5" cy="36.2" rx="2.7" ry="1.5" fill="#FB7185" opacity="0.7"/>
+      <ellipse cx="41.5" cy="36.2" rx="2.7" ry="1.5" fill="#FB7185" opacity="0.7"/>
+      <path d="M29.2 36.2C30.2 38.4 33.8 38.4 34.8 36.2" stroke="#3B1D0A" stroke-width="1.8" stroke-linecap="round"/>
+    `);
+  }
 
   if (variant === "cooking") {
     return wrap(`

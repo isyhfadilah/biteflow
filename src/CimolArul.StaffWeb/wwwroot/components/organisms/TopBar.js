@@ -1,6 +1,6 @@
 import { Logo } from "/components/atoms/Logo.js";
 import { Button } from "/components/atoms/Button.js";
-import { CimolMascot } from "/components/atoms/CimolMascots.js";
+import { CimolMascot } from "/components/atoms/CimolMascots.js?v=2";
 import { clearStaffSession, getStaffSession } from "/js/api.js?v=2";
 
 function formatTodayShort() {
@@ -28,7 +28,7 @@ function openAccountSheet(staff) {
       <div id="account-sheet-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-3">
         <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-5 border border-slate-200 space-y-4" style="animation: fadeSlideUp 0.18s ease-out;">
           <div class="flex items-center gap-3.5">
-            <div id="account-sheet-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-b from-sky-50 to-sky-100/80 border border-sky-200/80 flex items-center justify-center shrink-0"></div>
+            <div id="account-sheet-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-b from-sky-50 to-sky-100/80 border border-sky-200/80 flex items-end justify-center overflow-hidden shrink-0"></div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
                 <h3 id="account-sheet-name" class="text-sm font-semibold text-slate-900 truncate"></h3>
@@ -67,8 +67,8 @@ function openAccountSheet(staff) {
     accountSheet = {
       open(s) {
         host.querySelector("#account-sheet-avatar").innerHTML = CimolMascot({
-          variant: "cooking",
-          sizeClass: "w-10 h-10"
+          variant: "staff",
+          sizeClass: "w-11 h-11"
         });
         host.querySelector("#account-sheet-name").textContent = s.fullName || s.username;
         host.querySelector("#account-sheet-role").textContent = s.role || "Karyawan";
@@ -93,9 +93,8 @@ export function mountTopBar(targetEl, { subtitle }) {
         ${
           staff
             ? `<button id="topbar-account-btn" type="button" title="Akun: ${staff.fullName}" aria-label="Menu Akun"
-                       class="relative w-9 h-9 rounded-full bg-gradient-to-b from-sky-50 to-sky-100/80 border border-sky-200/90 shadow-sm flex items-center justify-center hover:border-sky-300 active:scale-95 transition">
-                 ${CimolMascot({ variant: "cooking", sizeClass: "w-7 h-7" })}
-                 <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white" aria-hidden="true"></span>
+                       class="w-9 h-9 rounded-full bg-gradient-to-b from-sky-50 to-sky-100/80 border border-sky-200/90 shadow-sm flex items-end justify-center overflow-hidden hover:border-sky-300 active:scale-95 transition">
+                 ${CimolMascot({ variant: "staff", sizeClass: "w-8 h-8" })}
                </button>`
             : ""
         }

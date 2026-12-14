@@ -1,7 +1,7 @@
 import { apiFetch, CURRENT_STAFF, formatRupiah } from "/js/api.js?v=2";
 import { showToast } from "/components/atoms/Toast.js";
 import { CimolMascot } from "/components/atoms/CimolMascots.js";
-import { mountTopBar } from "/components/organisms/TopBar.js?v=5";
+import { mountTopBar } from "/components/organisms/TopBar.js?v=6";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
 
 let overview = null;
