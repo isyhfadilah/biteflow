@@ -1,7 +1,7 @@
 import { apiFetch, CURRENT_STAFF, formatTime } from "/js/api.js";
 import { showToast } from "/components/atoms/Toast.js";
 import { Button } from "/components/atoms/Button.js";
-import { Mascot } from "/components/atoms/Mascot.js";
+import { CimolMascot } from "/components/atoms/CimolMascots.js";
 import { mountTopBar } from "/components/organisms/TopBar.js";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
 import { createStockModal } from "/components/organisms/StockModal.js";
@@ -61,7 +61,7 @@ async function loadInventory() {
             <div class="text-xs text-sky-50/90 tabular-nums">${currentStock.availableGrams.toLocaleString("id-ID")} gram tersisa</div>
           </div>
           <div class="relative z-10 mascot-sticker p-1.5 shrink-0">
-            ${Mascot({ type: "cup", sizeClass: "w-12 h-12" })}
+            ${CimolMascot({ variant: lowStock ? "worried" : "cup", sizeClass: "w-12 h-12", animate: true })}
           </div>
         </div>
 

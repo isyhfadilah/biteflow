@@ -1,6 +1,6 @@
 import { apiFetch, CURRENT_STAFF } from "/js/api.js";
 import { showToast } from "/components/atoms/Toast.js";
-import { Mascot } from "/components/atoms/Mascot.js";
+import { CimolMascot } from "/components/atoms/CimolMascots.js";
 import { OrderCard } from "/components/molecules/OrderCard.js";
 import { mountTopBar } from "/components/organisms/TopBar.js";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
@@ -55,9 +55,9 @@ function renderList() {
   if (list.length === 0) {
     listEl.innerHTML = `
       <div class="surface-card rounded-2xl p-6 text-center flex flex-col items-center gap-2">
-        ${Mascot({ type: "cup", sizeClass: "w-20 h-20" })}
+        ${CimolMascot({ variant: "sleepy", sizeClass: "w-20 h-20", animate: true })}
         <div class="font-semibold text-slate-800 text-sm">Belum Ada Antrean</div>
-        <p class="text-xs text-slate-400 max-w-[230px]">Pesanan pada status <span class="text-slate-600 font-medium">${activeFilter}</span> masih kosong.</p>
+        <p class="text-xs text-slate-400 max-w-[230px]">Pesanan pada status <span class="text-slate-600 font-medium">${activeFilter}</span> masih kosong. Cimolnya lagi santai dulu!</p>
         <a href="/" class="mt-1 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold transition">+ Catat Pesanan</a>
       </div>`;
     return;
@@ -99,6 +99,11 @@ listEl.addEventListener("click", async (e) => {
   }
 });
 
+document.getElementById("queue-chef-mascot").innerHTML = CimolMascot({
+  variant: "cooking",
+  sizeClass: "w-9 h-9",
+  animate: true
+});
 mountTopBar(document.getElementById("topbar-root"), { subtitle: "Antrean Pesanan" });
 mountBottomNav(document.getElementById("bottomnav-root"), "antrean");
 loadQueue();

@@ -1,5 +1,6 @@
 import { apiFetch, CURRENT_STAFF, formatRupiah } from "/js/api.js";
 import { showToast } from "/components/atoms/Toast.js";
+import { CimolMascot } from "/components/atoms/CimolMascots.js";
 import { mountTopBar } from "/components/organisms/TopBar.js";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
 
@@ -74,17 +75,22 @@ function renderCollapsedRow(row, idx, portion, rowSubtotal) {
 }
 
 function renderExpandedRow(row, idx, rowSubtotal) {
+  const portionIcons = ["happy", "spicy", "cup"];
   const portionsHtml = overview.portions
-    .map((p) => {
+    .map((p, pIdx) => {
       const active = p.id === row.portionId;
       const cls = active
         ? "border-sky-400 bg-sky-50/70 text-sky-800"
         : "border-slate-200 bg-white text-slate-700 hover:border-sky-200";
+      const iconVariant = portionIcons[pIdx] || "happy";
       return `
         <button type="button" data-action="portion" data-row="${idx}" data-portion-id="${p.id}"
-                class="rounded-xl border p-2 text-left transition ${cls}">
-          <div class="text-xs font-semibold truncate">${p.name.replace("Cimol ", "")}</div>
-          <div class="text-[11px] font-semibold text-sky-600 tabular-nums">${formatRupiah(p.price)}</div>
+                class="rounded-xl border p-2 text-left transition flex items-center justify-between gap-1 ${cls}">
+          <div class="min-w-0">
+            <div class="text-xs font-semibold truncate">${p.name.replace("Cimol ", "")}</div>
+            <div class="text-[11px] font-semibold text-sky-600 tabular-nums">${formatRupiah(p.price)}</div>
+          </div>
+          ${CimolMascot({ variant: iconVariant, sizeClass: "w-7 h-7" })}
         </button>
       `;
     })

@@ -3,22 +3,25 @@
     ViewData["Title"] = "Antrean Pesanan";
 }
 
-<!-- Status Bar Ringkas Antrean (BiteFlow) -->
+<!-- Status Bar Ringkas Antrean (BiteFlow + Cimol Chef) -->
 <section class="hero-cup-card bg-gradient-to-r from-sky-500 to-sky-400 rounded-2xl px-4 py-2.5 mb-3 text-white flex items-center justify-between gap-3">
-  <div class="relative z-10 flex items-center gap-4">
-    <div>
-      <div class="text-[10px] text-sky-100 font-medium">Menunggu</div>
-      <div id="queue-stat-waiting" class="font-display text-base font-semibold leading-tight tabular-nums">0</div>
-    </div>
-    <div class="w-px h-7 bg-white/25"></div>
-    <div>
-      <div class="text-[10px] text-sky-100 font-medium">Diproses</div>
-      <div id="queue-stat-processing" class="font-display text-base font-semibold leading-tight tabular-nums">0</div>
-    </div>
-    <div class="w-px h-7 bg-white/25"></div>
-    <div>
-      <div class="text-[10px] text-sky-100 font-medium">Selesai</div>
-      <div id="queue-stat-done" class="font-display text-base font-semibold leading-tight tabular-nums">0</div>
+  <div class="relative z-10 flex items-center gap-3.5">
+    <div id="queue-chef-mascot" class="mascot-sticker p-1 shrink-0"></div>
+    <div class="flex items-center gap-3.5">
+      <div>
+        <div class="text-[10px] text-sky-100 font-medium">Menunggu</div>
+        <div id="queue-stat-waiting" class="font-display text-base font-semibold leading-tight tabular-nums">0</div>
+      </div>
+      <div class="w-px h-7 bg-white/25"></div>
+      <div>
+        <div class="text-[10px] text-sky-100 font-medium">Diproses</div>
+        <div id="queue-stat-processing" class="font-display text-base font-semibold leading-tight tabular-nums">0</div>
+      </div>
+      <div class="w-px h-7 bg-white/25"></div>
+      <div>
+        <div class="text-[10px] text-sky-100 font-medium">Selesai</div>
+        <div id="queue-stat-done" class="font-display text-base font-semibold leading-tight tabular-nums">0</div>
+      </div>
     </div>
   </div>
   <a href="/" class="relative z-10 px-3 py-1.5 rounded-xl bg-white text-sky-700 text-xs font-semibold shrink-0 transition hover:bg-sky-50">
