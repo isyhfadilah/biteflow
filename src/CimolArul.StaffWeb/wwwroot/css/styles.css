@@ -166,7 +166,7 @@ body {
   gap: 0.2rem;
   padding: 0.5rem 0.4rem;
   border-radius: var(--bf-radius-md);
-  font-size: 0.72rem;
+  font-size: 0.6875rem; /* 11px — Caption / Nav scale */
   font-weight: 500;
   color: var(--bf-ink-muted);
   text-decoration: none;
@@ -189,7 +189,7 @@ body {
   align-items: center;
   padding: 0.2rem 0.65rem;
   border-radius: 9999px;
-  font-size: 0.7rem;
+  font-size: 0.6875rem; /* 11px — Caption / Badge scale */
   font-weight: 600;
 }
 
