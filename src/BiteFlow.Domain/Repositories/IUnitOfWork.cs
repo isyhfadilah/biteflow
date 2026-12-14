@@ -1,4 +1,4 @@
-namespace CimolArul.Domain.Repositories;
+namespace BiteFlow.Domain.Repositories;
 
 public interface IUnitOfWork
 {

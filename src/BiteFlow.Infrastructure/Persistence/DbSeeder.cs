@@ -1,10 +1,10 @@
-using CimolArul.Application.Services;
-using CimolArul.Domain.Entities;
-using CimolArul.Domain.Enums;
-using CimolArul.Domain.ValueObjects;
+using BiteFlow.Application.Services;
+using BiteFlow.Domain.Entities;
+using BiteFlow.Domain.Enums;
+using BiteFlow.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 
-namespace CimolArul.Infrastructure.Persistence;
+namespace BiteFlow.Infrastructure.Persistence;
 
 /// <summary>
 /// Data awal akun internal (FR-01), stok bahan adonan cimol keseluruhan (15 kg),
@@ -12,7 +12,7 @@ namespace CimolArul.Infrastructure.Persistence;
 /// </summary>
 public static class DbSeeder
 {
-    public static async Task SeedAsync(CimolArulDbContext dbContext)
+    public static async Task SeedAsync(BiteFlowDbContext dbContext)
     {
         await dbContext.Database.EnsureCreatedAsync();
 

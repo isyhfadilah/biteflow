@@ -1,8 +1,8 @@
-using CimolArul.Domain.Entities;
+using BiteFlow.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace CimolArul.Infrastructure.Persistence.Configurations;
+namespace BiteFlow.Infrastructure.Persistence.Configurations;
 
 public class MenuVariantConfiguration : IEntityTypeConfiguration<MenuVariant>
 {

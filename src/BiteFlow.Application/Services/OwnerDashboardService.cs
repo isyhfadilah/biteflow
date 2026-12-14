@@ -1,9 +1,9 @@
-using CimolArul.Application.DTOs;
-using CimolArul.Application.Mappings;
-using CimolArul.Domain.Enums;
-using CimolArul.Domain.Repositories;
+using BiteFlow.Application.DTOs;
+using BiteFlow.Application.Mappings;
+using BiteFlow.Domain.Enums;
+using BiteFlow.Domain.Repositories;
 
-namespace CimolArul.Application.Services;
+namespace BiteFlow.Application.Services;
 
 public class OwnerDashboardService : IOwnerDashboardService
 {

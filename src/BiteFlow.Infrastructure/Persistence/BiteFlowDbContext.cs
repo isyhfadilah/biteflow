@@ -1,12 +1,12 @@
-using CimolArul.Domain.Entities;
-using CimolArul.Domain.Repositories;
+using BiteFlow.Domain.Entities;
+using BiteFlow.Domain.Repositories;
 using Microsoft.EntityFrameworkCore;
 
-namespace CimolArul.Infrastructure.Persistence;
+namespace BiteFlow.Infrastructure.Persistence;
 
-public class CimolArulDbContext : DbContext, IUnitOfWork
+public class BiteFlowDbContext : DbContext, IUnitOfWork
 {
-    public CimolArulDbContext(DbContextOptions<CimolArulDbContext> options)
+    public BiteFlowDbContext(DbContextOptions<BiteFlowDbContext> options)
         : base(options)
     {
     }
@@ -21,6 +21,6 @@ public class CimolArulDbContext : DbContext, IUnitOfWork
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(CimolArulDbContext).Assembly);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(BiteFlowDbContext).Assembly);
     }
 }

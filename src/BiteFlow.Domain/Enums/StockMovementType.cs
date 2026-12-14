@@ -1,4 +1,4 @@
-namespace CimolArul.Domain.Enums;
+namespace BiteFlow.Domain.Enums;
 
 public enum StockMovementType
 {

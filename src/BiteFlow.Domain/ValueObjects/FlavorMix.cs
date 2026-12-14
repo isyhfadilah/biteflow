@@ -1,6 +1,6 @@
-using CimolArul.Domain.Common;
+using BiteFlow.Domain.Common;
 
-namespace CimolArul.Domain.ValueObjects;
+namespace BiteFlow.Domain.ValueObjects;
 
 /// <summary>
 /// Value Object untuk pilihan bumbu cimol (bisa tunggal atau mix dari: Asin, Pedas, Keju, Balado, Bawang).

@@ -1,8 +1,8 @@
 using System.Net;
 using System.Text.Json;
-using CimolArul.Domain.Common;
+using BiteFlow.Domain.Common;
 
-namespace CimolArul.API.Middleware;
+namespace BiteFlow.API.Middleware;
 
 public class ExceptionHandlingMiddleware
 {

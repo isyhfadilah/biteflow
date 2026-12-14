@@ -1,6 +1,6 @@
-using CimolArul.Domain.Common;
+using BiteFlow.Domain.Common;
 
-namespace CimolArul.Domain.Events;
+namespace BiteFlow.Domain.Events;
 
 public sealed record OrderCreatedEvent(
     int OrderId,

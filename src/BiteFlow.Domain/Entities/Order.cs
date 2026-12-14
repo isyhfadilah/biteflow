@@ -1,9 +1,9 @@
-using CimolArul.Domain.Common;
-using CimolArul.Domain.Enums;
-using CimolArul.Domain.Events;
-using CimolArul.Domain.ValueObjects;
+using BiteFlow.Domain.Common;
+using BiteFlow.Domain.Enums;
+using BiteFlow.Domain.Events;
+using BiteFlow.Domain.ValueObjects;
 
-namespace CimolArul.Domain.Entities;
+namespace BiteFlow.Domain.Entities;
 
 /// <summary>
 /// Aggregate Root untuk Bounded Context Pemesanan & Antrean Cimol Aa Arul.

@@ -12,7 +12,7 @@
 
   <ItemGroup>
     <!-- Application depends ONLY on Domain (never Infrastructure) -->
-    <ProjectReference Include="..\CimolArul.Domain\CimolArul.Domain.csproj" />
+    <ProjectReference Include="..\BiteFlow.Domain\BiteFlow.Domain.csproj" />
   </ItemGroup>
 
 </Project>

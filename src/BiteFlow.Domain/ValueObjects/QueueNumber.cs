@@ -1,6 +1,6 @@
-using CimolArul.Domain.Common;
+using BiteFlow.Domain.Common;
 
-namespace CimolArul.Domain.ValueObjects;
+namespace BiteFlow.Domain.ValueObjects;
 
 /// <summary>
 /// BR-06: Nomor antrean otomatis per hari (contoh: A-001, A-002).

@@ -1,8 +1,8 @@
-using CimolArul.Application.Services;
-using CimolArul.Domain.Services;
+using BiteFlow.Application.Services;
+using BiteFlow.Domain.Services;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace CimolArul.Application;
+namespace BiteFlow.Application;
 
 public static class DependencyInjection
 {

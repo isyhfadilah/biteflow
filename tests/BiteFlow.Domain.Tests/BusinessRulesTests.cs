@@ -1,11 +1,11 @@
-using CimolArul.Domain.Common;
-using CimolArul.Domain.Entities;
-using CimolArul.Domain.Enums;
-using CimolArul.Domain.Services;
-using CimolArul.Domain.ValueObjects;
+using BiteFlow.Domain.Common;
+using BiteFlow.Domain.Entities;
+using BiteFlow.Domain.Enums;
+using BiteFlow.Domain.Services;
+using BiteFlow.Domain.ValueObjects;
 using Xunit;
 
-namespace CimolArul.Domain.Tests;
+namespace BiteFlow.Domain.Tests;
 
 public class BusinessRulesTests
 {

@@ -1,10 +1,10 @@
 using System.Security.Cryptography;
 using System.Text;
-using CimolArul.Application.DTOs;
-using CimolArul.Domain.Common;
-using CimolArul.Domain.Repositories;
+using BiteFlow.Application.DTOs;
+using BiteFlow.Domain.Common;
+using BiteFlow.Domain.Repositories;
 
-namespace CimolArul.Application.Services;
+namespace BiteFlow.Application.Services;
 
 public class AuthService : IAuthService
 {

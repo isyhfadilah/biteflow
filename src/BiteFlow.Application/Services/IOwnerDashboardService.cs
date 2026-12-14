@@ -1,6 +1,6 @@
-using CimolArul.Application.DTOs;
+using BiteFlow.Application.DTOs;
 
-namespace CimolArul.Application.Services;
+namespace BiteFlow.Application.Services;
 
 public interface IOwnerDashboardService
 {

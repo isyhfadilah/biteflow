@@ -1,8 +1,8 @@
-using CimolArul.Application.DTOs;
-using CimolArul.Application.Services;
+using BiteFlow.Application.DTOs;
+using BiteFlow.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 
-namespace CimolArul.API.Controllers;
+namespace BiteFlow.API.Controllers;
 
 /// <summary>
 /// FR-09: Dashboard Owner (ringkasan pesanan hari ini, daftar pesanan, total nilai pesanan, dan informasi stok).

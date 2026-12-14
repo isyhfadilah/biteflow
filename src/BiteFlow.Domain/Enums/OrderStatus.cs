@@ -1,4 +1,4 @@
-namespace CimolArul.Domain.Enums;
+namespace BiteFlow.Domain.Enums;
 
 /// <summary>
 /// BR-07: Status pesanan bergerak berurutan dari Menunggu -> Diproses -> Selesai.

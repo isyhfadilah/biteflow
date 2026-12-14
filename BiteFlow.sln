@@ -7,19 +7,19 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{11111111-111
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{11111111-1111-1111-1111-111111111102}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CimolArul.Domain", "src\CimolArul.Domain\CimolArul.Domain.csproj", "{22222222-2222-2222-2222-222222222201}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BiteFlow.Domain", "src\BiteFlow.Domain\BiteFlow.Domain.csproj", "{22222222-2222-2222-2222-222222222201}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CimolArul.Application", "src\CimolArul.Application\CimolArul.Application.csproj", "{22222222-2222-2222-2222-222222222202}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BiteFlow.Application", "src\BiteFlow.Application\BiteFlow.Application.csproj", "{22222222-2222-2222-2222-222222222202}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CimolArul.Infrastructure", "src\CimolArul.Infrastructure\CimolArul.Infrastructure.csproj", "{22222222-2222-2222-2222-222222222203}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BiteFlow.Infrastructure", "src\BiteFlow.Infrastructure\BiteFlow.Infrastructure.csproj", "{22222222-2222-2222-2222-222222222203}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CimolArul.API", "src\CimolArul.API\CimolArul.API.csproj", "{22222222-2222-2222-2222-222222222204}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BiteFlow.API", "src\BiteFlow.API\BiteFlow.API.csproj", "{22222222-2222-2222-2222-222222222204}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CimolArul.StaffWeb", "src\CimolArul.StaffWeb\CimolArul.StaffWeb.csproj", "{22222222-2222-2222-2222-222222222206}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BiteFlow.StaffWeb", "src\BiteFlow.StaffWeb\BiteFlow.StaffWeb.csproj", "{22222222-2222-2222-2222-222222222206}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CimolArul.OwnerWeb", "src\CimolArul.OwnerWeb\CimolArul.OwnerWeb.csproj", "{22222222-2222-2222-2222-222222222207}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BiteFlow.OwnerWeb", "src\BiteFlow.OwnerWeb\BiteFlow.OwnerWeb.csproj", "{22222222-2222-2222-2222-222222222207}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CimolArul.Domain.Tests", "tests\CimolArul.Domain.Tests\CimolArul.Domain.Tests.csproj", "{22222222-2222-2222-2222-222222222205}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BiteFlow.Domain.Tests", "tests\BiteFlow.Domain.Tests\BiteFlow.Domain.Tests.csproj", "{22222222-2222-2222-2222-222222222205}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

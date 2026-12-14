@@ -1,7 +1,7 @@
-@CimolArul_HostAddress = http://localhost:5150
+@BiteFlow_HostAddress = http://localhost:5150
 
 ### 1. Login Karyawan (FR-01)
-POST {{CimolArul_HostAddress}}/api/auth/login
+POST {{BiteFlow_HostAddress}}/api/auth/login
 Content-Type: application/json
 
 {
@@ -10,11 +10,11 @@ Content-Type: application/json
 }
 
 ### 2. Lihat Stok Adonan, Ukuran Porsi, & Pilihan Bumbu (FR-08)
-GET {{CimolArul_HostAddress}}/api/inventory
+GET {{BiteFlow_HostAddress}}/api/inventory
 Accept: application/json
 
 ### 3. Catat Pesanan Baru (FR-02, FR-03, FR-04) -> Mix bumbu bebas!
-POST {{CimolArul_HostAddress}}/api/orders
+POST {{BiteFlow_HostAddress}}/api/orders
 Content-Type: application/json
 
 {
@@ -27,17 +27,17 @@ Content-Type: application/json
 }
 
 ### 4. Lihat Daftar Antrean Pesanan (FR-05)
-GET {{CimolArul_HostAddress}}/api/orders/queue
+GET {{BiteFlow_HostAddress}}/api/orders/queue
 Accept: application/json
 
 ### 5. Ubah Status: Menunggu -> Diproses -> Selesai (FR-06, BR-07)
-POST {{CimolArul_HostAddress}}/api/orders/1/process
+POST {{BiteFlow_HostAddress}}/api/orders/1/process
 
 ###
-POST {{CimolArul_HostAddress}}/api/orders/1/complete
+POST {{BiteFlow_HostAddress}}/api/orders/1/complete
 
 ### 6. Koreksi Stok Fisik Adonan (FR-08)
-POST {{CimolArul_HostAddress}}/api/inventory/correct-stock
+POST {{BiteFlow_HostAddress}}/api/inventory/correct-stock
 Content-Type: application/json
 
 {
@@ -47,5 +47,5 @@ Content-Type: application/json
 }
 
 ### 7. Dashboard Owner Hari Ini (FR-09)
-GET {{CimolArul_HostAddress}}/api/dashboard/today
+GET {{BiteFlow_HostAddress}}/api/dashboard/today
 Accept: application/json

@@ -1,7 +1,7 @@
-using CimolArul.Application.DTOs;
-using CimolArul.Domain.Entities;
+using BiteFlow.Application.DTOs;
+using BiteFlow.Domain.Entities;
 
-namespace CimolArul.Application.Mappings;
+namespace BiteFlow.Application.Mappings;
 
 public static class DomainToDtoExtensions
 {

@@ -1,4 +1,4 @@
-namespace CimolArul.Application.DTOs;
+namespace BiteFlow.Application.DTOs;
 
 public sealed record CimolStockDto(
     int Id,

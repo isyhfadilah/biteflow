@@ -1,9 +1,9 @@
-using CimolArul.Application.DTOs;
-using CimolArul.Application.Mappings;
-using CimolArul.Domain.Repositories;
-using CimolArul.Domain.ValueObjects;
+using BiteFlow.Application.DTOs;
+using BiteFlow.Application.Mappings;
+using BiteFlow.Domain.Repositories;
+using BiteFlow.Domain.ValueObjects;
 
-namespace CimolArul.Application.Services;
+namespace BiteFlow.Application.Services;
 
 public class InventoryService : IInventoryService
 {

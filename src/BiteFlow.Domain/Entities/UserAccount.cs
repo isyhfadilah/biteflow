@@ -1,7 +1,7 @@
-using CimolArul.Domain.Common;
-using CimolArul.Domain.Enums;
+using BiteFlow.Domain.Common;
+using BiteFlow.Domain.Enums;
 
-namespace CimolArul.Domain.Entities;
+namespace BiteFlow.Domain.Entities;
 
 /// <summary>
 /// FR-01: Akun internal untuk Karyawan dan Owner (disiapkan sebagai data awal).

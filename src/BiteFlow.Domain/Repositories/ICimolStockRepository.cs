@@ -1,6 +1,6 @@
-using CimolArul.Domain.Entities;
+using BiteFlow.Domain.Entities;
 
-namespace CimolArul.Domain.Repositories;
+namespace BiteFlow.Domain.Repositories;
 
 public interface ICimolStockRepository
 {

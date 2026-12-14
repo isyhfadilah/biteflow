@@ -1,11 +1,11 @@
-using CimolArul.Application.DTOs;
-using CimolArul.Application.Mappings;
-using CimolArul.Domain.Entities;
-using CimolArul.Domain.Repositories;
-using CimolArul.Domain.Services;
-using CimolArul.Domain.ValueObjects;
+using BiteFlow.Application.DTOs;
+using BiteFlow.Application.Mappings;
+using BiteFlow.Domain.Entities;
+using BiteFlow.Domain.Repositories;
+using BiteFlow.Domain.Services;
+using BiteFlow.Domain.ValueObjects;
 
-namespace CimolArul.Application.Services;
+namespace BiteFlow.Application.Services;
 
 public class OrderService : IOrderService
 {

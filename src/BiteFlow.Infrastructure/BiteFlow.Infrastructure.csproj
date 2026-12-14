@@ -14,8 +14,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CimolArul.Domain\CimolArul.Domain.csproj" />
-    <ProjectReference Include="..\CimolArul.Application\CimolArul.Application.csproj" />
+    <ProjectReference Include="..\BiteFlow.Domain\BiteFlow.Domain.csproj" />
+    <ProjectReference Include="..\BiteFlow.Application\BiteFlow.Application.csproj" />
   </ItemGroup>
 
 </Project>

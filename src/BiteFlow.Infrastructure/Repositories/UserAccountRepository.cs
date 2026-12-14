@@ -1,15 +1,15 @@
-using CimolArul.Domain.Entities;
-using CimolArul.Domain.Repositories;
-using CimolArul.Infrastructure.Persistence;
+using BiteFlow.Domain.Entities;
+using BiteFlow.Domain.Repositories;
+using BiteFlow.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
-namespace CimolArul.Infrastructure.Repositories;
+namespace BiteFlow.Infrastructure.Repositories;
 
 public class UserAccountRepository : IUserAccountRepository
 {
-    private readonly CimolArulDbContext _dbContext;
+    private readonly BiteFlowDbContext _dbContext;
 
-    public UserAccountRepository(CimolArulDbContext dbContext)
+    public UserAccountRepository(BiteFlowDbContext dbContext)
     {
         _dbContext = dbContext;
     }

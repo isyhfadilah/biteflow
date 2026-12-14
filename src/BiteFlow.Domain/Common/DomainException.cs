@@ -1,4 +1,4 @@
-namespace CimolArul.Domain.Common;
+namespace BiteFlow.Domain.Common;
 
 public class DomainException : Exception
 {

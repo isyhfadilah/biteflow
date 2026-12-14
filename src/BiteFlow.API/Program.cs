@@ -1,7 +1,7 @@
-using CimolArul.API.Middleware;
-using CimolArul.Application;
-using CimolArul.Infrastructure;
-using CimolArul.Infrastructure.Persistence;
+using BiteFlow.API.Middleware;
+using BiteFlow.Application;
+using BiteFlow.Infrastructure;
+using BiteFlow.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -32,7 +32,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 
     using var scope = app.Services.CreateScope();
-    var dbContext = scope.ServiceProvider.GetRequiredService<CimolArulDbContext>();
+    var dbContext = scope.ServiceProvider.GetRequiredService<BiteFlowDbContext>();
     await DbSeeder.SeedAsync(dbContext);
 }
 else

@@ -1,6 +1,6 @@
-using CimolArul.Domain.Common;
+using BiteFlow.Domain.Common;
 
-namespace CimolArul.Domain.ValueObjects;
+namespace BiteFlow.Domain.ValueObjects;
 
 public sealed class Money : ValueObject
 {

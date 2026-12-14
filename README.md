@@ -6,15 +6,15 @@ Endpoint untuk **Dashboard Owner** (`GET /api/dashboard/today`, `POST /api/auth/
 ## Struktur Solution
 
 ```text
-CimolArul.sln
+BiteFlow.sln
 ├── src/
-│   ├── CimolArul.Domain/          # Pure C# (0 dependency): Aggregate Roots, Entities, Value Objects, Domain Events, Domain Service, Repository Contracts
-│   ├── CimolArul.Application/     # Use Cases (FR-01..FR-09): Auth, Orders, Inventory, Owner Dashboard, DTOs, Explicit Mappings
-│   ├── CimolArul.Infrastructure/  # EF Core DbContext, Fluent API Configurations, Repositories, Seeder (SQLite dev / PostgreSQL ready)
-│   ├── CimolArul.API/             # Pure Backend REST API + Swagger + CORS (port 5150)
-│   └── CimolArul.StaffWeb/        # Web Mobile khusus Karyawan (port 5151): Login, Catat Pesanan, Antrean, Persediaan
+│   ├── BiteFlow.Domain/          # Pure C# (0 dependency): Aggregate Roots, Entities, Value Objects, Domain Events, Domain Service, Repository Contracts
+│   ├── BiteFlow.Application/     # Use Cases (FR-01..FR-09): Auth, Orders, Inventory, Owner Dashboard, DTOs, Explicit Mappings
+│   ├── BiteFlow.Infrastructure/  # EF Core DbContext, Fluent API Configurations, Repositories, Seeder (SQLite dev / PostgreSQL ready)
+│   ├── BiteFlow.API/             # Pure Backend REST API + Swagger + CORS (port 5150)
+│   └── BiteFlow.StaffWeb/        # Web Mobile khusus Karyawan (port 5151): Login, Catat Pesanan, Antrean, Persediaan
 └── tests/
-    └── CimolArul.Domain.Tests/    # Unit test xUnit untuk memverifikasi seluruh Business Rules (BR-01..BR-08)
+    └── BiteFlow.Domain.Tests/    # Unit test xUnit untuk memverifikasi seluruh Business Rules (BR-01..BR-08)
 ```
 
 ## Akun Data Awal (Seeded)
@@ -30,14 +30,14 @@ dotnet test
 
 ### 2. Jalankan Backend API (Terminal 1)
 ```bash
-cd src/CimolArul.API
+cd src/BiteFlow.API
 dotnet run
 ```
 Swagger UI tersedia di: `http://localhost:5150/swagger`
 
 ### 3. Jalankan Web Mobile Karyawan (Terminal 2)
 ```bash
-cd src/CimolArul.StaffWeb
+cd src/BiteFlow.StaffWeb
 dotnet run
 ```
 Buka Web Mobile Karyawan di: `http://localhost:5151`

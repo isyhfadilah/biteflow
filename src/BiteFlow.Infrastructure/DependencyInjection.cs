@@ -1,11 +1,11 @@
-using CimolArul.Domain.Repositories;
-using CimolArul.Infrastructure.Persistence;
-using CimolArul.Infrastructure.Repositories;
+using BiteFlow.Domain.Repositories;
+using BiteFlow.Infrastructure.Persistence;
+using BiteFlow.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace CimolArul.Infrastructure;
+namespace BiteFlow.Infrastructure;
 
 public static class DependencyInjection
 {
@@ -13,7 +13,7 @@ public static class DependencyInjection
     {
         var provider = configuration["DatabaseProvider"] ?? "Sqlite";
 
-        services.AddDbContext<CimolArulDbContext>(options =>
+        services.AddDbContext<BiteFlowDbContext>(options =>
         {
             if (provider.Equals("PostgreSql", StringComparison.OrdinalIgnoreCase))
             {
@@ -23,12 +23,12 @@ public static class DependencyInjection
             }
             else
             {
-                var conn = configuration.GetConnectionString("SqliteConnection") ?? "Data Source=cimolarul.db";
+                var conn = configuration.GetConnectionString("SqliteConnection") ?? "Data Source=biteflow.db";
                 options.UseSqlite(conn);
             }
         });
 
-        services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<CimolArulDbContext>());
+        services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<BiteFlowDbContext>());
         services.AddScoped<IUserAccountRepository, UserAccountRepository>();
         services.AddScoped<ICimolStockRepository, CimolStockRepository>();
         services.AddScoped<IMenuVariantRepository, MenuVariantRepository>();

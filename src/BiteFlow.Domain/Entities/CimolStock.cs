@@ -1,7 +1,7 @@
-using CimolArul.Domain.Common;
-using CimolArul.Domain.Enums;
+using BiteFlow.Domain.Common;
+using BiteFlow.Domain.Enums;
 
-namespace CimolArul.Domain.Entities;
+namespace BiteFlow.Domain.Entities;
 
 /// <summary>
 /// Aggregate Root Persediaan: Stok bahan/adonan cimol secara keseluruhan (dalam gram).

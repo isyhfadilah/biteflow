@@ -1,7 +1,7 @@
-using CimolArul.Domain.Common;
-using CimolArul.Domain.ValueObjects;
+using BiteFlow.Domain.Common;
+using BiteFlow.Domain.ValueObjects;
 
-namespace CimolArul.Domain.Entities;
+namespace BiteFlow.Domain.Entities;
 
 /// <summary>
 /// Data awal ukuran porsi Cimol Aa Arul (Kecil, Sedang, Jumbo).

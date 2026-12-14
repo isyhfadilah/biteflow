@@ -1,8 +1,8 @@
-using CimolArul.Domain.Common;
-using CimolArul.Domain.Entities;
-using CimolArul.Domain.ValueObjects;
+using BiteFlow.Domain.Common;
+using BiteFlow.Domain.Entities;
+using BiteFlow.Domain.ValueObjects;
 
-namespace CimolArul.Domain.Services;
+namespace BiteFlow.Domain.Services;
 
 public sealed record OrderLineSpec(
     MenuVariant? Portion,

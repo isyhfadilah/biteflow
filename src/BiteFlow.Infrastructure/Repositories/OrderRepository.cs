@@ -1,15 +1,15 @@
-using CimolArul.Domain.Entities;
-using CimolArul.Domain.Repositories;
-using CimolArul.Infrastructure.Persistence;
+using BiteFlow.Domain.Entities;
+using BiteFlow.Domain.Repositories;
+using BiteFlow.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
-namespace CimolArul.Infrastructure.Repositories;
+namespace BiteFlow.Infrastructure.Repositories;
 
 public class OrderRepository : IOrderRepository
 {
-    private readonly CimolArulDbContext _dbContext;
+    private readonly BiteFlowDbContext _dbContext;
 
-    public OrderRepository(CimolArulDbContext dbContext)
+    public OrderRepository(BiteFlowDbContext dbContext)
     {
         _dbContext = dbContext;
     }
