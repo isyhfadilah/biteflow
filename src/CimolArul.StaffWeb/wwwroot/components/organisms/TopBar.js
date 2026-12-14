@@ -20,14 +20,6 @@ function formatTodayLong() {
   });
 }
 
-function getInitials(name) {
-  if (!name) return "K";
-  const parts = name.trim().split(/\s+/);
-  return parts.length >= 2
-    ? (parts[0][0] + parts[1][0]).toUpperCase()
-    : parts[0].slice(0, 2).toUpperCase();
-}
-
 let accountSheet = null;
 function openAccountSheet(staff) {
   if (!accountSheet) {
@@ -35,8 +27,8 @@ function openAccountSheet(staff) {
     host.innerHTML = `
       <div id="account-sheet-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-3">
         <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-5 border border-slate-200 space-y-4" style="animation: fadeSlideUp 0.18s ease-out;">
-          <div class="flex items-center gap-3">
-            <div id="account-sheet-avatar" class="w-11 h-11 rounded-full bg-sky-100 text-sky-700 font-display text-sm font-bold flex items-center justify-center shrink-0"></div>
+          <div class="flex items-center gap-3.5">
+            <div id="account-sheet-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-b from-sky-50 to-sky-100/80 border border-sky-200/80 flex items-center justify-center shrink-0"></div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
                 <h3 id="account-sheet-name" class="text-sm font-semibold text-slate-900 truncate"></h3>
@@ -72,9 +64,12 @@ function openAccountSheet(staff) {
       window.location.replace("/Login");
     });
 
-      accountSheet = {
+    accountSheet = {
       open(s) {
-        host.querySelector("#account-sheet-avatar").innerHTML = CimolMascot({ mood: "chef", size: 34 });
+        host.querySelector("#account-sheet-avatar").innerHTML = CimolMascot({
+          variant: "cooking",
+          sizeClass: "w-10 h-10"
+        });
         host.querySelector("#account-sheet-name").textContent = s.fullName || s.username;
         host.querySelector("#account-sheet-role").textContent = s.role || "Karyawan";
         host.querySelector("#account-sheet-username").textContent = `@${s.username}`;
@@ -98,8 +93,9 @@ export function mountTopBar(targetEl, { subtitle }) {
         ${
           staff
             ? `<button id="topbar-account-btn" type="button" title="Akun: ${staff.fullName}" aria-label="Menu Akun"
-                       class="w-9 h-9 rounded-full bg-sky-50 border border-sky-200/90 flex items-center justify-center hover:bg-sky-100 active:scale-95 transition overflow-hidden">
-                 ${CimolMascot({ mood: "chef", size: 28 })}
+                       class="relative w-9 h-9 rounded-full bg-gradient-to-b from-sky-50 to-sky-100/80 border border-sky-200/90 shadow-sm flex items-center justify-center hover:border-sky-300 active:scale-95 transition">
+                 ${CimolMascot({ variant: "cooking", sizeClass: "w-7 h-7" })}
+                 <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white" aria-hidden="true"></span>
                </button>`
             : ""
         }
