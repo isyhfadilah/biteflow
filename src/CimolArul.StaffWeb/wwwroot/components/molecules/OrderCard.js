@@ -31,10 +31,10 @@ export function OrderCard({ order }) {
   }
 
   return `
-    <div class="surface-card rounded-2xl p-4 space-y-2.5">
+    <div class="surface-card order-card-stripe order-stripe-${order.status} rounded-2xl pl-4 pr-4 py-3.5 space-y-2.5">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span class="font-display px-2.5 py-0.5 rounded-lg bg-sky-500 text-white font-semibold text-sm">${order.queueCode}</span>
+          <span class="font-display px-2.5 py-0.5 rounded-lg bg-slate-900 text-white font-semibold text-sm tracking-tight">${order.queueCode}</span>
           <span class="text-xs text-slate-400">${formatTime(order.createdAtUtc)} WIB · ${order.totalDoughGrams}g</span>
         </div>
         ${Badge({ label: order.status, variant: order.status })}

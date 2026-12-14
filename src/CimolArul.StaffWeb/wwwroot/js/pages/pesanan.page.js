@@ -109,11 +109,12 @@ function renderExpandedRow(row, idx, metrics) {
     .map((p) => {
       const active = !row.isCustom && p.id === row.portionId;
       const cls = active
-        ? "border-sky-400 bg-sky-50/70 text-sky-800"
-        : "border-slate-200 bg-white text-slate-700 hover:border-sky-200";
+        ? "portion-card-active text-sky-900"
+        : "border-slate-200/90 bg-white text-slate-700 hover:border-sky-200";
       return `
         <button type="button" data-action="portion" data-row="${idx}" data-portion-id="${p.id}"
-                class="rounded-xl border px-2.5 py-2 text-left transition ${cls}">
+                class="relative rounded-xl border px-2.5 py-2.5 text-left transition active:scale-[0.98] ${cls}">
+          ${active ? `<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-sky-500"></span>` : ""}
           <div class="text-xs font-semibold truncate">${p.name.replace("Cimol ", "")}</div>
           <div class="text-[11px] font-semibold text-sky-600 tabular-nums mt-0.5">${formatRupiah(p.price)}</div>
         </button>
@@ -125,11 +126,11 @@ function renderExpandedRow(row, idx, metrics) {
     .map((flavor) => {
       const active = row.flavors.includes(flavor);
       const cls = active
-        ? "bg-amber-500 text-white border-amber-500"
+        ? "chip-flavor-active"
         : "bg-white text-slate-600 border-slate-200 hover:border-amber-300";
       return `
         <button type="button" data-action="flavor" data-row="${idx}" data-flavor="${flavor}"
-                class="px-3 py-1 rounded-full border text-xs font-medium transition ${cls}">
+                class="px-3 py-1.5 rounded-full border text-xs font-medium transition active:scale-95 ${cls}">
           ${active ? "✓ " : ""}${flavor}
         </button>
       `;
@@ -293,11 +294,17 @@ rowsEl.addEventListener("input", (e) => {
   if (grid) {
     grid.querySelectorAll('button[data-action="portion"]').forEach((btn) => {
       const isSelected = !row.isCustom && Number(btn.dataset.portionId) === row.portionId;
-      btn.className = `rounded-xl border px-2.5 py-2 text-left transition ${
+      btn.className = `relative rounded-xl border px-2.5 py-2.5 text-left transition active:scale-[0.98] ${
         isSelected
-          ? "border-sky-400 bg-sky-50/70 text-sky-800"
-          : "border-slate-200 bg-white text-slate-700 hover:border-sky-200"
+          ? "portion-card-active text-sky-900"
+          : "border-slate-200/90 bg-white text-slate-700 hover:border-sky-200"
       }`;
+      const existingDot = btn.querySelector("span.rounded-full");
+      if (isSelected && !existingDot) {
+        btn.insertAdjacentHTML("afterbegin", `<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-sky-500"></span>`);
+      } else if (!isSelected && existingDot) {
+        existingDot.remove();
+      }
     });
   }
 

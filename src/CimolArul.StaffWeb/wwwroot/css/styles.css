@@ -8,55 +8,153 @@ body {
 
 .font-display {
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .bg-sky-cloud {
-  background-color: var(--bf-bg-outer);
+  background-color: #e9f1f9;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(43, 144, 232, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(245, 158, 11, 0.08) 0%, transparent 45%);
 }
 
+/* Subtle tactile dot-grid canvas */
 .bg-sky-canvas {
-  background-color: var(--bf-bg-canvas);
+  background-color: #f7fafd;
+  background-image: radial-gradient(#d8e3ee 0.85px, transparent 0.85px);
+  background-size: 18px 18px;
 }
 
 .surface-card {
   background: var(--bf-surface);
-  border: 1px solid var(--bf-border);
-  box-shadow: var(--bf-shadow-card);
+  border: 1px solid #e2eaf2;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.035), 0 1px 2px rgba(15, 23, 42, 0.02);
 }
 
+/* Tactile primary CTA button */
+.btn-bf-primary {
+  background: linear-gradient(180deg, #389df2 0%, #2280d2 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 6px rgba(34, 128, 210, 0.24);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.btn-bf-primary:hover:not(:disabled) {
+  filter: brightness(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 4px 12px rgba(34, 128, 210, 0.28);
+}
+
+.btn-bf-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Hero operational status bar */
 .hero-cup-card {
-  background: linear-gradient(135deg, #2b90e8 0%, #1e78ca 100%);
+  background: linear-gradient(135deg, #3297ec 0%, #1c76c8 100%);
   position: relative;
   overflow: hidden;
-  box-shadow: 0 2px 10px rgba(30, 120, 202, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 4px 14px rgba(28, 118, 200, 0.18);
 }
 
 .hero-cup-card::before {
   content: "";
   position: absolute;
-  width: 140px;
-  height: 140px;
+  width: 150px;
+  height: 150px;
   border-radius: 9999px;
-  background: rgba(251, 191, 36, 0.16);
-  top: -60px;
-  right: -20px;
+  background: rgba(251, 191, 36, 0.18);
+  top: -65px;
+  right: -25px;
+}
+
+.hero-cup-card::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  bottom: -45px;
+  left: 30%;
 }
 
 .mascot-sticker {
   background: #ffffff;
   border-radius: var(--bf-radius-md);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
 }
 
 .mascot-blend {
   mix-blend-mode: multiply;
 }
 
+/* Real paper-stub queue ticket with side notches */
 .queue-ticket {
-  background: var(--bf-surface);
-  border: 1.5px dashed var(--bf-accent);
+  position: relative;
+  background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+  border: 1.5px dashed #f59e0b;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.09);
+  animation: fadeSlideUp 0.26s ease-out;
 }
+
+.queue-ticket::before,
+.queue-ticket::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background-color: #f7fafd;
+  border: 1.5px dashed #f59e0b;
+  transform: translateY(-50%);
+}
+
+.queue-ticket::before { left: -8px; }
+.queue-ticket::after { right: -8px; }
+
+/* Flavor active warm glow */
+.chip-flavor-active {
+  background: linear-gradient(180deg, #f7a61c 0%, #ea8e08 100%);
+  color: #ffffff;
+  border-color: #e28605;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+}
+
+/* Portion active card */
+.portion-card-active {
+  border-color: #3898ec;
+  background: linear-gradient(180deg, #f0f8ff 0%, #ffffff 100%);
+  box-shadow: 0 2px 8px rgba(43, 144, 232, 0.12);
+}
+
+/* Order Card left semantic accent stripe */
+.order-card-stripe {
+  position: relative;
+  overflow: hidden;
+  animation: fadeSlideUp 0.22s ease-out;
+}
+
+.order-card-stripe::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+}
+
+.order-stripe-Menunggu::before { background: #2b90e8; }
+.order-stripe-Diproses::before { background: #f59e0b; }
+.order-stripe-Selesai::before { background: #10b981; }
+.order-stripe-Dibatalkan::before { background: #f43f5e; }
 
 .bottom-nav-btn {
   display: flex;
@@ -70,7 +168,7 @@ body {
   font-weight: 500;
   color: var(--bf-ink-muted);
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
 }
 
 .bottom-nav-btn:hover {
@@ -80,13 +178,14 @@ body {
 .bottom-nav-btn.active {
   color: var(--bf-primary-hover);
   font-weight: 600;
-  background: var(--bf-primary-soft);
+  background: linear-gradient(180deg, #e8f4ff 0%, #f3f9ff 100%);
+  box-shadow: inset 0 0 0 1px #cfe8fd;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.6rem;
+  padding: 0.2rem 0.65rem;
   border-radius: 9999px;
   font-size: 0.7rem;
   font-weight: 600;
@@ -100,6 +199,11 @@ body {
 @keyframes cimolFloat {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-3px); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .cimol-float {
