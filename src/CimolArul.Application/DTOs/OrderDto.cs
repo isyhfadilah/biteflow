@@ -29,6 +29,7 @@ public sealed record CreateOrderRequest(
     IReadOnlyList<OrderItemRequest> Items);
 
 public sealed record OrderItemRequest(
-    int MenuVariantId,
+    int? MenuVariantId,
+    decimal? CustomPrice,
     IReadOnlyList<string> Flavors,
     int Quantity);

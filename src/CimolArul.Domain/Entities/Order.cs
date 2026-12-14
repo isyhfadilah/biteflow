@@ -73,6 +73,39 @@ public class Order : AggregateRoot
         RecalculateTotals();
     }
 
+    /// <summary>
+    /// Menambahkan item cimol dengan harga manual (di luar preset Kecil/Sedang/Jumbo).
+    /// Rasio takaran adonan mengikuti standar porsi: 20g per Rp 1.000 (minimal 20g).
+    /// </summary>
+    public void AddCustomItem(Money customPrice, FlavorMix flavors, int quantity)
+    {
+        if (Status != OrderStatus.Menunggu)
+            throw new DomainException("Item hanya dapat ditambahkan saat pesanan berstatus Menunggu.");
+        if (customPrice is null || customPrice.Amount < 1000m)
+            throw new DomainException("Nominal harga custom minimal Rp 1.000.");
+        if (flavors is null)
+            throw new DomainException("Pilihan rasa bumbu wajib diisi.");
+        if (quantity <= 0)
+            throw new DomainException("Jumlah setiap item harus lebih dari 0 (BR-01).");
+
+        var doughGrams = Math.Max(20, (int)Math.Round(customPrice.Amount / 50m));
+        var label = $"Cimol Custom";
+
+        var existingItem = _items.FirstOrDefault(i =>
+            i.MenuVariantId == 0 && i.UnitPrice == customPrice && i.Flavors == flavors);
+
+        if (existingItem is not null)
+        {
+            existingItem.IncreaseQuantity(quantity);
+        }
+        else
+        {
+            _items.Add(new OrderItem(0, label, flavors, customPrice, doughGrams, quantity));
+        }
+
+        RecalculateTotals();
+    }
+
     public void FinalizeCreation()
     {
         if (_items.Count == 0)

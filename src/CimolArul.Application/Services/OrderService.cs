@@ -49,18 +49,37 @@ public class OrderService : IOrderService
         var stock = await _stockRepository.GetMainStockAsync(cancellationToken)
             ?? throw new KeyNotFoundException("Data stok bahan cimol belum tersedia.");
 
-        var portionIds = request.Items.Select(i => i.MenuVariantId).Distinct().ToList();
-        var portions = await _portionRepository.GetByIdsAsync(portionIds, cancellationToken);
+        var portionIds = request.Items
+            .Where(i => i.MenuVariantId.HasValue && i.MenuVariantId.Value > 0)
+            .Select(i => i.MenuVariantId!.Value)
+            .Distinct()
+            .ToList();
+
+        var portions = portionIds.Count > 0
+            ? await _portionRepository.GetByIdsAsync(portionIds, cancellationToken)
+            : [];
         var portionsById = portions.ToDictionary(p => p.Id);
 
-        var requestedItems = new List<(MenuVariant Portion, FlavorMix Flavors, int Quantity)>();
+        var requestedItems = new List<OrderLineSpec>();
         foreach (var item in request.Items)
         {
-            if (!portionsById.TryGetValue(item.MenuVariantId, out var portion))
-                throw new KeyNotFoundException($"Ukuran porsi dengan Id {item.MenuVariantId} tidak ditemukan.");
-
             var flavorMix = new FlavorMix(item.Flavors);
-            requestedItems.Add((portion, flavorMix, item.Quantity));
+
+            if (item.MenuVariantId.HasValue && item.MenuVariantId.Value > 0)
+            {
+                if (!portionsById.TryGetValue(item.MenuVariantId.Value, out var portion))
+                    throw new KeyNotFoundException($"Ukuran porsi dengan Id {item.MenuVariantId} tidak ditemukan.");
+
+                requestedItems.Add(new OrderLineSpec(portion, null, flavorMix, item.Quantity));
+            }
+            else if (item.CustomPrice.HasValue)
+            {
+                requestedItems.Add(new OrderLineSpec(null, new Money(item.CustomPrice.Value), flavorMix, item.Quantity));
+            }
+            else
+            {
+                throw new Domain.Common.DomainException("Pilih ukuran porsi atau masukkan nominal harga custom.");
+            }
         }
 
         var today = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7)); // WIB (UTC+7)

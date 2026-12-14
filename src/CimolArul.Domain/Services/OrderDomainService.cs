@@ -4,6 +4,12 @@ using CimolArul.Domain.ValueObjects;
 
 namespace CimolArul.Domain.Services;
 
+public sealed record OrderLineSpec(
+    MenuVariant? Portion,
+    Money? CustomPrice,
+    FlavorMix Flavors,
+    int Quantity);
+
 /// <summary>
 /// Domain Service untuk koordinasi lintas-Aggregate antara Order (Pemesanan) dan CimolStock (Stok Bahan Keseluruhan).
 /// Menegakkan BR-01, BR-02, BR-04, BR-05, BR-06, dan BR-08.
@@ -15,7 +21,7 @@ public class OrderDomainService
         string recordedBy,
         string? notes,
         CimolStock stock,
-        IReadOnlyList<(MenuVariant Portion, FlavorMix Flavors, int Quantity)> requestedItems)
+        IReadOnlyList<OrderLineSpec> requestedItems)
     {
         if (stock is null)
             throw new DomainException("Data stok bahan cimol belum tersedia.");
@@ -25,9 +31,20 @@ public class OrderDomainService
 
         var order = new Order(queueNumber, recordedBy, notes);
 
-        foreach (var (portion, flavors, quantity) in requestedItems)
+        foreach (var item in requestedItems)
         {
-            order.AddItem(portion, flavors, quantity);
+            if (item.Portion is not null)
+            {
+                order.AddItem(item.Portion, item.Flavors, item.Quantity);
+            }
+            else if (item.CustomPrice is not null)
+            {
+                order.AddCustomItem(item.CustomPrice, item.Flavors, item.Quantity);
+            }
+            else
+            {
+                throw new DomainException("Setiap item wajib memilih ukuran porsi atau nominal harga custom.");
+            }
         }
 
         // BR-04: Validasi total bahan yang dibutuhkan sebelum stok dikurangi
