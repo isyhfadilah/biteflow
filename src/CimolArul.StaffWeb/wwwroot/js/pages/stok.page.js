@@ -6,6 +6,21 @@ import { mountTopBar } from "/components/organisms/TopBar.js";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
 import { createStockModal } from "/components/organisms/StockModal.js";
 
+const MOVEMENT_LABELS = {
+  StokAwal: "Stok Awal",
+  KoreksiFisik: "Koreksi Fisik",
+  PenguranganPesanan: "Pesanan Masuk",
+  PengembalianBatal: "Pesanan Dibatalkan"
+};
+
+function formatMovementNote(note) {
+  if (!note) return "-";
+  return note
+    .replace(/^Pengembalian adonan dari pembatalan\s+/i, "")
+    .replace(/^Pengurangan adonan untuk\s+/i, "")
+    .replace(/^antrean\s+/i, "Antrean ");
+}
+
 let currentStock = null;
 
 const stockCardEl = document.getElementById("main-stock-card");
@@ -93,16 +108,19 @@ async function loadInventory() {
         : movementData
             .map(
               (m) => `
-                <div class="flex items-center justify-between py-1.5 border-b border-slate-100 last:border-0">
-                  <div>
-                    <div class="font-medium text-slate-700">${m.type}</div>
-                    <div class="text-[11px] text-slate-400">${formatTime(m.occurredAtUtc)} • ${m.note || "-"}</div>
+                <div class="flex items-center justify-between gap-3 py-2 border-b border-slate-100 last:border-0">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-semibold text-slate-800">${MOVEMENT_LABELS[m.type] || m.type}</span>
+                      <span class="text-[11px] text-slate-400">· ${formatTime(m.occurredAtUtc)}</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 truncate mt-0.5">${formatMovementNote(m.note)}</div>
                   </div>
-                  <div class="text-right tabular-nums">
+                  <div class="text-right tabular-nums shrink-0 whitespace-nowrap">
                     <div class="font-semibold ${m.gramsDelta >= 0 ? "text-emerald-600" : "text-rose-500"}">
                       ${m.gramsDelta >= 0 ? "+" : ""}${m.gramsDelta.toLocaleString("id-ID")} g
                     </div>
-                    <div class="text-[11px] text-slate-400">Sisa: ${m.gramsAfter.toLocaleString("id-ID")} g</div>
+                    <div class="text-[11px] text-slate-400">Sisa ${m.gramsAfter.toLocaleString("id-ID")} g</div>
                   </div>
                 </div>
               `
