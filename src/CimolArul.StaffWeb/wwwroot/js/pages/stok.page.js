@@ -78,9 +78,8 @@ async function loadInventory() {
             </div>
             <div class="text-xs text-sky-50/90 tabular-nums">${currentStock.availableGrams.toLocaleString("id-ID")} gram tersisa</div>
           </div>
-          <div class="relative z-10 w-14 h-14 rounded-full bg-white/15 flex items-center justify-center shrink-0">
-            ${CimolMascot({ variant: lowStock ? "worried" : "cup", sizeClass: "w-11 h-11", animate: true })}
-          </div>
+          <img src="/images/brand/biteflow-mark-white.svg?v=11" alt="" aria-hidden="true"
+               class="pointer-events-none select-none absolute -right-3 -bottom-5 w-28 h-28 opacity-[0.16] -rotate-12" />
         </div>
 
         <div class="grid grid-cols-2 gap-2">

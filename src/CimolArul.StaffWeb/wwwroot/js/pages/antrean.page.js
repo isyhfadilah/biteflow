@@ -119,11 +119,6 @@ listEl.addEventListener("click", async (e) => {
   }
 });
 
-document.getElementById("queue-chef-mascot").innerHTML = CimolMascot({
-  variant: "cooking",
-  sizeClass: "w-9 h-9",
-  animate: true
-});
 mountTopBar(document.getElementById("topbar-root"), { subtitle: "Antrean Pesanan" });
 mountBottomNav(document.getElementById("bottomnav-root"), "antrean");
 loadQueue();
