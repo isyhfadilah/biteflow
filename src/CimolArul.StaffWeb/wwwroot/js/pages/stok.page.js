@@ -78,8 +78,8 @@ async function loadInventory() {
             </div>
             <div class="text-xs text-sky-50/90 tabular-nums">${currentStock.availableGrams.toLocaleString("id-ID")} gram tersisa</div>
           </div>
-          <div class="relative z-10 mascot-sticker p-1.5 shrink-0">
-            ${CimolMascot({ variant: lowStock ? "worried" : "cup", sizeClass: "w-12 h-12", animate: true })}
+          <div class="relative z-10 w-14 h-14 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+            ${CimolMascot({ variant: lowStock ? "worried" : "cup", sizeClass: "w-11 h-11", animate: true })}
           </div>
         </div>
 
