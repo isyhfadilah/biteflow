@@ -21,17 +21,32 @@
   </div>
 </section>
 
-<!-- Tiket Antrean Baru -->
-<div id="queue-created-banner" class="hidden mb-3 px-4 py-3 rounded-2xl queue-ticket">
-  <div class="flex items-center justify-between gap-3">
-    <div class="min-w-0">
-      <div class="text-[11px] font-medium text-amber-700">Antrean Tercatat</div>
-      <div id="created-queue-code" class="font-display text-2xl font-semibold text-slate-900 leading-tight whitespace-nowrap">A-001</div>
-      <div id="created-queue-meta" class="text-xs text-slate-500 tabular-nums mt-0.5"></div>
+<!-- Tiket Antrean Baru (2-Zone Digital Stub) -->
+<div id="queue-created-banner" class="hidden mb-3 rounded-2xl queue-ticket">
+  <div class="flex items-stretch">
+    <!-- Left Stub: Queue Number -->
+    <div class="bg-sky-50/90 px-4 py-3 flex flex-col justify-center items-start shrink-0 min-w-[116px]">
+      <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full mb-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+        Tercatat
+      </span>
+      <div id="created-queue-code" class="font-display text-2xl font-bold text-slate-900 leading-none tracking-tight whitespace-nowrap">A-001</div>
     </div>
-    <a href="/Antrean" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold shrink-0 transition">
-      Antrean &rarr;
-    </a>
+
+    <!-- Perforated Vertical Divider + Right Details -->
+    <div class="queue-ticket-divider flex-1 px-3.5 py-3 flex items-center justify-between gap-2 min-w-0">
+      <div class="min-w-0">
+        <div class="text-[11px] font-medium text-slate-400">Ringkasan</div>
+        <div id="created-queue-meta" class="text-xs font-semibold text-slate-800 tabular-nums truncate mt-0.5"></div>
+        <a href="/Antrean" class="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 hover:text-sky-700 mt-1">
+          Lihat Antrean &rarr;
+        </a>
+      </div>
+      <button id="close-queue-banner" type="button" title="Tutup" aria-label="Tutup"
+              class="self-start text-slate-400 hover:text-slate-600 text-base leading-none px-1 -mt-0.5">
+        &times;
+      </button>
+    </div>
   </div>
 </div>
 

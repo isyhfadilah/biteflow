@@ -18,11 +18,8 @@ body {
     radial-gradient(circle at 100% 100%, rgba(245, 158, 11, 0.08) 0%, transparent 45%);
 }
 
-/* Subtle tactile dot-grid canvas */
 .bg-sky-canvas {
-  background-color: #f7fafd;
-  background-image: radial-gradient(#d8e3ee 0.85px, transparent 0.85px);
-  background-size: 18px 18px;
+  background-color: var(--bf-bg-canvas);
 }
 
 .surface-card {
@@ -94,30 +91,35 @@ body {
   mix-blend-mode: multiply;
 }
 
-/* Real paper-stub queue ticket with side notches */
+/* Two-zone digital queue ticket stub with top/bottom perforation notches */
 .queue-ticket {
   position: relative;
-  background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
-  border: 1.5px dashed #f59e0b;
-  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.09);
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  box-shadow: 0 4px 14px rgba(43, 144, 232, 0.1);
   animation: fadeSlideUp 0.26s ease-out;
+  overflow: hidden;
 }
 
-.queue-ticket::before,
-.queue-ticket::after {
+.queue-ticket-divider {
+  position: relative;
+  border-left: 1.5px dashed #cbd5e1;
+}
+
+.queue-ticket-divider::before,
+.queue-ticket-divider::after {
   content: "";
   position: absolute;
-  top: 50%;
+  left: -8px;
   width: 14px;
   height: 14px;
   border-radius: 9999px;
-  background-color: #f7fafd;
-  border: 1.5px dashed #f59e0b;
-  transform: translateY(-50%);
+  background-color: var(--bf-bg-canvas);
+  border: 1px solid #dbeafe;
 }
 
-.queue-ticket::before { left: -8px; }
-.queue-ticket::after { right: -8px; }
+.queue-ticket-divider::before { top: -8px; }
+.queue-ticket-divider::after { bottom: -8px; }
 
 /* Flavor active warm glow */
 .chip-flavor-active {
