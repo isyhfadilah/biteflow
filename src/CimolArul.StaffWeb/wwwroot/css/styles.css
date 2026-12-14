@@ -96,3 +96,12 @@ body {
 .badge-Diproses { background: var(--bf-accent-soft); color: var(--bf-accent-dark); }
 .badge-Selesai { background: var(--bf-success-bg); color: var(--bf-success-text); }
 .badge-Dibatalkan { background: var(--bf-danger-bg); color: var(--bf-danger-text); }
+
+@keyframes cimolFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+.cimol-float {
+  animation: cimolFloat 3s ease-in-out infinite;
+}
