@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/api/:path*", "destination": "http://biteflow.doasp.net/api/:path*" },
     { "source": "/", "destination": "/dashboard.html" },
     { "source": "/Dashboard", "destination": "/dashboard.html" },
     { "source": "/dashboard", "destination": "/dashboard.html" },
