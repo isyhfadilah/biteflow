@@ -9,7 +9,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Siap untuk integrasi Frontend (React / Next.js / Blazor / dll.)
+// Siap untuk integrasi Frontend (StaffWeb, OwnerWeb, React, Mobile, dll.)
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("FrontendPolicy", policy =>
@@ -26,22 +26,19 @@ var app = builder.Build();
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-if (app.Environment.IsDevelopment())
+// Pastikan tabel & data awal (akun, porsi, stok awal) otomatis terbuat di Dev maupun Production
+using (var scope = app.Services.CreateScope())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-
-    using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<BiteFlowDbContext>();
     await DbSeeder.SeedAsync(dbContext);
 }
-else
-{
-    app.UseHttpsRedirection();
-}
+
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseCors("FrontendPolicy");
 app.UseAuthorization();
+app.MapGet("/health", () => Results.Ok(new { status = "ok", service = "BiteFlow.API" }));
 app.MapControllers();
 
 app.Run();

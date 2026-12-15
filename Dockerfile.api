@@ -1,0 +1,26 @@
+# Stage 1: Build BiteFlow.API (.NET 10)
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+COPY src/BiteFlow.Domain/BiteFlow.Domain.csproj src/BiteFlow.Domain/
+COPY src/BiteFlow.Application/BiteFlow.Application.csproj src/BiteFlow.Application/
+COPY src/BiteFlow.Infrastructure/BiteFlow.Infrastructure.csproj src/BiteFlow.Infrastructure/
+COPY src/BiteFlow.API/BiteFlow.API.csproj src/BiteFlow.API/
+RUN dotnet restore src/BiteFlow.API/BiteFlow.API.csproj
+
+COPY src/BiteFlow.Domain/ src/BiteFlow.Domain/
+COPY src/BiteFlow.Application/ src/BiteFlow.Application/
+COPY src/BiteFlow.Infrastructure/ src/BiteFlow.Infrastructure/
+COPY src/BiteFlow.API/ src/BiteFlow.API/
+
+RUN dotnet publish src/BiteFlow.API/BiteFlow.API.csproj -c Release -o /app/publish --no-restore
+
+# Stage 2: Runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+WORKDIR /app
+COPY --from=build /app/publish .
+
+ENV ASPNETCORE_ENVIRONMENT=Production
+EXPOSE 10000
+
+ENTRYPOINT ["sh", "-c", "ASPNETCORE_URLS=http://0.0.0.0:${PORT:-10000} dotnet BiteFlow.API.dll"]

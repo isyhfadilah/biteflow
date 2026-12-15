@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: biteflow-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.api
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DatabaseProvider
+        value: Sqlite
+
+  - type: web
+    name: biteflow-staff
+    runtime: docker
+    dockerfilePath: ./Dockerfile.staffweb
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: ApiBaseUrl
+        fromService:
+          type: web
+          name: biteflow-api
+          property: host
+
+  - type: web
+    name: biteflow-owner
+    runtime: docker
+    dockerfilePath: ./Dockerfile.ownerweb
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: ApiBaseUrl
+        fromService:
+          type: web
+          name: biteflow-api
+          property: host
