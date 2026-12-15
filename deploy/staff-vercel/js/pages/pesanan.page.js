@@ -1,4 +1,4 @@
-import { apiFetch, CURRENT_STAFF, formatRupiah } from "/js/api.js?v=2";
+import { apiFetch, CURRENT_STAFF, formatRupiah, getCachedJson } from "/js/api.js?v=3";
 import { showToast } from "/components/atoms/Toast.js";
 import { CimolMascot } from "/components/atoms/CimolMascots.js";
 import { mountTopBar } from "/components/organisms/TopBar.js?v=6";
@@ -59,23 +59,33 @@ function getRowMetrics(row) {
   };
 }
 
+function applyOrderData(inv, queue) {
+  overview = inv;
+  if (rows.length === 0) {
+    rows = [createEmptyRow(true)];
+    activeRowIndex = 0;
+  }
+
+  const activeCount = queue.filter((o) => o.status === "Menunggu" || o.status === "Diproses").length;
+  document.getElementById("hero-stock-info").textContent = `${overview.stock.availableKilograms} kg`;
+  document.getElementById("hero-queue-info").textContent = `${activeCount} aktif`;
+
+  renderAll();
+}
+
 async function loadData() {
+  const cachedInv = getCachedJson("/api/inventory");
+  const cachedQueue = getCachedJson("/api/orders/queue");
+  if (cachedInv && cachedQueue) {
+    applyOrderData(cachedInv, cachedQueue);
+  }
+
   try {
     const [inv, queue] = await Promise.all([
       apiFetch("/api/inventory"),
       apiFetch("/api/orders/queue")
     ]);
-    overview = inv;
-    if (rows.length === 0) {
-      rows = [createEmptyRow(true)];
-      activeRowIndex = 0;
-    }
-
-    const activeCount = queue.filter((o) => o.status === "Menunggu" || o.status === "Diproses").length;
-    document.getElementById("hero-stock-info").textContent = `${overview.stock.availableKilograms} kg`;
-    document.getElementById("hero-queue-info").textContent = `${activeCount} aktif`;
-
-    renderAll();
+    applyOrderData(inv, queue);
   } catch (err) {
     showToast(err.message, "error");
   }
