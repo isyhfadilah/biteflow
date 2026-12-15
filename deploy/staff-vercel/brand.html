@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Brand Kit â€” BiteFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/images/brand/biteflow-mark.svg?v=11" />
+  <script>
+    (function () {
+      var path = window.location.pathname.toLowerCase();
+      if (path === "/login" || path === "/brand") return;
+      try {
+        var raw = sessionStorage.getItem("biteflow_staff_session");
+        var s = raw ? JSON.parse(raw) : null;
+        if (!s || !s.username || s.role !== "Karyawan") {
+          window.location.replace("/Login");
+        }
+      } catch (e) {
+        window.location.replace("/Login");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/config.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-sky-cloud text-slate-800 min-h-screen antialiased">
+  <div class="min-h-screen max-w-lg mx-auto bg-sky-canvas border-x border-slate-200/70 flex flex-col pb-24 relative overflow-x-hidden">
+    <div id="topbar-root"></div>
+
+    <main class="flex-1 px-4 pt-4 pb-6">
+      <section class="space-y-4">
+  <div>
+    <h1 class="text-base font-semibold text-slate-900">BiteFlow Brand Kit</h1>
+    <p class="text-xs text-slate-500 mt-0.5">Komponen logo reusable & palet warna resmi BiteFlow.</p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-3">
+    <!-- 1. Mark Only -->
+    <div class="surface-card rounded-2xl p-4 flex items-center justify-between">
+      <div>
+        <div class="text-xs font-semibold text-slate-800">Logomark Only</div>
+        <div class="text-[11px] text-slate-400">Favicon, app icon, avatar</div>
+      </div>
+      <div id="preview-mark" class="flex items-center gap-3"></div>
+    </div>
+
+    <!-- 2. Horizontal Lockup -->
+    <div class="surface-card rounded-2xl p-4 space-y-2">
+      <div class="text-xs font-semibold text-slate-800">Horizontal Lockup</div>
+      <div id="preview-horizontal" class="py-2"></div>
+    </div>
+
+    <!-- 3. Stacked Lockup -->
+    <div class="surface-card rounded-2xl p-4 space-y-2 text-center flex flex-col items-center">
+      <div class="text-xs font-semibold text-slate-800 self-start">Stacked Lockup (Login / Cover)</div>
+      <div id="preview-stacked" class="py-2"></div>
+    </div>
+
+    <!-- 4. Monochrome White -->
+    <div class="hero-cup-card rounded-2xl p-4 space-y-2 text-white">
+      <div class="text-xs font-semibold text-sky-100">Monochrome White (Dark / Sky BG)</div>
+      <div id="preview-mono" class="py-2"></div>
+    </div>
+
+    <!-- 5. Color Palette -->
+    <div class="surface-card rounded-2xl p-4 space-y-3">
+      <div class="text-xs font-semibold text-slate-800">Color Palette (60-30-10)</div>
+      <div class="grid grid-cols-4 gap-2 text-center text-[11px]">
+        <div>
+          <div class="h-10 rounded-xl bg-[#F6F8FB] border border-slate-200"></div>
+          <div class="font-semibold text-slate-700 mt-1">Canvas</div>
+          <div class="text-slate-400">#F6F8FB</div>
+        </div>
+        <div>
+          <div class="h-10 rounded-xl bg-[#2B90E8]"></div>
+          <div class="font-semibold text-slate-700 mt-1">Flow Sky</div>
+          <div class="text-slate-400">#2B90E8</div>
+        </div>
+        <div>
+          <div class="h-10 rounded-xl bg-[#F59E0B]"></div>
+          <div class="font-semibold text-slate-700 mt-1">Bite Gold</div>
+          <div class="text-slate-400">#F59E0B</div>
+        </div>
+        <div>
+          <div class="h-10 rounded-xl bg-[#0F172A]"></div>
+          <div class="font-semibold text-slate-700 mt-1">Deep Ink</div>
+          <div class="text-slate-400">#0F172A</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Galeri Maskot Cimol (Coded SVG) -->
+    <div class="surface-card rounded-2xl p-4 space-y-3">
+      <div>
+        <div class="text-xs font-semibold text-slate-800">Maskot Cimol BiteFlow (Coded SVG)</div>
+        <div class="text-[11px] text-slate-400">6 ekspresi interaktif untuk tiap momen operasional</div>
+      </div>
+      <div id="preview-mascots" class="grid grid-cols-3 gap-2.5 text-center"></div>
+    </div>
+
+    <!-- 7. Filosofi Logo -->
+    <div class="surface-card rounded-2xl p-4 space-y-2.5">
+      <div class="text-xs font-semibold text-slate-800">Filosofi Logo BiteFlow</div>
+      <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
+        <li><strong class="text-slate-800">Monogram "b + f" Satu Tarikan Garis:</strong> Menggabungkan inisial <em>Bite</em> (lingkaran huruf b) dan <em>Flow</em> (lengkungan &amp; palang huruf f) dalam satu garis kontinu tanpa putus.</li>
+        <li><strong class="text-slate-800">Lingkaran Utuh di Bawah (Bite):</strong> Melambangkan bentuk bulat cimol sekaligus prinsip 1 Antrean yang utuh per pelanggan.</li>
+        <li><strong class="text-slate-800">Alur Garis Mengalir ke Kanan (Flow):</strong> Melambangkan proses antrean yang terus bergerak maju (Menunggu &rarr; Diproses &rarr; Selesai) tanpa macet.</li>
+        <li><strong class="text-slate-800">1 Warna &amp; Tanpa Kotak Pembungkus:</strong> Ringan, bersih, ikonik, dan fleksibel dipakai di background terang maupun gelap.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+ from "/components/atoms/Logo.js";
+    import { CimolMascot } from "/components/atoms/CimolMascots.js";
+    import { mountTopBar } from "/components/organisms/TopBar.js";
+    import { mountBottomNav } from "/components/organisms/BottomNav.js";
+
+    mountTopBar(document.getElementById("topbar-root"), { subtitle: "Brand Kit" });
+    mountBottomNav(document.getElementById("bottomnav-root"), "");
+
+    document.getElementById("preview-mark").innerHTML =
+      Logo({ variant: "mark", size: "sm" }) +
+      Logo({ variant: "mark", size: "md" }) +
+      Logo({ variant: "mark", size: "lg" });
+
+    document.getElementById("preview-horizontal").innerHTML =
+      Logo({ variant: "horizontal", size: "md" });
+
+    document.getElementById("preview-stacked").innerHTML =
+      Logo({ variant: "stacked", size: "md" });
+
+    document.getElementById("preview-mono").innerHTML =
+      Logo({ variant: "mono", size: "md" });
+
+    const mascotItems = [
+      { variant: "happy", label: "Happy" },
+      { variant: "spicy", label: "Pedas" },
+      { variant: "cooking", label: "Chef" },
+      { variant: "sleepy", label: "Santai" },
+      { variant: "worried", label: "Stok Tipis" },
+      { variant: "cup", label: "Cup Cimol" }
+    ];
+    document.getElementById("preview-mascots").innerHTML = mascotItems
+      .map(
+        (m) => `
+          <div class="rounded-xl bg-slate-50 border border-slate-100 p-2.5 flex flex-col items-center gap-1">
+            ${CimolMascot({ variant: m.variant, sizeClass: "w-12 h-12", animate: true })}
+            <span class="text-[11px] font-medium text-slate-600">${m.label}</span>
+          </div>
+        `
+      )
+      .join("");
+  </script>
+}
+    </main>
+
+    <div id="bottomnav-root"></div>
+  </div>
+
+  
+  <script type="module">
+    import { Logo
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Antrean Pesanan â€” BiteFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/images/brand/biteflow-mark.svg?v=11" />
+  <script>
+    (function () {
+      var path = window.location.pathname.toLowerCase();
+      if (path === "/login" || path === "/brand") return;
+      try {
+        var raw = sessionStorage.getItem("biteflow_staff_session");
+        var s = raw ? JSON.parse(raw) : null;
+        if (!s || !s.username || s.role !== "Karyawan") {
+          window.location.replace("/Login");
+        }
+      } catch (e) {
+        window.location.replace("/Login");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/config.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-sky-cloud text-slate-800 min-h-screen antialiased">
+  <div class="min-h-screen max-w-lg mx-auto bg-sky-canvas border-x border-slate-200/70 flex flex-col pb-24 relative overflow-x-hidden">
+    <div id="topbar-root"></div>
+
+    <main class="flex-1 px-4 pt-4 pb-6">
+      <!-- Status Bar Ringkas Antrean (BiteFlow Signature Watermark) -->
+<section class="hero-cup-card bg-gradient-to-r from-sky-500 to-sky-400 rounded-2xl px-4 py-3 mb-3 text-white flex items-center justify-between gap-3">
+  <div class="relative z-10 flex items-center gap-4">
+    <div>
+      <div class="text-[11px] text-sky-100 font-medium">Menunggu</div>
+      <div id="queue-stat-waiting" class="font-display text-base font-semibold leading-tight tabular-nums">0</div>
+    </div>
+    <div class="w-px h-7 bg-white/25"></div>
+    <div>
+      <div class="text-[11px] text-sky-100 font-medium">Diproses</div>
+      <div id="queue-stat-processing" class="font-display text-base font-semibold leading-tight tabular-nums">0</div>
+    </div>
+    <div class="w-px h-7 bg-white/25"></div>
+    <div>
+      <div class="text-[11px] text-sky-100 font-medium">Selesai</div>
+      <div id="queue-stat-done" class="font-display text-base font-semibold leading-tight tabular-nums">0</div>
+    </div>
+  </div>
+  <img src="/images/brand/biteflow-mark-white.svg?v=11" alt="" aria-hidden="true"
+       class="pointer-events-none select-none absolute -right-3 -bottom-5 w-24 h-24 opacity-[0.16] -rotate-12" />
+</section>
+
+<div id="queue-filters" class="flex gap-1.5 overflow-x-auto pb-2 mb-3"></div>
+<div id="queue-list" class="space-y-3"></div>
+    </main>
+
+    <div id="bottomnav-root"></div>
+  </div>
+
+  <div id="modal-root"></div>
+  <script type="module" src="/js/pages/antrean.page.js"></script>
+</body>
+</html>

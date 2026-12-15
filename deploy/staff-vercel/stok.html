@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Persediaan â€” BiteFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/images/brand/biteflow-mark.svg?v=11" />
+  <script>
+    (function () {
+      var path = window.location.pathname.toLowerCase();
+      if (path === "/login" || path === "/brand") return;
+      try {
+        var raw = sessionStorage.getItem("biteflow_staff_session");
+        var s = raw ? JSON.parse(raw) : null;
+        if (!s || !s.username || s.role !== "Karyawan") {
+          window.location.replace("/Login");
+        }
+      } catch (e) {
+        window.location.replace("/Login");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/config.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-sky-cloud text-slate-800 min-h-screen antialiased">
+  <div class="min-h-screen max-w-lg mx-auto bg-sky-canvas border-x border-slate-200/70 flex flex-col pb-24 relative overflow-x-hidden">
+    <div id="topbar-root"></div>
+
+    <main class="flex-1 px-4 pt-4 pb-6">
+      <!-- Kartu Utama Stok Adonan (BiteFlow) -->
+<div id="main-stock-card" class="mb-4"></div>
+
+<h2 class="font-semibold text-slate-800 text-sm mb-2 px-0.5">Estimasi Sisa per Porsi</h2>
+<div id="portion-estimates" class="grid grid-cols-3 gap-2 mb-4"></div>
+
+<div class="surface-card rounded-2xl p-4">
+  <h3 class="font-semibold text-slate-800 text-sm mb-2.5">Riwayat Pergerakan Stok</h3>
+  <div id="movements-list" class="space-y-2 text-xs"></div>
+</div>
+    </main>
+
+    <div id="bottomnav-root"></div>
+  </div>
+
+  <div id="modal-root"></div>
+  <script type="module" src="/js/pages/stok.page.js"></script>
+</body>
+</html>

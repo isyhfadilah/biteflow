@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dashboard Owner â€” BiteFlow Owner</title>
+  <link rel="icon" type="image/svg+xml" href="/images/brand/biteflow-mark.svg?v=11" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/config.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-sky-cloud text-slate-800 min-h-screen antialiased">
+  <div class="min-h-screen max-w-lg xl:max-w-6xl mx-auto bg-sky-canvas border-x border-slate-200/70 flex flex-col pb-24 relative overflow-x-hidden">
+    <div id="topbar-root"></div>
+
+    <main class="flex-1 px-4 pt-4 pb-6">
+      <section class="owner-dashboard">
+  <section class="hero-cup-card rounded-2xl px-4 py-3 text-white" aria-live="polite">
+    <div class="relative z-10">
+      <div class="text-[10px] text-sky-100 font-medium">Total Omzet Hari Ini</div>
+      <div id="reference-revenue" class="font-display text-2xl font-semibold leading-tight tabular-nums mt-0.5">Memuat...</div>
+      <div id="dashboard-metrics" class="grid grid-cols-3 gap-2 mt-2.5"></div>
+    </div>
+  </section>
+
+  <section class="surface-card reference-section">
+    <div class="reference-section-title">
+      <span>Ringkasan stok bahan</span>
+    </div>
+    <div id="dashboard-stock"></div>
+  </section>
+
+  <section class="surface-card reference-section">
+    <div class="reference-section-title reference-section-title-link">
+      <span>Ketersediaan menu</span>
+      <a href="/Stok">Stok &amp; Kuota</a>
+    </div>
+    <div id="dashboard-menu" class="reference-menu-grid"></div>
+  </section>
+
+  <section class="surface-card reference-section">
+    <div class="reference-section-title reference-section-title-link">
+      <span>Status pesanan</span>
+      <a href="/Antrean">Lihat semua</a>
+    </div>
+    <div id="dashboard-activity" class="reference-status-list"></div>
+  </section>
+</section>
+    </main>
+
+    <div id="bottomnav-root"></div>
+  </div>
+
+  
+  <script type="module" src="/js/pages/dashboard.page.js"></script>
+</body>
+</html>

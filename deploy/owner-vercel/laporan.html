@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Laporan â€” BiteFlow Owner</title>
+  <link rel="icon" type="image/svg+xml" href="/images/brand/biteflow-mark.svg?v=11" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/config.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-sky-cloud text-slate-800 min-h-screen antialiased">
+  <div class="min-h-screen max-w-lg xl:max-w-6xl mx-auto bg-sky-canvas border-x border-slate-200/70 flex flex-col pb-24 relative overflow-x-hidden">
+    <div id="topbar-root"></div>
+
+    <main class="flex-1 px-4 pt-4 pb-6">
+      <section class="owner-dashboard">
+  <section class="surface-card rounded-2xl p-4 report-chart-card">
+    <div class="dashboard-card-head">
+      <div>
+        <p class="owner-eyebrow">Omzet harian terakhir</p>
+        <h2>Grafik Omzet</h2>
+      </div>
+      <span id="report-period" class="report-period"></span>
+    </div>
+    <div id="report-chart" class="report-chart" aria-label="Grafik omzet harian"></div>
+  </section>
+
+  <section id="report-metrics" class="report-summary-grid" aria-live="polite">
+    <div class="surface-card report-summary-card"><span>Memuat laporan...</span></div>
+  </section>
+
+  <section class="surface-card reference-section">
+    <div class="dashboard-card-head">
+      <div>
+        <p class="owner-eyebrow">Ringkasan Pesanan</p>
+        <h2>Performa Penjualan</h2>
+      </div>
+    </div>
+    <div id="report-performance" class="performance-list"></div>
+  </section>
+</section>
+    </main>
+
+    <div id="bottomnav-root"></div>
+  </div>
+
+  
+  <script type="module" src="/js/pages/laporan.page.js"></script>
+</body>
+</html>

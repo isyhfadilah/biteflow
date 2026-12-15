@@ -17,3 +17,5 @@ TestResults/
 # Environment & Secrets
 appsettings.Local.json
 .env
+
+publish/
