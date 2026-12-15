@@ -1,5 +1,7 @@
 export const API_BASE =
-  (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) || "http://localhost:5150";
+  window.APP_CONFIG && typeof window.APP_CONFIG.apiBaseUrl === "string"
+    ? window.APP_CONFIG.apiBaseUrl
+    : "http://localhost:5150";
 
 const SESSION_KEY = "biteflow_staff_session";
 
