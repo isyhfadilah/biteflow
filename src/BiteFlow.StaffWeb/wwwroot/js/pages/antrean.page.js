@@ -1,4 +1,4 @@
-import { apiFetch, CURRENT_STAFF } from "/js/api.js?v=2";
+import { apiFetch, CURRENT_STAFF, getCachedJson } from "/js/api.js?v=3";
 import { showToast } from "/components/atoms/Toast.js";
 import { CimolMascot } from "/components/atoms/CimolMascots.js";
 import { OrderCard } from "/components/molecules/OrderCard.js";
@@ -15,6 +15,14 @@ const listEl = document.getElementById("queue-list");
 const confirmModal = createConfirmModal(document.getElementById("modal-root"));
 
 async function loadQueue() {
+  const cached = getCachedJson("/api/orders/queue");
+  if (cached) {
+    orders = cached;
+    renderStats();
+    renderFilters();
+    renderList();
+  }
+
   try {
     orders = await apiFetch("/api/orders/queue");
     renderStats();

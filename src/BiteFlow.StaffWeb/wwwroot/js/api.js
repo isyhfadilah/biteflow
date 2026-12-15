@@ -64,7 +64,30 @@ export function formatTime(iso) {
   });
 }
 
+const SWR_PREFIX = "bf_swr:";
+
+export function getCachedJson(path) {
+  try {
+    const raw = sessionStorage.getItem(`${SWR_PREFIX}${path}`);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function invalidateApiCache() {
+  try {
+    const keysToRemove = [];
+    for (let i = 0; i < sessionStorage.length; i++) {
+      const k = sessionStorage.key(i);
+      if (k && k.startsWith(SWR_PREFIX)) keysToRemove.push(k);
+    }
+    keysToRemove.forEach((k) => sessionStorage.removeItem(k));
+  } catch {}
+}
+
 export async function apiFetch(path, options = {}) {
+  const method = (options.method || "GET").toUpperCase();
   const res = await fetch(`${API_BASE}${path}`, {
     headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options
@@ -79,5 +102,13 @@ export async function apiFetch(path, options = {}) {
     throw new Error(message);
   }
 
-  return res.json();
+  const data = await res.json();
+  if (method === "GET") {
+    try {
+      sessionStorage.setItem(`${SWR_PREFIX}${path}`, JSON.stringify(data));
+    } catch {}
+  } else {
+    invalidateApiCache();
+  }
+  return data;
 }
