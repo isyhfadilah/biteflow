@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/", "destination": "/dashboard.html" },
+    { "source": "/Dashboard", "destination": "/dashboard.html" },
+    { "source": "/dashboard", "destination": "/dashboard.html" },
+    { "source": "/Laporan", "destination": "/laporan.html" },
+    { "source": "/laporan", "destination": "/laporan.html" },
+    { "source": "/Stok", "destination": "/stok.html" },
+    { "source": "/stok", "destination": "/stok.html" }
+  ]
+}
