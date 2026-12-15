@@ -1,0 +1,38 @@
+/* ==========================================================================
+   BiteFlow Design System — Color, Typography, Radius & Elevation Tokens
+   60% Neutral Canvas | 30% Flow Sky Blue | 10% Bite Warm Gold
+   ========================================================================== */
+:root {
+  /* Neutrals (60%) */
+  --bf-bg-outer: #edf3f9;
+  --bf-bg-canvas: #f6f8fb;
+  --bf-surface: #ffffff;
+  --bf-border: #e4ebf2;
+  --bf-ink: #0f172a;
+  --bf-ink-secondary: #475569;
+  --bf-ink-muted: #64748b;
+
+  /* Primary — Flow Sky Blue (30%) */
+  --bf-primary: #2b90e8;
+  --bf-primary-hover: #1d7bd0;
+  --bf-primary-soft: #ecf6ff;
+  --bf-primary-border: #bae0fd;
+
+  /* Accent — Bite Warm Gold (10%) */
+  --bf-accent: #f59e0b;
+  --bf-accent-dark: #b45309;
+  --bf-accent-soft: #fff7e6;
+  --bf-accent-border: #fde68a;
+
+  /* Semantic */
+  --bf-success-bg: #dcfce7;
+  --bf-success-text: #15803d;
+  --bf-danger-bg: #ffe4e6;
+  --bf-danger-text: #be123c;
+
+  /* Elevation & Radius */
+  --bf-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --bf-shadow-dock: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --bf-radius-md: 0.875rem;
+  --bf-radius-lg: 1rem;
+}
