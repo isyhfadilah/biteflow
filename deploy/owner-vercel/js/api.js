@@ -3,49 +3,40 @@ export const API_BASE =
     ? window.APP_CONFIG.apiBaseUrl
     : "http://localhost:5150";
 
-const SESSION_KEY = "biteflow_staff_session";
+const SESSION_KEY = "biteflow_owner_session";
 
-export function getStaffSession() {
+export function getOwnerSession() {
   try {
     const raw = sessionStorage.getItem(SESSION_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (!parsed || !parsed.username || parsed.role !== "Karyawan") return null;
+    if (!parsed || !parsed.username || parsed.role !== "Owner") return null;
     return parsed;
   } catch {
     return null;
   }
 }
 
-export function setStaffSession(user) {
+export function setOwnerSession(user) {
   sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
 }
 
-export function clearStaffSession() {
+export function clearOwnerSession() {
   sessionStorage.removeItem(SESSION_KEY);
 }
 
-export function requireStaffAuth() {
-  const session = getStaffSession();
-  if (!session) {
-    window.location.replace("/Login");
-    return null;
-  }
-  return session;
-}
-
-export const CURRENT_STAFF = {
+export const CURRENT_OWNER = {
   get userId() {
-    return getStaffSession()?.userId ?? 0;
+    return getOwnerSession()?.userId ?? 0;
   },
   get username() {
-    return getStaffSession()?.username ?? "karyawan";
+    return getOwnerSession()?.username ?? "owner";
   },
   get fullName() {
-    return getStaffSession()?.fullName ?? "Karyawan BiteFlow";
+    return getOwnerSession()?.fullName ?? "Owner BiteFlow";
   },
   get role() {
-    return getStaffSession()?.role ?? "Karyawan";
+    return getOwnerSession()?.role ?? "Owner";
   }
 };
 
@@ -64,7 +55,7 @@ export function formatTime(iso) {
   });
 }
 
-const SWR_PREFIX = "bf_swr:";
+const SWR_PREFIX = "bf_owner_swr:";
 
 export function getCachedJson(path) {
   try {
