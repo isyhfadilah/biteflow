@@ -1,6 +1,7 @@
 import { apiFetch, formatRupiah } from "/js/api.js";
 import { mountTopBar } from "/components/organisms/TopBar.js";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
+import { mountOwnerPageLayout } from "/components/organisms/OwnerPageLayout.js";
 import { showToast } from "/components/atoms/Toast.js";
 
 const metricsEl = document.getElementById("report-metrics");
@@ -21,9 +22,10 @@ function formatDay(dateString) {
 
 function metricCard(label, value, tone = "") {
   return `
-    <article class="surface-card report-summary-card ${tone}">
+    <article class="owner-report-metric ${tone}">
       <span>${label}</span>
       <strong>${value}</strong>
+      <small>7 hari terakhir</small>
     </article>
   `;
 }
@@ -43,7 +45,7 @@ async function loadReport() {
     metricsEl.innerHTML =
       metricCard("Omzet Selesai", formatRupiah(report.totalCompletedSales), "metric-primary") +
       metricCard("Pesanan Selesai", report.completedOrders, "metric-success") +
-      metricCard("Pesanan Dibatal", report.cancelledOrders, "metric-danger") +
+      metricCard("Pesanan Dibatalkan", report.cancelledOrders, "metric-danger") +
       metricCard("Rata-rata Pesanan", formatRupiah(report.averageCompletedOrder));
 
     const maxSales = Math.max(...report.dailySales.map((day) => day.sales), 1);
@@ -69,9 +71,9 @@ async function loadReport() {
       : 0;
 
     performanceEl.innerHTML = `
-      <div class="performance-row"><span>Tingkat penyelesaian</span><strong>${completionRate}%</strong></div>
-      <div class="performance-row"><span>Pesanan aktif</span><strong>${report.activeOrders}</strong></div>
-      <div class="performance-row"><span>Omzet rata-rata harian</span><strong>${formatRupiah(report.totalCompletedSales / Math.max(report.dailySales.length, 1))}</strong></div>
+      <div class="owner-performance-row"><span>Tingkat penyelesaian</span><strong>${completionRate}%</strong></div>
+      <div class="owner-performance-row"><span>Pesanan aktif</span><strong>${report.activeOrders}</strong></div>
+      <div class="owner-performance-row"><span>Omzet rata-rata harian</span><strong>${formatRupiah(report.totalCompletedSales / Math.max(report.dailySales.length, 1))}</strong></div>
     `;
   } catch (error) {
     showToast(error.message, "error");
@@ -80,4 +82,5 @@ async function loadReport() {
 
 mountTopBar(document.getElementById("topbar-root"), { subtitle: "Laporan" });
 mountBottomNav(document.getElementById("bottomnav-root"), "laporan");
+mountOwnerPageLayout("laporan");
 loadReport();

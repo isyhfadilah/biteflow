@@ -1,6 +1,7 @@
-import { apiFetch, formatRupiah, formatTime } from "/js/api.js";
+import { apiFetch, formatRupiah } from "/js/api.js";
 import { mountTopBar } from "/components/organisms/TopBar.js";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
+import { mountOwnerPageLayout } from "/components/organisms/OwnerPageLayout.js";
 import { showToast } from "/components/atoms/Toast.js";
 
 const metricsEl = document.getElementById("dashboard-metrics");
@@ -9,13 +10,24 @@ const activityEl = document.getElementById("dashboard-activity");
 const menuEl = document.getElementById("dashboard-menu");
 const revenueEl = document.getElementById("reference-revenue");
 
-function metricCard(label, value, tone = "") {
+function metricCard(label, value, tone) {
   return `
-    <div class="rounded-xl bg-white/12 px-2 py-1.5 border border-white/10 ${tone}">
-      <span class="block text-[9px] text-sky-100">${label}</span>
-      <strong class="block text-sm text-white tabular-nums mt-0.5">${value}</strong>
+    <div class="owner-metric-card ${tone}">
+      <span class="owner-metric-label">${label}</span>
+      <strong class="owner-metric-value">${value}</strong>
+      <span class="owner-metric-caption">Hari ini</span>
     </div>
   `;
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
 }
 
 async function loadDashboard() {
@@ -35,9 +47,9 @@ async function loadDashboard() {
 
     revenueEl.textContent = formatRupiah(summary.totalOrderValueToday);
     metricsEl.innerHTML =
-      metricCard("Pesanan Selesai", status.selesai) +
-      metricCard("Antrean Aktif", active) +
-      metricCard("Pesanan Batal", status.dibatalkan);
+      metricCard("Pesanan selesai", status.selesai, "is-complete") +
+      metricCard("Antrean aktif", active, "is-active") +
+      metricCard("Pesanan batal", status.dibatalkan, "is-cancelled");
 
     const lowStock = summary.mainStock.availableGrams <= 2000;
     const usagePercent = movements
@@ -47,22 +59,24 @@ async function loadDashboard() {
       : 0;
 
     stockEl.innerHTML = `
-      <div class="reference-stock-row">
+      <div class="owner-stock-row">
         <span>Total stok bahan baku</span>
         <strong>${summary.mainStock.availableKilograms} kg</strong>
       </div>
-      <div class="reference-progress-block">
-        <div class="reference-progress-copy">
+      <div class="owner-stock-progress">
+        <div class="owner-progress-copy">
           <span>Status persediaan</span>
-          <strong>${lowStock ? "Menipis" : "Aman"}</strong>
+          <strong class="${lowStock ? "is-low" : "is-safe"}">${lowStock ? "Menipis" : "Aman"}</strong>
         </div>
-        <div class="reference-progress-track"><div class="${lowStock ? "is-low" : ""}" style="width:${Math.min(100, Math.max(8, usagePercent))}%"></div></div>
-        <div class="reference-progress-meta">
+        <div class="owner-progress-track" role="progressbar" aria-label="Pemakaian bahan baku" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${usagePercent}">
+          <div class="${lowStock ? "is-low" : ""}" style="width:${Math.min(100, Math.max(8, usagePercent))}%"></div>
+        </div>
+        <div class="owner-progress-copy owner-progress-meta">
           <span>Pemakaian bahan baku</span>
           <strong>${usagePercent}%</strong>
         </div>
       </div>
-      <div class="reference-stock-info">
+      <div class="owner-average-row">
         <span>Rata-rata nilai pesanan</span>
         <strong>${formatRupiah(average)}</strong>
       </div>
@@ -70,10 +84,10 @@ async function loadDashboard() {
 
     menuEl.innerHTML = summary.portions
       .map((portion) => `
-        <div class="reference-menu-item">
-          <span>${portion.name.replace("Cimol ", "")}</span>
+        <div class="owner-menu-item">
+          <span>${escapeHtml(portion.name.replace("Cimol ", ""))}</span>
           <strong>${portion.estimatedMaxPortions}</strong>
-          <small>${portion.estimatedMaxPortions <= 10 ? "Terbatas" : "Tersedia"}</small>
+          <small class="${portion.estimatedMaxPortions <= 10 ? "is-limited" : "is-available"}">${portion.estimatedMaxPortions <= 10 ? "Terbatas" : "Tersedia"}</small>
         </div>
       `)
       .join("");
@@ -81,11 +95,13 @@ async function loadDashboard() {
     const statusRows = [
       ["Menunggu", status.menunggu, "waiting"],
       ["Diproses", status.diproses, "processing"],
-      ["Selesai", status.selesai, "done"]
+      ["Selesai", status.selesai, "done"],
+      ["Dibatalkan", status.dibatalkan, "cancelled"],
+      ["Total pesanan", summary.totalOrdersToday, "total"]
     ];
     activityEl.innerHTML = statusRows
       .map(([label, value, tone]) => `
-        <div class="reference-status-row ${tone}">
+        <div class="owner-status-item ${tone}">
           <span>${label}</span>
           <strong>${value}</strong>
         </div>
@@ -98,4 +114,5 @@ async function loadDashboard() {
 
 mountTopBar(document.getElementById("topbar-root"), { subtitle: "Dashboard Owner" });
 mountBottomNav(document.getElementById("bottomnav-root"), "dashboard");
+mountOwnerPageLayout("dashboard");
 loadDashboard();

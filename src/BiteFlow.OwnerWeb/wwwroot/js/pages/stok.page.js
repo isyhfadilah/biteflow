@@ -3,6 +3,7 @@ import { showToast } from "/components/atoms/Toast.js";
 import { Button } from "/components/atoms/Button.js";
 import { mountTopBar } from "/components/organisms/TopBar.js";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
+import { mountOwnerPageLayout } from "/components/organisms/OwnerPageLayout.js";
 import { createStockModal } from "/components/organisms/StockModal.js";
 
 const MOVEMENT_LABELS = {
@@ -17,6 +18,16 @@ function formatMovementNote(note) {
   const match = note.match(/antrean\s+([A-Z]-\d+)/i);
   if (match) return `Antrean ${match[1].toUpperCase()}`;
   return note;
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
 }
 
 const stockCardEl = document.getElementById("main-stock-card");
@@ -70,28 +81,21 @@ async function loadInventory() {
     document.getElementById("stock-used-percent").textContent = `${usedPercent}%`;
 
     stockCardEl.innerHTML = `
-      <div class="space-y-2.5">
-        <div class="hero-cup-card bg-gradient-to-r from-sky-500 to-sky-400 rounded-2xl p-4 text-white flex items-center justify-between gap-3">
-          <div class="relative z-10">
-            <div class="flex items-center gap-2">
-              <span class="text-[11px] text-sky-100 font-medium">${currentStock.materialName}</span>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${lowStock ? "bg-rose-500 text-white shadow-sm" : "bg-white/20 text-white border border-white/25"}">
-                <span class="w-1.5 h-1.5 rounded-full ${lowStock ? "bg-white animate-pulse" : "bg-emerald-300"}"></span>
-                ${lowStock ? "Menipis" : "Aman"}
-              </span>
-            </div>
-            <div class="font-display text-2xl font-bold leading-tight mt-1 tabular-nums">
-              ${currentStock.availableKilograms} kg
-            </div>
-            <div class="text-xs text-sky-50/90 tabular-nums">${currentStock.availableGrams.toLocaleString("id-ID")} gram tersisa</div>
+      <div class="owner-stock-hero">
+        <div class="owner-stock-hero-content">
+          <div class="owner-stock-hero-meta">
+            <span class="owner-stock-material">${escapeHtml(currentStock.materialName)}</span>
+            <span class="owner-stock-status ${lowStock ? "is-low" : "is-safe"}">
+              <span aria-hidden="true"></span>${lowStock ? "Menipis" : "Aman"}
+            </span>
           </div>
-          <img src="/images/brand/biteflow-mark-white.svg?v=11" alt="" aria-hidden="true"
-               class="pointer-events-none select-none absolute -right-3 -bottom-5 w-28 h-28 opacity-[0.16] -rotate-12" />
+          <strong class="owner-stock-amount">${currentStock.availableKilograms} kg</strong>
+          <span class="owner-stock-grams">${currentStock.availableGrams.toLocaleString("id-ID")} gram tersisa</span>
         </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          ${Button({ label: "Catat Stok Awal", variant: "soft", className: "py-2.5 text-xs", attrs: 'data-action="initial"' })}
-          ${Button({ label: "Koreksi Fisik", variant: "neutral", className: "py-2.5 text-xs", attrs: 'data-action="correct"' })}
+        <img src="/images/brand/biteflow-mark-white.svg?v=11" alt="" aria-hidden="true" />
+        <div class="owner-stock-actions">
+          ${Button({ label: "Catat Stok Awal", variant: "soft", className: "owner-stock-action", attrs: 'data-action="initial"' })}
+          ${Button({ label: "Koreksi Fisik", variant: "neutral", className: "owner-stock-action", attrs: 'data-action="correct"' })}
         </div>
       </div>
     `;
@@ -99,10 +103,10 @@ async function loadInventory() {
     estimatesEl.innerHTML = overview.portions
       .map(
         (p) => `
-          <div class="surface-card rounded-xl p-3 text-center">
-            <div class="text-[11px] font-medium text-slate-500">${p.name.replace("Cimol ", "")}</div>
-            <div class="font-display text-lg font-semibold text-amber-600 tabular-nums mt-0.5">${p.estimatedMaxPortions}</div>
-            <div class="text-[11px] text-slate-400">porsi · ${p.doughGramsPerPortion}g</div>
+          <div class="owner-portion-card">
+            <span>${escapeHtml(p.name.replace("Cimol ", ""))}</span>
+            <strong>${p.estimatedMaxPortions}</strong>
+            <small>porsi · ${p.doughGramsPerPortion} g</small>
           </div>
         `
       )
@@ -110,23 +114,23 @@ async function loadInventory() {
 
     movementsEl.innerHTML =
       movementData.length === 0
-        ? `<p class="text-slate-400 text-center py-3">Belum ada riwayat pergerakan stok.</p>`
+        ? `<p class="owner-movement-empty">Belum ada riwayat pergerakan stok.</p>`
         : movementData
             .map(
               (m) => `
-                <div class="flex items-center justify-between gap-3 py-2 border-b border-slate-100 last:border-0">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
-                      <span class="font-semibold text-slate-800">${MOVEMENT_LABELS[m.type] || m.type}</span>
-                      <span class="text-[11px] text-slate-400">· ${formatTime(m.occurredAtUtc)}</span>
+                <div class="owner-movement-row">
+                  <div class="owner-movement-copy">
+                    <div class="owner-movement-title">
+                      <strong>${escapeHtml(MOVEMENT_LABELS[m.type] || m.type)}</strong>
+                      <time datetime="${escapeHtml(m.occurredAtUtc)}">${formatTime(m.occurredAtUtc)}</time>
                     </div>
-                    <div class="text-[11px] text-slate-500 truncate mt-0.5">${formatMovementNote(m.note)}</div>
+                    <span>${escapeHtml(formatMovementNote(m.note))}</span>
                   </div>
-                  <div class="text-right tabular-nums shrink-0 whitespace-nowrap">
-                    <div class="font-semibold ${m.gramsDelta >= 0 ? "text-emerald-600" : "text-rose-500"}">
+                  <div class="owner-movement-values">
+                    <strong class="${m.gramsDelta >= 0 ? "is-positive" : "is-negative"}">
                       ${m.gramsDelta >= 0 ? "+" : ""}${m.gramsDelta.toLocaleString("id-ID")} g
-                    </div>
-                    <div class="text-[11px] text-slate-400">Sisa ${m.gramsAfter.toLocaleString("id-ID")} g</div>
+                    </strong>
+                    <span>Sisa ${m.gramsAfter.toLocaleString("id-ID")} g</span>
                   </div>
                 </div>
               `
@@ -145,4 +149,5 @@ stockCardEl.addEventListener("click", (e) => {
 
 mountTopBar(document.getElementById("topbar-root"), { subtitle: "Stok & Kuota" });
 mountBottomNav(document.getElementById("bottomnav-root"), "stok");
+mountOwnerPageLayout("stok");
 loadInventory();

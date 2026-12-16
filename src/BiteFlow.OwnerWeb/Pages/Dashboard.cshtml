@@ -3,37 +3,83 @@
     ViewData["Title"] = "Dashboard Owner";
 }
 
-<section class="owner-dashboard">
-  <section class="hero-cup-card rounded-2xl px-4 py-3 text-white" aria-live="polite">
-    <div class="relative z-10">
-      <div class="text-[10px] text-sky-100 font-medium">Total Omzet Hari Ini</div>
-      <div id="reference-revenue" class="font-display text-2xl font-semibold leading-tight tabular-nums mt-0.5">Memuat...</div>
-      <div id="dashboard-metrics" class="grid grid-cols-3 gap-2 mt-2.5"></div>
-    </div>
-  </section>
+<link rel="stylesheet" href="~/css/owner-dashboard.css" asp-append-version="true" />
 
-  <section class="surface-card reference-section">
-    <div class="reference-section-title">
-      <span>Ringkasan stok bahan</span>
-    </div>
-    <div id="dashboard-stock"></div>
-  </section>
+<section class="owner-dashboard" aria-label="Dashboard Owner">
+  <aside class="owner-sidebar" id="owner-sidebar-root"></aside>
 
-  <section class="surface-card reference-section">
-    <div class="reference-section-title reference-section-title-link">
-      <span>Ketersediaan menu</span>
-      <a href="/Stok">Stok &amp; Kuota</a>
-    </div>
-    <div id="dashboard-menu" class="reference-menu-grid"></div>
-  </section>
+  <div class="owner-dashboard-content">
+    <header class="owner-dashboard-header">
+      <div>
+        <p class="owner-dashboard-kicker" id="dashboard-date" data-owner-date></p>
+        <h1 id="dashboard-greeting">Selamat datang kembali</h1>
+        <p class="owner-dashboard-subtitle">Berikut ringkasan operasional BiteFlow hari ini.</p>
+      </div>
+      <button class="owner-header-account" id="dashboard-header-account" type="button" data-owner-account-menu="header">
+        <span class="owner-avatar" aria-hidden="true"><img src="/images/mascot/cimol-arul-staff.svg" alt="" /></span>
+        <span class="owner-header-account-copy">
+          <strong id="dashboard-header-name" data-owner-name>Owner</strong>
+          <span>Pemilik</span>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+    </header>
 
-  <section class="surface-card reference-section">
-    <div class="reference-section-title reference-section-title-link">
-      <span>Status pesanan</span>
-      <a href="/Antrean">Lihat semua</a>
+    <div class="owner-dashboard-summary">
+      <section class="owner-revenue-card" aria-live="polite">
+        <div class="owner-revenue-topline">
+          <span class="owner-revenue-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </span>
+          <img class="owner-dashboard-mascot" src="/images/mascot/cimol-arul-staff.svg" alt="" aria-hidden="true" />
+          <span class="owner-revenue-period">Hari ini</span>
+        </div>
+        <span class="owner-revenue-label">Total omzet hari ini</span>
+        <strong id="reference-revenue" class="owner-revenue-value">Memuat...</strong>
+        <span class="owner-revenue-note">Nilai pesanan tercatat hari ini</span>
+      </section>
+      <div class="owner-dashboard-metrics" id="dashboard-metrics" aria-label="Ringkasan pesanan"></div>
     </div>
-    <div id="dashboard-activity" class="reference-status-list"></div>
-  </section>
+
+    <div class="owner-dashboard-sections">
+      <section class="owner-data-card owner-stock-card">
+        <div class="owner-section-heading">
+          <div>
+            <span class="owner-section-eyebrow">Persediaan</span>
+            <h2>Ringkasan stok bahan</h2>
+          </div>
+          <span class="owner-section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
+          </span>
+        </div>
+        <div id="dashboard-stock"></div>
+      </section>
+
+      <section class="owner-data-card owner-menu-card">
+        <div class="owner-section-heading">
+          <div>
+            <span class="owner-section-eyebrow">Produksi</span>
+            <h2>Estimasi Ketersediaan per Bungkus</h2>
+            <p class="owner-menu-note">Estimasi berdasarkan total stok bahan dalam kg.</p>
+          </div>
+          <img class="owner-section-mascot" src="/images/mascot/cimol-arul-staff.svg" alt="" aria-hidden="true" />
+          <a class="owner-section-link" href="/Stok">Stok &amp; Kuota <span aria-hidden="true">→</span></a>
+        </div>
+        <div id="dashboard-menu" class="owner-menu-grid"></div>
+      </section>
+
+      <section class="owner-data-card owner-activity-card">
+        <div class="owner-section-heading">
+          <div>
+            <span class="owner-section-eyebrow">Operasional</span>
+            <h2>Status pesanan</h2>
+          </div>
+          <a class="owner-section-link" href="/Antrean">Lihat semua <span aria-hidden="true">→</span></a>
+        </div>
+        <div id="dashboard-activity" class="owner-status-list"></div>
+      </section>
+    </div>
+  </div>
 </section>
 
 @section Scripts {
