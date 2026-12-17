@@ -19,14 +19,6 @@ function formatTodayLong() {
   });
 }
 
-function getInitials(name) {
-  if (!name) return "OW";
-  const parts = name.trim().split(/\s+/);
-  return parts.length >= 2
-    ? (parts[0][0] + parts[1][0]).toUpperCase()
-    : parts[0].slice(0, 2).toUpperCase();
-}
-
 let accountSheet = null;
 function openAccountSheet(owner) {
   if (!accountSheet) {
@@ -35,7 +27,9 @@ function openAccountSheet(owner) {
       <div id="owner-sheet-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-3">
         <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-5 border border-slate-200 space-y-4" style="animation: fadeSlideUp 0.18s ease-out;">
           <div class="flex items-center gap-3.5">
-            <div id="owner-sheet-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-b from-amber-50 to-amber-100/90 border border-amber-200 text-amber-700 font-display text-sm font-bold flex items-center justify-center shrink-0"></div>
+            <div id="owner-sheet-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-b from-sky-50 to-sky-100/80 border border-sky-200/80 flex items-end justify-center overflow-hidden shrink-0">
+              <img src="/images/mascot/cimol-arul-staff.svg" alt="" class="w-11 h-11" />
+            </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
                 <h3 id="owner-sheet-name" class="text-sm font-semibold text-slate-900 truncate"></h3>
@@ -73,7 +67,6 @@ function openAccountSheet(owner) {
 
     accountSheet = {
       open(o) {
-        host.querySelector("#owner-sheet-avatar").textContent = getInitials(o.fullName || o.username);
         host.querySelector("#owner-sheet-name").textContent = o.fullName || o.username;
         host.querySelector("#owner-sheet-role").textContent = o.role || "Owner";
         host.querySelector("#owner-sheet-username").textContent = `@${o.username}`;
@@ -88,7 +81,6 @@ function openAccountSheet(owner) {
 
 export function mountTopBar(targetEl, { subtitle }) {
   const owner = getOwnerSession();
-  const initials = owner ? getInitials(owner.fullName || owner.username) : "";
 
   targetEl.innerHTML = `
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/70 px-4 py-2.5 flex items-center justify-between gap-2">
@@ -98,8 +90,8 @@ export function mountTopBar(targetEl, { subtitle }) {
         ${
           owner
             ? `<button id="topbar-owner-btn" type="button" title="Akun: ${owner.fullName}" aria-label="Menu Akun Owner"
-                       class="w-9 h-9 rounded-full bg-gradient-to-b from-amber-50 to-amber-100/90 border border-amber-200/90 text-amber-700 font-display text-xs font-bold shadow-sm flex items-center justify-center hover:border-amber-300 active:scale-95 transition">
-                 ${initials}
+                       class="w-9 h-9 rounded-full bg-gradient-to-b from-sky-50 to-sky-100/80 border border-sky-200/90 shadow-sm flex items-end justify-center overflow-hidden hover:border-sky-300 active:scale-95 transition">
+                 <img src="/images/mascot/cimol-arul-staff.svg" alt="" class="w-8 h-8" />
                </button>`
             : ""
         }

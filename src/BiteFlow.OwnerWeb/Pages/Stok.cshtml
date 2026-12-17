@@ -3,27 +3,73 @@
     ViewData["Title"] = "Stok & Kuota";
 }
 
-<!-- Kartu Utama Stok Adonan (BiteFlow Owner) -->
-<div id="main-stock-card" class="mb-4"></div>
+<link rel="stylesheet" href="~/css/owner-stock-report.css" asp-append-version="true" />
 
-<section class="grid grid-cols-2 gap-2 mb-4">
-  <div class="surface-card rounded-2xl p-3">
-    <div class="text-[11px] text-slate-500">Pemakaian Stok</div>
-    <div id="stock-used-value" class="font-display text-xl font-semibold text-slate-900 mt-1 tabular-nums">-</div>
-  </div>
-  <div class="surface-card rounded-2xl p-3">
-    <div class="text-[11px] text-slate-500">Persentase Terpakai</div>
-    <div id="stock-used-percent" class="font-display text-xl font-semibold text-amber-600 mt-1 tabular-nums">-</div>
+<section class="owner-app-layout owner-stock-page" aria-label="Stok dan kuota">
+  <aside class="owner-sidebar" id="owner-sidebar-root"></aside>
+
+  <div class="owner-page-content">
+    <header class="owner-page-header">
+      <div>
+        <p class="owner-page-date" data-owner-date></p>
+        <h1>Stok &amp; Kuota</h1>
+        <p class="owner-page-subtitle">Pantau persediaan bahan dan estimasi produksi.</p>
+      </div>
+      <button class="owner-header-account" type="button" data-owner-account-menu="header">
+        <span class="owner-avatar" data-owner-initials aria-hidden="true">OW</span>
+        <span class="owner-header-account-copy">
+          <strong data-owner-name>Owner</strong>
+          <span>Pemilik</span>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+    </header>
+
+    <div class="owner-stock-overview">
+      <div id="main-stock-card" class="owner-stock-main"></div>
+      <div class="owner-stock-usage-grid" aria-label="Pemakaian stok">
+        <section class="owner-stock-stat">
+          <span>Pemakaian stok</span>
+          <strong id="stock-used-value">-</strong>
+          <small>Sejak stok tertinggi tercatat</small>
+        </section>
+        <section class="owner-stock-stat is-accent">
+          <span>Persentase terpakai</span>
+          <strong id="stock-used-percent">-</strong>
+          <small>Dari total stok tercatat</small>
+        </section>
+      </div>
+    </div>
+
+    <div class="owner-stock-detail-grid">
+      <section class="owner-operation-card">
+        <div class="owner-operation-heading">
+          <div>
+            <span class="owner-operation-eyebrow">Kapasitas produksi</span>
+            <h2>Estimasi sisa per porsi</h2>
+          </div>
+          <span class="owner-operation-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 19h16M6 16V9m4 7V5m4 11v-4m4 4V7"/></svg>
+          </span>
+        </div>
+        <div id="portion-estimates" class="owner-portion-grid"></div>
+      </section>
+
+      <section class="owner-operation-card">
+        <div class="owner-operation-heading">
+          <div>
+            <span class="owner-operation-eyebrow">Aktivitas persediaan</span>
+            <h2>Riwayat pergerakan stok</h2>
+          </div>
+          <span class="owner-operation-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/><path d="M3 4v5h5"/></svg>
+          </span>
+        </div>
+        <div id="movements-list" class="owner-movement-list" aria-live="polite"></div>
+      </section>
+    </div>
   </div>
 </section>
-
-<h2 class="font-semibold text-slate-800 text-sm mb-2 px-0.5">Estimasi Sisa per Porsi</h2>
-<div id="portion-estimates" class="grid grid-cols-3 gap-2 mb-4"></div>
-
-<div class="surface-card rounded-2xl p-4">
-  <h3 class="font-semibold text-slate-800 text-sm mb-2.5">Riwayat Pergerakan Stok</h3>
-  <div id="movements-list" class="space-y-2 text-xs"></div>
-</div>
 
 @section Modals {
   <div id="modal-root"></div>

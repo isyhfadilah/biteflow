@@ -3,31 +3,62 @@
     ViewData["Title"] = "Laporan";
 }
 
-<section class="owner-dashboard">
-  <section class="surface-card rounded-2xl p-4 report-chart-card">
-    <div class="dashboard-card-head">
-      <div>
-        <p class="owner-eyebrow">Omzet harian terakhir</p>
-        <h2>Grafik Omzet</h2>
-      </div>
-      <span id="report-period" class="report-period"></span>
-    </div>
-    <div id="report-chart" class="report-chart" aria-label="Grafik omzet harian"></div>
-  </section>
+<link rel="stylesheet" href="~/css/owner-stock-report.css" asp-append-version="true" />
 
-  <section id="report-metrics" class="report-summary-grid" aria-live="polite">
-    <div class="surface-card report-summary-card"><span>Memuat laporan...</span></div>
-  </section>
+<section class="owner-app-layout owner-report-page" aria-label="Laporan penjualan">
+  <aside class="owner-sidebar" id="owner-sidebar-root"></aside>
 
-  <section class="surface-card reference-section">
-    <div class="dashboard-card-head">
+  <div class="owner-page-content">
+    <header class="owner-page-header">
       <div>
-        <p class="owner-eyebrow">Ringkasan Pesanan</p>
-        <h2>Performa Penjualan</h2>
+        <p class="owner-page-date" data-owner-date></p>
+        <h1>Laporan</h1>
+        <p class="owner-page-subtitle">Ringkasan performa penjualan tujuh hari terakhir.</p>
+      </div>
+      <button class="owner-header-account" type="button" data-owner-account-menu="header">
+        <span class="owner-avatar" aria-hidden="true"><img src="/images/mascot/cimol-arul-staff.svg" alt="" /></span>
+        <span class="owner-header-account-copy">
+          <strong data-owner-name>Owner</strong>
+          <span>Pemilik</span>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+    </header>
+
+    <div class="owner-report-content">
+      <section id="report-metrics" class="owner-report-metrics" aria-live="polite">
+        <article class="owner-report-metric"><span>Memuat laporan...</span></article>
+      </section>
+
+      <div class="owner-report-panels">
+        <section class="owner-operation-card owner-report-chart-card">
+          <div class="owner-operation-heading">
+            <div>
+              <span class="owner-operation-eyebrow">Omzet harian terakhir</span>
+              <h2>Grafik omzet</h2>
+            </div>
+            <span id="report-period" class="owner-report-period"></span>
+            <img class="owner-report-mascot" src="/images/mascot/cimol-arul-staff.svg" alt="" aria-hidden="true" />
+          </div>
+          <div id="report-chart" class="owner-report-chart" aria-label="Grafik omzet harian"></div>
+        </section>
+
+        <section class="owner-operation-card owner-report-performance-card">
+          <div class="owner-operation-heading">
+            <div>
+              <span class="owner-operation-eyebrow">Ringkasan pesanan</span>
+              <h2>Performa penjualan</h2>
+            </div>
+            <span class="owner-operation-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 16 4-5 3 3 5-7"/></svg>
+            </span>
+            <img class="owner-report-mascot owner-report-performance-mascot" src="/images/mascot/cimol-arul-staff.svg" alt="" aria-hidden="true" />
+          </div>
+          <div id="report-performance" class="owner-report-performance"></div>
+        </section>
       </div>
     </div>
-    <div id="report-performance" class="performance-list"></div>
-  </section>
+  </div>
 </section>
 
 @section Scripts {
