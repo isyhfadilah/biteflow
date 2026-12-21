@@ -74,10 +74,10 @@ function renderOwnerInventory(overview, movementData) {
                 ${lowStock ? "Menipis" : "Aman"}
               </span>
             </div>
-            <div class="font-display text-2xl font-bold leading-tight mt-1 tabular-nums">
+            <div class="font-display text-2xl font-bold leading-tight mt-1">
               ${currentStock.availableKilograms} kg
             </div>
-            <div class="text-xs text-sky-50/90 tabular-nums">${currentStock.availableGrams.toLocaleString("id-ID")} gram tersisa</div>
+            <div class="text-xs text-sky-50/90">${currentStock.availableGrams.toLocaleString("id-ID")} gram tersisa</div>
           </div>
           <img src="/images/brand/biteflow-mark-white.svg?v=11" alt="" aria-hidden="true"
                class="pointer-events-none select-none absolute -right-3 -bottom-5 w-28 h-28 opacity-[0.16] -rotate-12" />
@@ -95,7 +95,7 @@ function renderOwnerInventory(overview, movementData) {
       (p) => `
           <div class="surface-card rounded-xl p-3 text-center">
             <div class="text-[11px] font-medium text-slate-500">${p.name.replace("Cimol ", "")}</div>
-            <div class="font-display text-lg font-semibold text-amber-600 tabular-nums mt-0.5">${p.estimatedMaxPortions}</div>
+            <div class="font-display text-lg font-semibold text-amber-600 mt-0.5">${p.estimatedMaxPortions}</div>
             <div class="text-[11px] text-slate-400">porsi · ${p.doughGramsPerPortion}g</div>
           </div>
         `
@@ -116,7 +116,7 @@ function renderOwnerInventory(overview, movementData) {
                     </div>
                     <div class="text-[11px] text-slate-500 truncate mt-0.5">${formatMovementNote(m.note)}</div>
                   </div>
-                  <div class="text-right tabular-nums shrink-0 whitespace-nowrap">
+                  <div class="text-right shrink-0 whitespace-nowrap">
                     <div class="font-semibold ${m.gramsDelta >= 0 ? "text-emerald-600" : "text-rose-500"}">
                       ${m.gramsDelta >= 0 ? "+" : ""}${m.gramsDelta.toLocaleString("id-ID")} g
                     </div>

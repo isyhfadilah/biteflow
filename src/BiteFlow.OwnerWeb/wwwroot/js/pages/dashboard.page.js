@@ -15,7 +15,7 @@ function heroMetricTile(label, value) {
   return `
     <div class="rounded-xl bg-white/15 border border-white/20 px-2.5 py-2">
       <span class="block text-[11px] text-sky-100 font-medium leading-tight">${label}</span>
-      <strong class="block font-display text-base font-semibold text-white tabular-nums mt-0.5 leading-tight">${value}</strong>
+      <strong class="block font-display text-base font-semibold text-white mt-0.5 leading-tight">${value}</strong>
     </div>
   `;
 }
@@ -58,16 +58,16 @@ function renderDashboard(summary, movements) {
   stockEl.innerHTML = `
     <div class="flex items-baseline justify-between">
       <div>
-        <div class="font-display text-lg font-bold text-slate-900 tabular-nums leading-tight">
+        <div class="font-display text-lg font-bold text-slate-900 leading-tight">
           ${summary.mainStock.availableKilograms} kg
         </div>
-        <div class="text-[11px] text-slate-400 tabular-nums mt-0.5">
+        <div class="text-[11px] text-slate-400 mt-0.5">
           ${summary.mainStock.availableGrams.toLocaleString("id-ID")} gram tersisa
         </div>
       </div>
       <div class="text-right">
         <div class="text-[11px] text-slate-400">Terpakai</div>
-        <div class="text-xs font-semibold ${lowStock ? "text-rose-600" : "text-sky-600"} tabular-nums mt-0.5">${usagePercent}%</div>
+        <div class="text-xs font-semibold ${lowStock ? "text-rose-600" : "text-sky-600"} mt-0.5">${usagePercent}%</div>
       </div>
     </div>
 
@@ -78,7 +78,7 @@ function renderDashboard(summary, movements) {
 
     <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
       <span class="text-slate-500">Rata-rata nilai pesanan</span>
-      <span class="font-semibold text-slate-800 tabular-nums">${formatRupiah(average)}</span>
+      <span class="font-semibold text-slate-800">${formatRupiah(average)}</span>
     </div>
   `;
 
@@ -88,7 +88,7 @@ function renderDashboard(summary, movements) {
       return `
         <div class="surface-card rounded-xl p-3 text-center">
           <div class="text-[11px] font-medium text-slate-500">${portion.name.replace("Cimol ", "")}</div>
-          <div class="font-display text-lg font-semibold ${limited ? "text-rose-600" : "text-amber-600"} tabular-nums mt-0.5">
+          <div class="font-display text-lg font-semibold ${limited ? "text-rose-600" : "text-amber-600"} mt-0.5">
             ${portion.estimatedMaxPortions}
           </div>
           <div class="text-[11px] ${limited ? "text-rose-500 font-medium" : "text-slate-400"}">
@@ -110,7 +110,7 @@ function renderDashboard(summary, movements) {
       (s) => `
         <div class="rounded-xl border ${s.bg} p-2.5 text-center">
           <div class="text-[11px] font-medium ${s.text}">${s.label}</div>
-          <div class="font-display text-lg font-bold ${s.text} tabular-nums mt-0.5">${s.value}</div>
+          <div class="font-display text-lg font-bold ${s.text} mt-0.5">${s.value}</div>
         </div>
       `
     )

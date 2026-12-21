@@ -11,7 +11,7 @@ export function OrderCard({ order }) {
             <div class="text-slate-800 font-medium">${i.quantity}x ${i.variantName}</div>
             <div class="text-[11px] text-amber-700 font-medium">Bumbu: ${i.flavorSummary}</div>
           </div>
-          <span class="font-medium text-slate-700 tabular-nums shrink-0">${formatRupiah(i.subtotal)}</span>
+          <span class="font-medium text-slate-700 shrink-0">${formatRupiah(i.subtotal)}</span>
         </li>`
     )
     .join("");
@@ -43,7 +43,7 @@ export function OrderCard({ order }) {
       ${order.notes ? `<div class="text-xs bg-amber-50/70 text-amber-800 border border-amber-100 px-2.5 py-1.5 rounded-lg">Catatan: ${order.notes}</div>` : ""}
       <div class="flex justify-between items-center pt-2 border-t border-dashed border-slate-200/80">
         <span class="text-xs text-slate-500">Total Pesanan</span>
-        <span class="font-display text-base font-semibold text-sky-600 tabular-nums">${formatRupiah(order.totalAmount)}</span>
+        <span class="font-display text-base font-semibold text-sky-600">${formatRupiah(order.totalAmount)}</span>
       </div>
       ${actionsHtml}
     </div>
