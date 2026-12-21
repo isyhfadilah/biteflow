@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BiteFlow — Dari Activity Diagram ke DDD | Cimol Aa Arul</title>
 
-  <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Single Font System: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,29 +18,28 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            mono: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
             bf: {
-              outer: '#edf3f9',
-              bg: '#f6f8fb',
+              bg: '#f8fafc',
               surface: '#ffffff',
-              border: '#dce5f0',
+              border: '#e2e8f0',
               ink: '#0f172a',
               secondary: '#475569',
               muted: '#64748b',
               primary: '#2b90e8',
               primaryDark: '#1d7bd0',
-              primarySoft: '#ecf6ff',
-              primaryBorder: '#bae0fd',
+              primarySoft: '#eff7ff',
+              primaryBorder: '#cde5fc',
               gold: '#f59e0b',
               goldDark: '#b45309',
-              goldSoft: '#fff7e6',
+              goldSoft: '#fff9eb',
               goldBorder: '#fde68a',
               success: '#15803d',
-              successSoft: '#dcfce7',
+              successSoft: '#ecfdf3',
               danger: '#be123c',
-              dangerSoft: '#ffe4e6',
+              dangerSoft: '#fff1f2',
             }
           }
         }
@@ -50,42 +49,41 @@
 
   <style>
     :root { --slide-w: 1280px; --slide-h: 720px; }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%;
-      background-color: #dce6f2;
+      background-color: #e6eef7;
       color: #0f172a;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       overflow: hidden; -webkit-font-smoothing: antialiased;
     }
 
     #deck-viewport {
       position: fixed; inset: 0;
       display: flex; align-items: center; justify-content: center;
-      background-color: #dce6f2;
+      background-color: #e6eef7;
     }
 
     #deck-stage {
       position: relative; width: var(--slide-w); height: var(--slide-h);
       transform-origin: center center; border-radius: 16px; overflow: hidden;
       background-color: #ffffff;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14), 0 0 0 1px #cbd5e1;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.1), 0 0 0 1px #d6e1ee;
     }
 
     .slide {
       position: absolute; inset: 0; width: var(--slide-w); height: var(--slide-h);
       opacity: 0; visibility: hidden; pointer-events: none;
-      transform: translateX(22px);
-      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s;
+      transform: translateX(18px);
+      transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
       overflow: hidden;
     }
 
     .slide.is-active { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); z-index: 2; }
-    .slide.is-prev { transform: translateX(-22px); }
+    .slide.is-prev { transform: translateX(-18px); }
 
     /* Interactive DDD Spotlight on Slide 3 */
     #ddd-map-svg .map-item { transition: opacity 0.22s ease; }
-    #ddd-map-svg.is-filtering .map-item { opacity: 0.16; }
+    #ddd-map-svg.is-filtering .map-item { opacity: 0.14; }
     #ddd-map-svg.is-filtering .map-item.is-spotlit { opacity: 1; }
     .spot-btn.is-selected {
       background-color: #0f172a !important;
@@ -97,7 +95,7 @@
     #notes-popover { transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s; }
     #notes-popover.is-hidden {
       opacity: 0; visibility: hidden; pointer-events: none;
-      transform: translate(-50%, 12px);
+      transform: translate(-50%, 10px);
     }
 
     @page { size: 1280px 720px; margin: 0; }
@@ -122,12 +120,12 @@
 </head>
 <body>
 
-  <!-- Solid Top Progress Bar -->
-  <div id="progress-bar-wrap" class="fixed top-0 left-0 right-0 h-1.5 bg-[#cbd5e1] z-50">
+  <!-- Solid Brand Progress Bar -->
+  <div id="progress-bar-wrap" class="fixed top-0 left-0 right-0 h-1 bg-[#d6e1ee] z-50">
     <div id="progress-bar" class="h-full bg-[#2b90e8] transition-all duration-300" style="width: 14.28%"></div>
   </div>
 
-  <!-- Reusable Solid-Color BiteFlow Brand Symbols (Logo + 6 Flat Mascots) -->
+  <!-- Official BiteFlow Brand Symbols (Flat Solid Colors Only) -->
   <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
     <defs>
       <g id="bf-mark-blue">
@@ -138,28 +136,24 @@
         <path d="M44 13 C 33 10, 22 14, 22 25 L 22 40 C 22 48.5, 28.5 54, 36 54 C 44 54, 50 48, 50 40.5 C 50 33, 44 27.5, 36 27.5 L 14 27.5"
               stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       </g>
-
       <g id="mascot-happy">
         <circle cx="32" cy="32" r="22" fill="#F59E0B"/>
         <circle cx="30" cy="30" r="19" fill="#FBBF24"/>
         <ellipse cx="22" cy="20" rx="4.8" ry="2.4" transform="rotate(-30 22 20)" fill="#FEF3C7"/>
         <ellipse cx="34" cy="14.5" rx="2.2" ry="1.2" transform="rotate(-10 34 14.5)" fill="#4D7C0F"/>
         <circle cx="44" cy="22" r="1.5" fill="#DC2626"/>
-        <ellipse cx="20" cy="44" rx="2.1" ry="1.2" transform="rotate(28 20 44)" fill="#4D7C0F"/>
         <circle cx="24.5" cy="32.5" r="2.6" fill="#0F172A"/>
         <circle cx="39.5" cy="32.5" r="2.6" fill="#0F172A"/>
         <circle cx="23.6" cy="31.5" r="0.9" fill="#FFFFFF"/>
         <circle cx="38.6" cy="31.5" r="0.9" fill="#FFFFFF"/>
-        <ellipse cx="19.5" cy="37" rx="3.5" ry="2" fill="#FB7185"/>
-        <ellipse cx="44.5" cy="37" rx="3.5" ry="2" fill="#FB7185"/>
+        <ellipse cx="19.5" cy="37" rx="3.4" ry="1.9" fill="#FB7185"/>
+        <ellipse cx="44.5" cy="37" rx="3.4" ry="1.9" fill="#FB7185"/>
         <path d="M27.8 35.5C28.8 40 35.2 40 36.2 35.5Z" fill="#0F172A"/>
-        <path d="M29.8 37.8C31 39.2 33 39.2 34.2 37.8" fill="#FB7185"/>
       </g>
-
       <g id="mascot-staff">
         <path d="M13 62C13 50 21 44 32 44C43 44 51 50 51 62H13Z" fill="#2B90E8"/>
         <path d="M22 46.5L23.5 62H40.5L42 46.5C39 45.2 35.6 44.5 32 44.5C28.4 44.5 25 45.2 22 46.5Z" fill="#1D7BD0"/>
-        <rect x="26.5" y="52" width="11" height="6" rx="2" fill="#ECF6FF"/>
+        <rect x="26.5" y="52" width="11" height="6" rx="2" fill="#EFF7FF"/>
         <path d="M25.5 45.2C27.5 47.8 36.5 47.8 38.5 45.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
         <circle cx="17.5" cy="56" r="3.4" fill="#FBBF24"/>
         <circle cx="46.5" cy="56" r="3.4" fill="#FBBF24"/>
@@ -167,17 +161,14 @@
         <rect x="23" y="15.5" width="18" height="3.8" rx="1.4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
         <circle cx="32" cy="32.5" r="15.5" fill="#F59E0B"/>
         <circle cx="30.5" cy="31" r="13.2" fill="#FBBF24"/>
-        <ellipse cx="23.5" cy="24.5" rx="1.6" ry="1" transform="rotate(-18 23.5 24.5)" fill="#4D7C0F"/>
-        <circle cx="41" cy="26.5" r="1.2" fill="#DC2626"/>
         <circle cx="26.5" cy="32.5" r="2.1" fill="#0F172A"/>
         <circle cx="37.5" cy="32.5" r="2.1" fill="#0F172A"/>
         <circle cx="25.8" cy="31.7" r="0.7" fill="#FFFFFF"/>
         <circle cx="36.8" cy="31.7" r="0.7" fill="#FFFFFF"/>
-        <ellipse cx="22.5" cy="35.8" rx="2.6" ry="1.4" fill="#FB7185"/>
-        <ellipse cx="41.5" cy="35.8" rx="2.6" ry="1.4" fill="#FB7185"/>
+        <ellipse cx="22.5" cy="35.8" rx="2.5" ry="1.4" fill="#FB7185"/>
+        <ellipse cx="41.5" cy="35.8" rx="2.5" ry="1.4" fill="#FB7185"/>
         <path d="M29.2 35.8C30.2 38 33.8 38 34.8 35.8" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
       </g>
-
       <g id="mascot-cooking">
         <path d="M22 10C22 7.5 24 7.5 24 5" stroke="#2B90E8" stroke-width="2" stroke-linecap="round"/>
         <path d="M42 10C42 7.5 44 7.5 44 5" stroke="#2B90E8" stroke-width="2" stroke-linecap="round"/>
@@ -185,62 +176,25 @@
         <rect x="22" y="20" width="20" height="4.5" rx="1.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.4"/>
         <circle cx="32" cy="40" r="18" fill="#F59E0B"/>
         <circle cx="30.5" cy="38.5" r="15.5" fill="#FBBF24"/>
-        <ellipse cx="22" cy="31" rx="2" ry="1.2" transform="rotate(-20 22 31)" fill="#4D7C0F"/>
-        <circle cx="43" cy="33" r="1.3" fill="#DC2626"/>
         <circle cx="25.5" cy="39" r="2.2" fill="#0F172A"/>
         <circle cx="38.5" cy="39" r="2.2" fill="#0F172A"/>
         <circle cx="24.8" cy="38.3" r="0.7" fill="#FFFFFF"/>
         <circle cx="37.8" cy="38.3" r="0.7" fill="#FFFFFF"/>
-        <ellipse cx="21" cy="42.5" rx="2.8" ry="1.6" fill="#FB7185"/>
-        <ellipse cx="43" cy="42.5" rx="2.8" ry="1.6" fill="#FB7185"/>
+        <ellipse cx="21" cy="42.5" rx="2.7" ry="1.5" fill="#FB7185"/>
+        <ellipse cx="43" cy="42.5" rx="2.7" ry="1.5" fill="#FB7185"/>
         <path d="M28.5 42.5C29.5 45 34.5 45 35.5 42.5" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
       </g>
-
-      <g id="mascot-spicy">
-        <path d="M47 13C49.5 16 51 19 48.5 22C46.5 24 43 22.5 43.5 19.5C44 17 46 15.5 47 13Z" fill="#E11D48"/>
-        <path d="M47 16.5C48 18 48.5 19.5 47.3 20.8C46.5 21.6 45.2 21 45.5 19.8C45.8 18.7 46.5 17.8 47 16.5Z" fill="#FDE047"/>
-        <circle cx="31" cy="36" r="20" fill="#EA580C"/>
-        <circle cx="29.5" cy="34.5" r="17.5" fill="#F59E0B"/>
-        <circle cx="20" cy="26" r="1.5" fill="#DC2626"/>
-        <circle cx="39" cy="24" r="1.4" fill="#DC2626"/>
-        <ellipse cx="22" cy="47" rx="2" ry="1.2" transform="rotate(-20 22 47)" fill="#4D7C0F"/>
-        <path d="M21.5 32.5L26 35L21.5 37.5" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M40.5 32.5L36 35L40.5 37.5" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <ellipse cx="19.5" cy="39.5" rx="3" ry="1.8" fill="#FB7185"/>
-        <ellipse cx="42.5" cy="39.5" rx="3" ry="1.8" fill="#FB7185"/>
-        <path d="M27.5 39C28.5 42.5 33.5 42.5 34.5 39Z" fill="#0F172A"/>
-      </g>
-
-      <g id="mascot-worried">
-        <path d="M49 20C49 20 53 25 53 27.5C53 29.7 51.2 31.5 49 31.5C46.8 31.5 45 29.7 45 27.5C45 25 49 20 49 20Z" fill="#2B90E8"/>
-        <circle cx="47.8" cy="27" r="1" fill="#ECF6FF"/>
-        <circle cx="30" cy="36" r="19.5" fill="#F59E0B"/>
-        <circle cx="28.5" cy="34.5" r="17" fill="#FBBF24"/>
-        <ellipse cx="22" cy="25" rx="1.8" ry="1.1" transform="rotate(-15 22 25)" fill="#4D7C0F"/>
-        <path d="M21 31L25.5 29.5" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M39 31L34.5 29.5" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="23.5" cy="35.5" r="2.2" fill="#0F172A"/>
-        <circle cx="36.5" cy="35.5" r="2.2" fill="#0F172A"/>
-        <circle cx="22.8" cy="34.8" r="0.7" fill="#FFFFFF"/>
-        <circle cx="35.8" cy="34.8" r="0.7" fill="#FFFFFF"/>
-        <ellipse cx="19" cy="39.5" rx="2.6" ry="1.5" fill="#FB7185"/>
-        <ellipse cx="41" cy="39.5" rx="2.6" ry="1.5" fill="#FB7185"/>
-        <path d="M26 41.5C27.5 40 28.8 40 30 41.5C31.2 43 32.5 43 34 41.5" stroke="#0F172A" stroke-width="1.9" stroke-linecap="round"/>
-      </g>
-
       <g id="mascot-cup">
         <circle cx="21" cy="24" r="9.5" fill="#F59E0B"/>
         <circle cx="43" cy="24" r="9.5" fill="#F59E0B"/>
         <circle cx="32" cy="19" r="11" fill="#FBBF24"/>
         <circle cx="28.5" cy="18.5" r="1.4" fill="#0F172A"/>
         <circle cx="35.5" cy="18.5" r="1.4" fill="#0F172A"/>
-        <ellipse cx="26" cy="20.5" rx="1.8" ry="1" fill="#FB7185"/>
-        <ellipse cx="38" cy="20.5" rx="1.8" ry="1" fill="#FB7185"/>
+        <ellipse cx="26" cy="20.5" rx="1.7" ry="1" fill="#FB7185"/>
+        <ellipse cx="38" cy="20.5" rx="1.7" ry="1" fill="#FB7185"/>
         <path d="M30 20.5C30.8 22 33.2 22 34 20.5" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M18 23.5C19 22 20.5 22 21.5 23.5" stroke="#0F172A" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M42.5 23.5C43.5 22 45 22 46 23.5" stroke="#0F172A" stroke-width="1.3" stroke-linecap="round"/>
         <path d="M13 28.5H51L46.5 53.5C46 56 43.8 58 41.2 58H22.8C20.2 58 18 56 17.5 53.5L13 28.5Z" fill="#2B90E8"/>
-        <rect x="11.5" y="26.5" width="41" height="4.2" rx="2.1" fill="#BAE0FD"/>
+        <rect x="11.5" y="26.5" width="41" height="4.2" rx="2.1" fill="#CDE5FC"/>
         <circle cx="32" cy="43.5" r="6.5" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
         <circle cx="29.8" cy="42.8" r="1" fill="#FFFFFF"/>
         <circle cx="34.2" cy="42.8" r="1" fill="#FFFFFF"/>
@@ -253,82 +207,75 @@
     <div id="deck-stage">
 
       <!-- ===================================================================
-           COVER (SLIDE 1 / 7)
+           COVER (SLIDE 1 / 7) — CLEAN EXECUTIVE SPLIT (NO FORCED MASCOT BOX)
       ==================================================================== -->
       <section
         class="slide is-active bg-white grid grid-cols-12"
         data-title="Cover — BiteFlow"
         data-notes="Selamat pagi/siang semuanya. Hari ini kita membedah BiteFlow untuk usaha Cimol Aa Arul. Dalam 5 langkah inti, kita akan melihat bagaimana aktivitas nyata Customer, Kasir, dan Koki di gerobak melahirkan arsitektur Domain-Driven Design (DDD), hingga menjadi dua aplikasi web yang aktif online."
       >
-        <!-- Left 7 cols -->
-        <div class="col-span-7 flex flex-col justify-between p-14">
+        <!-- Left 7 cols: Crisp White -->
+        <div class="col-span-7 flex flex-col justify-between p-16">
           <div class="flex items-center gap-3">
-            <svg class="w-11 h-11" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
-            <div>
-              <div class="text-2xl font-extrabold tracking-tight leading-none">
-                <span class="text-bf-ink">Bite</span><span class="text-bf-primary">Flow</span>
-              </div>
-              <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-bf-muted mt-0.5">Operational POS • Cimol Aa Arul</div>
+            <svg class="w-10 h-10" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
+            <div class="text-2xl font-extrabold tracking-tight leading-none">
+              <span class="text-bf-ink">Bite</span><span class="text-bf-primary">Flow</span>
             </div>
           </div>
 
           <div class="my-auto">
-            <div class="inline-block px-3.5 py-1.5 rounded-lg bg-bf-goldSoft border border-bf-goldBorder text-bf-goldDark text-xs font-extrabold uppercase tracking-wider mb-6">
-              Studi Kasus Domain-Driven Design
+            <div class="inline-block text-xs font-bold uppercase tracking-[0.14em] text-bf-primary mb-5">
+              Studi Kasus • Cimol Aa Arul
             </div>
-            <h1 class="text-[48px] font-extrabold leading-[1.1] tracking-tight text-bf-ink mb-5">
+            <h1 class="text-[50px] font-extrabold leading-[1.08] tracking-[-0.03em] text-bf-ink mb-6">
               BiteFlow mengubah <span class="text-bf-primary">alur gerobak</span> menjadi aplikasi DDD.
             </h1>
-            <p class="text-[18px] text-bf-secondary leading-relaxed max-w-xl">
-              Dari aktivitas <strong class="text-bf-ink">Customer, Kasir, dan Koki</strong> hingga dua aplikasi web yang aktif online.
+            <p class="text-[19px] text-bf-secondary leading-relaxed max-w-lg font-normal">
+              Dari aktivitas Customer, Kasir, dan Koki hingga dua aplikasi web yang aktif online.
             </p>
           </div>
 
-          <div class="flex items-center justify-between pt-5 border-t border-bf-border text-xs text-bf-muted">
-            <span class="font-mono font-semibold text-bf-ink">.NET 10 • ASP.NET Core • EF Core • xUnit</span>
-            <span><kbd class="px-1.5 py-0.5 rounded bg-bf-bg border border-bf-border font-mono text-bf-ink">N</kbd> Speaker Notes</span>
+          <div class="flex items-center justify-between pt-6 border-t border-bf-border text-xs text-bf-muted font-medium">
+            <span>ASP.NET Core .NET 10 • EF Core • xUnit • Tailwind CSS</span>
+            <span>Tekan <strong class="text-bf-ink">N</strong> untuk Speaker Notes</span>
           </div>
         </div>
 
-        <!-- Right 5 cols: Solid Flow Sky Panel -->
-        <div class="col-span-5 bg-bf-primary text-white p-11 flex flex-col justify-between">
+        <!-- Right 5 cols: Solid Flow Sky Blue Brand Panel (Clean & Minimal) -->
+        <div class="col-span-5 bg-bf-primary text-white p-14 flex flex-col justify-between">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-100">Cimol Aa Arul</span>
-            <span class="px-2.5 py-1 rounded-md bg-white text-bf-primary font-mono text-xs font-extrabold">5 Babak Inti</span>
+            <span class="text-xs font-bold uppercase tracking-[0.14em] text-sky-100">Alur Presentasi</span>
+            <span class="text-xs font-bold text-white bg-[#1d7bd0] px-3 py-1 rounded-full">5 Babak Inti</span>
           </div>
 
-          <div class="bg-white rounded-3xl p-5 text-center my-5 border-4 border-[#bae0fd]">
-            <div class="flex items-end justify-center gap-4 mb-2.5">
-              <svg class="w-18 h-18 w-[72px] h-[72px]" viewBox="0 0 64 64"><use href="#mascot-happy"/></svg>
-              <svg class="w-24 h-24" viewBox="0 0 64 64"><use href="#mascot-cup"/></svg>
-              <svg class="w-[72px] h-[72px]" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
+          <!-- Clean Typographic Agenda List -->
+          <div class="space-y-4 my-auto">
+            <div class="flex items-baseline gap-4 pb-4 border-b border-white/20">
+              <span class="text-xs font-extrabold text-[#fde68a]">01</span>
+              <span class="text-[16px] font-semibold">Alur jualan di gerobak</span>
             </div>
-            <div class="inline-block px-3 py-1 rounded-full bg-bf-goldSoft text-bf-goldDark text-xs font-extrabold">
-              Customer • Kasir • Koki
+            <div class="flex items-baseline gap-4 pb-4 border-b border-white/20">
+              <span class="text-xs font-extrabold text-[#fde68a]">02</span>
+              <span class="text-[16px] font-semibold">Menyorot asal DDD di diagram</span>
+            </div>
+            <div class="flex items-baseline gap-4 pb-4 border-b border-white/20">
+              <span class="text-xs font-extrabold text-[#fde68a]">03</span>
+              <span class="text-[16px] font-semibold">Isi final, aturan, &amp; tes Domain</span>
+            </div>
+            <div class="flex items-baseline gap-4 pb-4 border-b border-white/20">
+              <span class="text-xs font-extrabold text-[#fde68a]">04</span>
+              <span class="text-[16px] font-semibold">Membungkus ke empat lapisan</span>
+            </div>
+            <div class="flex items-baseline gap-4">
+              <span class="text-xs font-extrabold text-[#fde68a]">05</span>
+              <span class="text-[16px] font-semibold">Dua aplikasi web &amp; demo QR</span>
             </div>
           </div>
 
-          <div class="space-y-2 text-[13.5px]">
-            <div class="flex items-center gap-3 bg-[#1d7bd0] rounded-xl px-4 py-2">
-              <span class="font-mono text-xs font-extrabold text-bf-gold">01</span>
-              <span class="font-semibold">Alur jualan di gerobak</span>
-            </div>
-            <div class="flex items-center gap-3 bg-[#1d7bd0] rounded-xl px-4 py-2">
-              <span class="font-mono text-xs font-extrabold text-bf-gold">02</span>
-              <span class="font-semibold">Menyorot asal DDD di diagram</span>
-            </div>
-            <div class="flex items-center gap-3 bg-[#1d7bd0] rounded-xl px-4 py-2">
-              <span class="font-mono text-xs font-extrabold text-bf-gold">03</span>
-              <span class="font-semibold">Isi final, aturan &amp; tes Domain</span>
-            </div>
-            <div class="flex items-center gap-3 bg-[#1d7bd0] rounded-xl px-4 py-2">
-              <span class="font-mono text-xs font-extrabold text-bf-gold">04</span>
-              <span class="font-semibold">Membungkus ke 4 lapisan sistem</span>
-            </div>
-            <div class="flex items-center gap-3 bg-[#1d7bd0] rounded-xl px-4 py-2">
-              <span class="font-mono text-xs font-extrabold text-bf-gold">05</span>
-              <span class="font-semibold">Dua aplikasi web &amp; demo QR</span>
-            </div>
+          <!-- Clean Brand Footer inside Blue Panel -->
+          <div class="flex items-center justify-between pt-4 border-t border-white/20">
+            <span class="text-xs font-medium text-sky-100">Operational POS &amp; Inventory</span>
+            <svg class="w-8 h-8" viewBox="0 0 64 64"><use href="#bf-mark-white"/></svg>
           </div>
         </div>
       </section>
@@ -337,155 +284,148 @@
            SLIDE ISI 1 (2 / 7): ACTIVITY DIAGRAM — ALUR NYATA DI GEROBAK
       ==================================================================== -->
       <section
-        class="slide bg-bf-bg flex flex-col justify-between p-10"
+        class="slide bg-white flex flex-col justify-between px-12 py-10"
         data-title="1. Alur jualan di gerobak"
         data-notes="Kita tidak mulai dari merancang tabel database. Kita menggambar dulu alur nyata dari kiri ke kanan: Customer memilih porsi (Kecil/Sedang/Jumbo atau nominal bebas seperti 7 ribu) dan campur bumbu. Kasir mengecek apakah stok adonan masih cukup. Jika kurang, Kasir menolak pesanan. Jika cukup, Kasir memotong gram adonan, menghitung total harga, dan memberi nomor A-001 (Menunggu). Koki mengambil urutan terdepan (Diproses), menggoreng, dan menabur bumbu. Terakhir, Kasir menyerahkan pesanan (Selesai). Perhatikan juga cabang batal: Customer hanya boleh batal sebelum Koki menggoreng."
       >
-        <div class="flex items-center justify-between">
+        <div class="flex items-end justify-between">
           <div>
-            <div class="text-xs font-extrabold uppercase tracking-wider text-bf-primary mb-1">01 • Alur Nyata di Gerobak</div>
-            <h2 class="text-[31px] font-extrabold text-bf-ink tracking-tight leading-tight">
+            <div class="text-xs font-bold uppercase tracking-[0.14em] text-bf-primary mb-1.5">01 • Alur Nyata di Gerobak</div>
+            <h2 class="text-[31px] font-extrabold text-bf-ink tracking-[-0.02em] leading-tight">
               Semua kebutuhan sistem lahir dari alur jualan di gerobak.
             </h2>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="px-3 py-1 rounded-lg bg-bf-primarySoft border border-bf-primaryBorder text-bf-primaryDark text-xs font-bold">Alur Normal</span>
-            <span class="px-3 py-1 rounded-lg bg-bf-dangerSoft border border-rose-200 text-bf-danger text-xs font-bold">Tolak / Batal</span>
-            <svg class="w-8 h-8 ml-2" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
+          <div class="flex items-center gap-4 text-xs font-semibold text-bf-secondary pb-1">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-bf-primary"></span>Alur normal</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-bf-danger"></span>Tolak / batal</span>
+            <svg class="w-7 h-7 ml-1" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border-2 border-bf-border p-3 my-auto">
-          <svg viewBox="0 0 1184 468" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+        <div class="bg-bf-bg rounded-2xl border border-bf-border p-3 my-auto">
+          <svg viewBox="0 0 1184 456" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+              <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
               </marker>
-              <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b90e8"/>
               </marker>
-              <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
               </marker>
-              <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c"/>
               </marker>
             </defs>
 
-            <rect x="0" y="0" width="1184" height="144" rx="10" fill="#f8fbff"/>
-            <rect x="0" y="144" width="1184" height="182" fill="#ffffff"/>
-            <rect x="0" y="326" width="1184" height="142" rx="10" fill="#fffdf7"/>
-            <rect x="1" y="1" width="1182" height="466" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.8"/>
-            <line x1="0" y1="144" x2="1184" y2="144" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="0" y1="326" x2="1184" y2="326" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="118" y1="0" x2="118" y2="468" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="0" y="0" width="1184" height="140" rx="10" fill="#ffffff"/>
+            <rect x="0" y="140" width="1184" height="178" fill="#f8fafc"/>
+            <rect x="0" y="318" width="1184" height="138" rx="10" fill="#ffffff"/>
+            <rect x="1" y="1" width="1182" height="454" rx="10" fill="none" stroke="#e2e8f0" stroke-width="1.2"/>
+            <line x1="0" y1="140" x2="1184" y2="140" stroke="#e2e8f0" stroke-width="1.2"/>
+            <line x1="0" y1="318" x2="1184" y2="318" stroke="#e2e8f0" stroke-width="1.2"/>
+            <line x1="116" y1="0" x2="116" y2="456" stroke="#e2e8f0" stroke-width="1.2"/>
 
-            <!-- Swimlanes with Official Mascots -->
-            <rect x="1" y="1" width="117" height="143" fill="#ecf6ff"/>
-            <svg x="32" y="16" width="54" height="54" viewBox="0 0 64 64"><use href="#mascot-happy"/></svg>
-            <text x="59" y="96" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="800">Customer</text>
-            <text x="59" y="114" text-anchor="middle" fill="#1d7bd0" font-size="11" font-weight="700">Pembeli</text>
+            <!-- Clean Role Headers with Tasteful 40px Mascot Avatars -->
+            <svg x="38" y="24" width="40" height="40" viewBox="0 0 64 64"><use href="#mascot-happy"/></svg>
+            <text x="58" y="86" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700">Customer</text>
+            <text x="58" y="102" text-anchor="middle" fill="#64748b" font-size="10.5">Pembeli</text>
 
-            <rect x="1" y="145" width="117" height="181" fill="#f1f5f9"/>
-            <svg x="32" y="166" width="54" height="54" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
-            <text x="59" y="246" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="800">Kasir</text>
-            <text x="59" y="264" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">Pencatat</text>
+            <svg x="38" y="178" width="40" height="40" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
+            <text x="58" y="240" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700">Kasir</text>
+            <text x="58" y="256" text-anchor="middle" fill="#64748b" font-size="10.5">Pencatat</text>
 
-            <rect x="1" y="327" width="117" height="140" fill="#fff7e6"/>
-            <svg x="32" y="340" width="54" height="54" viewBox="0 0 64 64"><use href="#mascot-cooking"/></svg>
-            <text x="59" y="420" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="800">Koki</text>
-            <text x="59" y="438" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">Penggoreng</text>
+            <svg x="38" y="340" width="40" height="40" viewBox="0 0 64 64"><use href="#mascot-cooking"/></svg>
+            <text x="58" y="402" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700">Koki</text>
+            <text x="58" y="418" text-anchor="middle" fill="#64748b" font-size="10.5">Penggoreng</text>
 
             <!-- Connectors -->
-            <line x1="160" y1="68" x2="180" y2="68" stroke="#0f172a" stroke-width="2" marker-end="url(#arr-dark)"/>
-            <line x1="268" y1="96" x2="268" y2="165" stroke="#2b90e8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
-            <line x1="350" y1="196" x2="391" y2="196" stroke="#0f172a" stroke-width="2" marker-end="url(#arr-dark)"/>
-            <polyline points="432,231 432,286 372,286" fill="none" stroke="#be123c" stroke-width="2.2" marker-end="url(#arr-red)"/>
-            <rect x="382" y="265" width="44" height="18" rx="4" fill="#ffe4e6"/>
-            <text x="404" y="278" text-anchor="middle" fill="#be123c" font-size="10.5" font-weight="800">Tidak</text>
-            <line x1="220" y1="286" x2="200" y2="286" stroke="#be123c" stroke-width="2" marker-end="url(#arr-red)"/>
-            <line x1="471" y1="196" x2="514" y2="196" stroke="#15803d" stroke-width="2.4" marker-end="url(#arr-green)"/>
-            <rect x="477" y="173" width="26" height="18" rx="4" fill="#dcfce7"/>
-            <text x="490" y="186" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="800">Ya</text>
-            <line x1="588" y1="163" x2="588" y2="99" stroke="#2b90e8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
-            <line x1="673" y1="68" x2="704" y2="68" stroke="#be123c" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
-            <line x1="776" y1="91" x2="776" y2="257" stroke="#be123c" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
-            <rect x="734" y="188" width="84" height="18" rx="4" fill="#ffe4e6"/>
-            <text x="776" y="201" text-anchor="middle" fill="#be123c" font-size="10" font-weight="700">Jika batal</text>
-            <line x1="854" y1="284" x2="875" y2="284" stroke="#be123c" stroke-width="2" marker-end="url(#arr-red)"/>
-            <line x1="618" y1="229" x2="618" y2="358" stroke="#2b90e8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
-            <line x1="708" y1="391" x2="752" y2="391" stroke="#b45309" stroke-width="2.4" marker-end="url(#arr-dark)"/>
-            <polyline points="942,391 995,391 995,228" fill="none" stroke="#15803d" stroke-width="2.4" marker-end="url(#arr-green)"/>
-            <line x1="995" y1="166" x2="995" y2="99" stroke="#15803d" stroke-width="2.4" marker-end="url(#arr-green)"/>
-            <line x1="1078" y1="68" x2="1107" y2="68" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+            <line x1="160" y1="68" x2="180" y2="68" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+            <line x1="268" y1="95" x2="268" y2="160" stroke="#2b90e8" stroke-width="2" marker-end="url(#arr-blue)"/>
+            <line x1="350" y1="191" x2="391" y2="191" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+            <polyline points="432,225 432,278 372,278" fill="none" stroke="#be123c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <text x="404" y="269" text-anchor="middle" fill="#be123c" font-size="10.5" font-weight="700">Tidak</text>
+            <line x1="220" y1="278" x2="200" y2="278" stroke="#be123c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <line x1="471" y1="191" x2="514" y2="191" stroke="#15803d" stroke-width="2" marker-end="url(#arr-green)"/>
+            <text x="490" y="182" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="700">Ya</text>
+            <line x1="588" y1="158" x2="588" y2="98" stroke="#2b90e8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+            <line x1="673" y1="68" x2="704" y2="68" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+            <line x1="776" y1="91" x2="776" y2="250" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+            <text x="798" y="188" text-anchor="start" fill="#be123c" font-size="10" font-weight="600">Jika batal</text>
+            <line x1="854" y1="276" x2="875" y2="276" stroke="#be123c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+            <line x1="618" y1="224" x2="618" y2="352" stroke="#2b90e8" stroke-width="2" marker-end="url(#arr-blue)"/>
+            <line x1="708" y1="384" x2="752" y2="384" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <polyline points="942,384 995,384 995,222" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arr-green)"/>
+            <line x1="995" y1="162" x2="995" y2="98" stroke="#15803d" stroke-width="2" marker-end="url(#arr-green)"/>
+            <line x1="1078" y1="68" x2="1107" y2="68" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-dark)"/>
 
-            <!-- Nodes -->
-            <circle cx="149" cy="68" r="10.5" fill="#0f172a"/>
-            <rect x="184" y="41" width="166" height="54" rx="12" fill="#ffffff" stroke="#2b90e8" stroke-width="2.2"/>
-            <text x="267" y="63" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Pesan Cimol</text>
-            <text x="267" y="80" text-anchor="middle" fill="#475569" font-size="10.5">Porsi/harga + bumbu</text>
+            <!-- Nodes (Crisp 1.5px strokes, clean whitespace) -->
+            <circle cx="149" cy="68" r="9.5" fill="#0f172a"/>
+            <rect x="184" y="42" width="166" height="52" rx="10" fill="#ffffff" stroke="#2b90e8" stroke-width="1.6"/>
+            <text x="267" y="63" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Pesan Cimol</text>
+            <text x="267" y="80" text-anchor="middle" fill="#64748b" font-size="10.5">Porsi/harga + bumbu</text>
 
-            <rect x="184" y="169" width="166" height="54" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
-            <text x="267" y="191" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Catat Pesanan</text>
-            <text x="267" y="208" text-anchor="middle" fill="#475569" font-size="10.5">&amp; cek stok adonan</text>
+            <rect x="184" y="165" width="166" height="52" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+            <text x="267" y="186" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Catat Pesanan</text>
+            <text x="267" y="203" text-anchor="middle" fill="#64748b" font-size="10.5">&amp; cek stok adonan</text>
 
-            <polygon points="432,161 471,196 432,231 393,196" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.4"/>
-            <text x="432" y="193" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">Stok</text>
-            <text x="432" y="206" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">Cukup?</text>
+            <polygon points="432,157 471,191 432,225 393,191" fill="#fff9eb" stroke="#f59e0b" stroke-width="1.8"/>
+            <text x="432" y="188" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Stok</text>
+            <text x="432" y="201" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Cukup?</text>
 
-            <rect x="220" y="264" width="148" height="44" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
-            <text x="294" y="283" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="800">Tolak Pesanan</text>
-            <text x="294" y="298" text-anchor="middle" fill="#881337" font-size="10">Adonan tidak cukup</text>
-            <circle cx="185" cy="286" r="10.5" fill="#ffffff" stroke="#be123c" stroke-width="2.2"/>
-            <circle cx="185" cy="286" r="5.5" fill="#be123c"/>
+            <rect x="220" y="256" width="148" height="44" rx="9" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+            <text x="294" y="275" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="700">Tolak Pesanan</text>
+            <text x="294" y="290" text-anchor="middle" fill="#881337" font-size="9.5">Adonan tidak cukup</text>
+            <circle cx="185" cy="278" r="9.5" fill="#ffffff" stroke="#be123c" stroke-width="1.8"/>
+            <circle cx="185" cy="278" r="5" fill="#be123c"/>
 
-            <rect x="518" y="163" width="200" height="66" rx="12" fill="#ecf6ff" stroke="#2b90e8" stroke-width="2.4"/>
-            <text x="618" y="186" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Potong Stok &amp; Hitung Total</text>
-            <text x="618" y="203" text-anchor="middle" fill="#1d7bd0" font-size="11" font-weight="800">Kasih No. Antrean A-001</text>
-            <text x="618" y="219" text-anchor="middle" fill="#475569" font-size="10">Status: Menunggu</text>
+            <rect x="518" y="160" width="200" height="62" rx="10" fill="#eff7ff" stroke="#2b90e8" stroke-width="1.8"/>
+            <text x="618" y="182" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Potong Stok &amp; Hitung Total</text>
+            <text x="618" y="198" text-anchor="middle" fill="#1d7bd0" font-size="10.5" font-weight="700">Kasih No. Antrean A-001</text>
+            <text x="618" y="213" text-anchor="middle" fill="#64748b" font-size="9.5">Status: Menunggu</text>
 
-            <rect x="505" y="41" width="168" height="54" rx="12" fill="#ffffff" stroke="#2b90e8" stroke-width="2.2"/>
-            <text x="589" y="63" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Terima No. A-001</text>
-            <text x="589" y="80" text-anchor="middle" fill="#475569" font-size="10.5">Menunggu giliran</text>
+            <rect x="505" y="42" width="168" height="52" rx="10" fill="#ffffff" stroke="#2b90e8" stroke-width="1.6"/>
+            <text x="589" y="63" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Terima No. A-001</text>
+            <text x="589" y="80" text-anchor="middle" fill="#64748b" font-size="10.5">Menunggu giliran</text>
 
-            <rect x="708" y="45" width="136" height="46" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4,3"/>
-            <text x="776" y="65" text-anchor="middle" fill="#be123c" font-size="11" font-weight="800">Minta Batal?</text>
-            <text x="776" y="80" text-anchor="middle" fill="#881337" font-size="9.5">(Asal belum goreng)</text>
+            <rect x="708" y="45" width="136" height="46" rx="9" fill="#fff1f2" stroke="#be123c" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <text x="776" y="65" text-anchor="middle" fill="#be123c" font-size="11" font-weight="700">Minta Batal?</text>
+            <text x="776" y="80" text-anchor="middle" fill="#881337" font-size="9.5">Asal belum goreng</text>
 
-            <rect x="706" y="260" width="148" height="48" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
-            <text x="780" y="280" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="800">Batalkan Pesanan</text>
-            <text x="780" y="296" text-anchor="middle" fill="#881337" font-size="10">Kembalikan stok 1x</text>
-            <circle cx="890" cy="284" r="10.5" fill="#ffffff" stroke="#be123c" stroke-width="2.2"/>
-            <circle cx="890" cy="284" r="5.5" fill="#be123c"/>
+            <rect x="706" y="253" width="148" height="46" rx="9" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+            <text x="780" y="272" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="700">Batalkan Pesanan</text>
+            <text x="780" y="288" text-anchor="middle" fill="#881337" font-size="9.5">Kembalikan stok 1x</text>
+            <circle cx="890" cy="276" r="9.5" fill="#ffffff" stroke="#be123c" stroke-width="1.8"/>
+            <circle cx="890" cy="276" r="5" fill="#be123c"/>
 
-            <rect x="528" y="362" width="180" height="58" rx="12" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.4"/>
-            <text x="618" y="385" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Ambil Antrean Depan</text>
-            <text x="618" y="404" text-anchor="middle" fill="#b45309" font-size="11" font-weight="800">Status: Diproses</text>
+            <rect x="528" y="356" width="180" height="56" rx="10" fill="#fff9eb" stroke="#f59e0b" stroke-width="1.8"/>
+            <text x="618" y="379" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Ambil Antrean Depan</text>
+            <text x="618" y="397" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="700">Status: Diproses</text>
 
-            <rect x="756" y="362" width="186" height="58" rx="12" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.4"/>
-            <text x="849" y="385" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Goreng &amp; Tabur Bumbu</text>
-            <text x="849" y="403" text-anchor="middle" fill="#92400e" font-size="10.5">Sesuai gram &amp; rasa</text>
+            <rect x="756" y="356" width="186" height="56" rx="10" fill="#fff9eb" stroke="#f59e0b" stroke-width="1.8"/>
+            <text x="849" y="379" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Goreng &amp; Tabur Bumbu</text>
+            <text x="849" y="397" text-anchor="middle" fill="#64748b" font-size="10.5">Sesuai gram &amp; rasa</text>
 
-            <rect x="912" y="167" width="166" height="58" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.4"/>
-            <text x="995" y="190" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Serahkan Pesanan</text>
-            <text x="995" y="209" text-anchor="middle" fill="#15803d" font-size="11" font-weight="800">Status: Selesai</text>
+            <rect x="912" y="165" width="166" height="54" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.8"/>
+            <text x="995" y="187" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Serahkan Pesanan</text>
+            <text x="995" y="205" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="700">Status: Selesai</text>
 
-            <rect x="912" y="41" width="166" height="54" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
-            <text x="995" y="63" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Terima Cimol</text>
-            <text x="995" y="80" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="700">Transaksi tuntas ✓</text>
+            <rect x="912" y="42" width="166" height="52" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.6"/>
+            <text x="995" y="63" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Terima Cimol</text>
+            <text x="995" y="80" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="600">Transaksi tuntas</text>
 
-            <circle cx="1126" cy="68" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
-            <circle cx="1126" cy="68" r="7.5" fill="#0f172a"/>
+            <circle cx="1126" cy="68" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="1126" cy="68" r="6.5" fill="#0f172a"/>
           </svg>
         </div>
 
-        <!-- 3 Short Active Points (<= 10 words each) -->
-        <div class="grid grid-cols-3 gap-6 pt-2 text-xs text-bf-secondary">
+        <div class="grid grid-cols-3 gap-6 pt-3 border-t border-bf-border text-xs text-bf-secondary">
           <div><strong class="text-bf-ink">Customer</strong> memilih porsi, menentukan bumbu, dan menunggu antrean.</div>
           <div><strong class="text-bf-ink">Kasir</strong> mengecek adonan, memotong stok, dan menerbitkan antrean.</div>
           <div class="flex items-center justify-between">
             <span><strong class="text-bf-ink">Koki</strong> mengambil urutan depan lalu menggoreng cimol.</span>
-            <span class="font-mono font-bold text-bf-ink ml-3">02 / 07</span>
+            <span class="font-bold text-bf-muted ml-3">02 / 07</span>
           </div>
         </div>
       </section>
@@ -494,42 +434,42 @@
            SLIDE ISI 2 (3 / 7): SOROT INTERAKTIF DIAGRAM -> LAHIRNYA DDD
       ==================================================================== -->
       <section
-        class="slide bg-white flex flex-col justify-between p-9"
+        class="slide bg-bf-bg flex flex-col justify-between px-11 py-9"
         data-title="2. Asal tiap bagian DDD di diagram"
-        data-notes="Sekarang kita langsung membedah diagram tadi untuk melahirkan DDD — tanpa bolak-balik! Klik empat tombol filter di kanan atas satu per satu saat menjelaskan: (1) Order & Status lahir dari perjalanan pesanan dari Customer pesan, Kasir catat, Koki goreng (StartProcessing), sampai Kasir serahkan (Complete). (2) Value Objects lahir dari 3 titik data ketat: harga & bumbu saat pesan (Money, FlavorMix), nomor A-001 (QueueNumber), dan tabur bumbu Koki. (3) CimolStock lahir dari area Kasir yang mengecek, menolak, memotong, dan mengembalikan adonan. (4) OrderDomainService lahir tepat di 2 kotak putus-putus persimpangan saat Order dan CimolStock berubah bersamaan (buat pesanan & batal)."
+        data-notes="Sekarang kita langsung membedah diagram tadi untuk melahirkan DDD. Klik empat tombol filter di kanan atas satu per satu saat menjelaskan: (1) Order & Status lahir dari perjalanan pesanan dari pesan sampai selesai. (2) Value Objects lahir dari 3 titik data ketat: harga & bumbu saat pesan (Money, FlavorMix), nomor A-001 (QueueNumber), dan tabur bumbu Koki. (3) CimolStock lahir dari area Kasir yang mengecek, menolak, memotong, dan mengembalikan adonan. (4) OrderDomainService lahir tepat di 2 kotak putus-putus persimpangan saat Order dan CimolStock berubah bersamaan (buat pesanan & batal)."
       >
         <div class="flex items-end justify-between gap-4">
           <div>
-            <div class="text-xs font-extrabold uppercase tracking-wider text-bf-primary mb-1">02 • Membedah Diagram Jadi DDD (Klik Filter)</div>
-            <h2 class="text-[29px] font-extrabold text-bf-ink tracking-tight leading-tight">
+            <div class="text-xs font-bold uppercase tracking-[0.14em] text-bf-primary mb-1">02 • Membedah Diagram Jadi DDD</div>
+            <h2 class="text-[29px] font-extrabold text-bf-ink tracking-[-0.02em] leading-tight">
               Setiap bagian DDD lahir langsung dari proses di diagram.
             </h2>
           </div>
 
-          <div id="spot-filters" class="flex items-center gap-1.5 bg-bf-bg p-1.5 rounded-xl border-2 border-bf-border">
-            <button type="button" data-filter="all" class="spot-btn is-selected px-3 py-1.5 rounded-lg text-xs font-bold border border-transparent transition cursor-pointer">
+          <div id="spot-filters" class="flex items-center gap-1 bg-white p-1 rounded-xl border border-bf-border">
+            <button type="button" data-filter="all" class="spot-btn is-selected px-3 py-1.5 rounded-lg text-xs font-semibold border border-transparent transition cursor-pointer">
               Semua
             </button>
-            <button type="button" data-filter="order" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-bold text-bf-primaryDark bg-bf-primarySoft border border-bf-primaryBorder cursor-pointer">
+            <button type="button" data-filter="order" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-bf-primaryDark bg-bf-primarySoft border border-transparent cursor-pointer">
               Order &amp; Status
             </button>
-            <button type="button" data-filter="vo" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-bold text-bf-goldDark bg-bf-goldSoft border border-bf-goldBorder cursor-pointer">
+            <button type="button" data-filter="vo" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-bf-goldDark bg-bf-goldSoft border border-transparent cursor-pointer">
               Value Objects
             </button>
-            <button type="button" data-filter="stock" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-bold text-bf-success bg-bf-successSoft border border-emerald-300 cursor-pointer">
+            <button type="button" data-filter="stock" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-bf-success bg-bf-successSoft border border-transparent cursor-pointer">
               CimolStock
             </button>
-            <button type="button" data-filter="service" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-bold text-bf-ink bg-white border border-slate-300 cursor-pointer">
+            <button type="button" data-filter="service" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-bf-ink bg-slate-100 border border-transparent cursor-pointer">
               OrderDomainService
             </button>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border-2 border-bf-border p-2.5 my-auto">
-          <svg id="ddd-map-svg" viewBox="0 0 1184 468" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+        <div class="bg-white rounded-2xl border border-bf-border p-2.5 my-auto">
+          <svg id="ddd-map-svg" viewBox="0 0 1184 468" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="m-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
               </marker>
               <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b90e8"/>
@@ -542,348 +482,331 @@
               </marker>
             </defs>
 
-            <rect x="0" y="0" width="1184" height="142" rx="10" fill="#f8fbff"/>
-            <rect x="0" y="142" width="1184" height="186" fill="#ffffff"/>
-            <rect x="0" y="328" width="1184" height="140" rx="10" fill="#fffdf7"/>
-            <rect x="1" y="1" width="1182" height="466" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="0" y1="142" x2="1184" y2="142" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="0" y1="328" x2="1184" y2="328" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="108" y1="0" x2="108" y2="468" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="0" y="0" width="1184" height="142" rx="10" fill="#ffffff"/>
+            <rect x="0" y="142" width="1184" height="186" fill="#f8fafc"/>
+            <rect x="0" y="328" width="1184" height="140" rx="10" fill="#ffffff"/>
+            <rect x="1" y="1" width="1182" height="466" rx="10" fill="none" stroke="#e2e8f0" stroke-width="1.2"/>
+            <line x1="0" y1="142" x2="1184" y2="142" stroke="#e2e8f0" stroke-width="1.2"/>
+            <line x1="0" y1="328" x2="1184" y2="328" stroke="#e2e8f0" stroke-width="1.2"/>
+            <line x1="108" y1="0" x2="108" y2="468" stroke="#e2e8f0" stroke-width="1.2"/>
 
-            <rect x="1" y="1" width="107" height="141" fill="#ecf6ff"/>
-            <svg x="31" y="18" width="46" height="46" viewBox="0 0 64 64"><use href="#mascot-happy"/></svg>
-            <text x="54" y="88" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="800">Customer</text>
-
-            <rect x="1" y="143" width="107" height="185" fill="#f1f5f9"/>
-            <svg x="31" y="176" width="46" height="46" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
-            <text x="54" y="248" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="800">Kasir</text>
-
-            <rect x="1" y="329" width="107" height="138" fill="#fff7e6"/>
-            <svg x="31" y="346" width="46" height="46" viewBox="0 0 64 64"><use href="#mascot-cooking"/></svg>
-            <text x="54" y="418" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="800">Koki</text>
+            <text x="54" y="75" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700">Customer</text>
+            <text x="54" y="238" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700">Kasir</text>
+            <text x="54" y="402" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700">Koki</text>
 
             <!-- 2 Dashed Zones for OrderDomainService -->
             <g class="map-item" data-ddd="service">
-              <rect x="382" y="148" width="346" height="100" rx="14" fill="#f1f5f9" stroke="#0f172a" stroke-width="2" stroke-dasharray="6,4"/>
-              <rect x="698" y="246" width="164" height="76" rx="14" fill="#f1f5f9" stroke="#0f172a" stroke-width="2" stroke-dasharray="6,4"/>
+              <rect x="382" y="148" width="346" height="100" rx="14" fill="#eef2f6" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6,4"/>
+              <rect x="698" y="246" width="164" height="76" rx="14" fill="#eef2f6" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6,4"/>
             </g>
 
             <!-- Connectors -->
             <g class="map-item" data-ddd="order vo">
-              <line x1="152" y1="78" x2="176" y2="78" stroke="#0f172a" stroke-width="2" marker-end="url(#m-dark)"/>
-              <line x1="264" y1="104" x2="264" y2="172" stroke="#2b90e8" stroke-width="2" marker-end="url(#m-blue)"/>
+              <line x1="152" y1="78" x2="176" y2="78" stroke="#334155" stroke-width="1.8" marker-end="url(#m-dark)"/>
+              <line x1="264" y1="104" x2="264" y2="172" stroke="#2b90e8" stroke-width="1.8" marker-end="url(#m-blue)"/>
             </g>
             <g class="map-item" data-ddd="stock service">
-              <line x1="347" y1="202" x2="391" y2="202" stroke="#0f172a" stroke-width="2" marker-end="url(#m-dark)"/>
-              <polyline points="432,236 432,288 372,288" fill="none" stroke="#be123c" stroke-width="2" marker-end="url(#m-red)"/>
-              <line x1="220" y1="288" x2="199" y2="288" stroke="#be123c" stroke-width="2" marker-end="url(#m-red)"/>
-              <line x1="471" y1="202" x2="514" y2="202" stroke="#15803d" stroke-width="2.2" marker-end="url(#m-green)"/>
+              <line x1="347" y1="202" x2="391" y2="202" stroke="#334155" stroke-width="1.8" marker-end="url(#m-dark)"/>
+              <polyline points="432,236 432,288 372,288" fill="none" stroke="#be123c" stroke-width="1.8" marker-end="url(#m-red)"/>
+              <line x1="220" y1="288" x2="199" y2="288" stroke="#be123c" stroke-width="1.8" marker-end="url(#m-red)"/>
+              <line x1="471" y1="202" x2="514" y2="202" stroke="#15803d" stroke-width="2" marker-end="url(#m-green)"/>
             </g>
             <g class="map-item" data-ddd="order vo">
-              <line x1="588" y1="170" x2="588" y2="108" stroke="#2b90e8" stroke-width="2" marker-end="url(#m-blue)"/>
+              <line x1="588" y1="170" x2="588" y2="108" stroke="#2b90e8" stroke-width="1.8" marker-end="url(#m-blue)"/>
             </g>
             <g class="map-item" data-ddd="order stock service">
-              <line x1="673" y1="78" x2="704" y2="78" stroke="#be123c" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#m-red)"/>
-              <line x1="780" y1="101" x2="780" y2="250" stroke="#be123c" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#m-red)"/>
-              <line x1="854" y1="276" x2="875" y2="276" stroke="#be123c" stroke-width="2" marker-end="url(#m-red)"/>
+              <line x1="673" y1="78" x2="704" y2="78" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#m-red)"/>
+              <line x1="780" y1="101" x2="780" y2="250" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#m-red)"/>
+              <line x1="854" y1="276" x2="875" y2="276" stroke="#be123c" stroke-width="1.8" marker-end="url(#m-red)"/>
             </g>
             <g class="map-item" data-ddd="order">
-              <line x1="618" y1="234" x2="618" y2="350" stroke="#2b90e8" stroke-width="2" marker-end="url(#m-blue)"/>
-              <line x1="708" y1="382" x2="752" y2="382" stroke="#b45309" stroke-width="2" marker-end="url(#m-dark)"/>
-              <polyline points="942,382 995,382 995,234" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#m-green)"/>
-              <line x1="995" y1="172" x2="995" y2="108" stroke="#15803d" stroke-width="2" marker-end="url(#m-green)"/>
-              <line x1="1078" y1="78" x2="1107" y2="78" stroke="#0f172a" stroke-width="2" marker-end="url(#m-dark)"/>
+              <line x1="618" y1="234" x2="618" y2="350" stroke="#2b90e8" stroke-width="1.8" marker-end="url(#m-blue)"/>
+              <line x1="708" y1="382" x2="752" y2="382" stroke="#334155" stroke-width="1.8" marker-end="url(#m-dark)"/>
+              <polyline points="942,382 995,382 995,234" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#m-green)"/>
+              <line x1="995" y1="172" x2="995" y2="108" stroke="#15803d" stroke-width="1.8" marker-end="url(#m-green)"/>
+              <line x1="1078" y1="78" x2="1107" y2="78" stroke="#0f172a" stroke-width="1.8" marker-end="url(#m-dark)"/>
             </g>
 
-            <circle cx="141" cy="78" r="10" fill="#0f172a"/>
+            <circle cx="141" cy="78" r="9.5" fill="#0f172a"/>
 
             <g class="map-item" data-ddd="order vo">
-              <rect x="180" y="52" width="168" height="52" rx="12" fill="#ffffff" stroke="#2b90e8" stroke-width="2"/>
-              <text x="264" y="73" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Pesan Cimol</text>
-              <text x="264" y="90" text-anchor="middle" fill="#475569" font-size="10.5">Porsi/harga + bumbu</text>
-              <rect x="174" y="24" width="60" height="20" rx="6" fill="#f59e0b"/>
-              <text x="204" y="38" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">Money</text>
-              <rect x="238" y="24" width="76" height="20" rx="6" fill="#f59e0b"/>
-              <text x="276" y="38" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">FlavorMix</text>
-              <rect x="318" y="24" width="82" height="20" rx="6" fill="#2b90e8"/>
-              <text x="359" y="38" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">MenuVariant</text>
+              <rect x="180" y="52" width="168" height="52" rx="10" fill="#ffffff" stroke="#2b90e8" stroke-width="1.6"/>
+              <text x="264" y="73" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Pesan Cimol</text>
+              <text x="264" y="90" text-anchor="middle" fill="#64748b" font-size="10.5">Porsi/harga + bumbu</text>
+              <rect x="174" y="24" width="56" height="20" rx="5" fill="#f59e0b"/>
+              <text x="202" y="38" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">Money</text>
+              <rect x="234" y="24" width="72" height="20" rx="5" fill="#f59e0b"/>
+              <text x="270" y="38" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">FlavorMix</text>
+              <rect x="310" y="24" width="84" height="20" rx="5" fill="#2b90e8"/>
+              <text x="352" y="38" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">MenuVariant</text>
             </g>
 
             <g class="map-item" data-ddd="order stock">
-              <rect x="180" y="176" width="168" height="52" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-              <text x="264" y="197" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Catat Pesanan</text>
-              <text x="264" y="214" text-anchor="middle" fill="#475569" font-size="10.5">&amp; cek stok adonan</text>
-              <rect x="180" y="150" width="84" height="20" rx="6" fill="#2b90e8"/>
-              <text x="222" y="164" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">Order+Item</text>
-              <rect x="268" y="150" width="80" height="20" rx="6" fill="#15803d"/>
-              <text x="308" y="164" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">CimolStock</text>
+              <rect x="180" y="176" width="168" height="52" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+              <text x="264" y="197" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Catat Pesanan</text>
+              <text x="264" y="214" text-anchor="middle" fill="#64748b" font-size="10.5">&amp; cek stok adonan</text>
+              <rect x="180" y="150" width="82" height="20" rx="5" fill="#2b90e8"/>
+              <text x="221" y="164" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">Order + Item</text>
+              <rect x="266" y="150" width="78" height="20" rx="5" fill="#15803d"/>
+              <text x="305" y="164" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">CimolStock</text>
             </g>
 
             <g class="map-item" data-ddd="stock service">
-              <polygon points="432,168 471,202 432,236 393,202" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.2"/>
-              <text x="432" y="199" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">Stok</text>
-              <text x="432" y="212" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">Cukup?</text>
+              <polygon points="432,168 471,202 432,236 393,202" fill="#fff9eb" stroke="#f59e0b" stroke-width="1.8"/>
+              <text x="432" y="199" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Stok</text>
+              <text x="432" y="212" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Cukup?</text>
             </g>
 
             <g class="map-item" data-ddd="stock service">
-              <rect x="220" y="266" width="148" height="44" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="1.8"/>
-              <text x="294" y="285" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="800">Tolak Pesanan</text>
-              <text x="294" y="300" text-anchor="middle" fill="#881337" font-size="9.5" font-family="JetBrains Mono, monospace">DomainException</text>
-              <circle cx="184" cy="288" r="10" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
-              <circle cx="184" cy="288" r="5.5" fill="#be123c"/>
+              <rect x="220" y="266" width="148" height="44" rx="9" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+              <text x="294" y="285" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="700">Tolak Pesanan</text>
+              <text x="294" y="300" text-anchor="middle" fill="#881337" font-size="9.5">DomainException</text>
+              <circle cx="184" cy="288" r="9.5" fill="#ffffff" stroke="#be123c" stroke-width="1.8"/>
+              <circle cx="184" cy="288" r="5" fill="#be123c"/>
             </g>
 
             <g class="map-item" data-ddd="order vo stock service">
-              <rect x="518" y="172" width="200" height="62" rx="12" fill="#ecf6ff" stroke="#2b90e8" stroke-width="2.2"/>
-              <text x="618" y="194" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Potong Stok &amp; Buat A-001</text>
-              <text x="618" y="211" text-anchor="middle" fill="#1d7bd0" font-size="10.5" font-weight="700">Total Harga • Status: Menunggu</text>
-              <text x="618" y="226" text-anchor="middle" fill="#15803d" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">+ StockMovement (-gram)</text>
-              <rect x="492" y="150" width="148" height="20" rx="6" fill="#0f172a"/>
-              <text x="566" y="164" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">OrderDomainService</text>
-              <rect x="644" y="150" width="76" height="20" rx="6" fill="#15803d"/>
-              <text x="682" y="164" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">CimolStock</text>
+              <rect x="518" y="172" width="200" height="62" rx="10" fill="#eff7ff" stroke="#2b90e8" stroke-width="1.8"/>
+              <text x="618" y="194" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Potong Stok &amp; Buat A-001</text>
+              <text x="618" y="211" text-anchor="middle" fill="#1d7bd0" font-size="10.5" font-weight="700">Total Harga • Menunggu</text>
+              <text x="618" y="226" text-anchor="middle" fill="#15803d" font-size="9.5" font-weight="700">+ StockMovement (-gram)</text>
+              <rect x="498" y="150" width="138" height="20" rx="5" fill="#0f172a"/>
+              <text x="567" y="164" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">OrderDomainService</text>
+              <rect x="640" y="150" width="76" height="20" rx="5" fill="#15803d"/>
+              <text x="678" y="164" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">CimolStock</text>
             </g>
 
             <g class="map-item" data-ddd="order vo">
-              <rect x="505" y="52" width="168" height="52" rx="12" fill="#ffffff" stroke="#2b90e8" stroke-width="2"/>
-              <text x="589" y="73" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Terima No. A-001</text>
-              <text x="589" y="90" text-anchor="middle" fill="#475569" font-size="10.5">Menunggu giliran</text>
-              <rect x="530" y="24" width="118" height="20" rx="6" fill="#f59e0b"/>
-              <text x="589" y="38" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">QueueNumber (VO)</text>
+              <rect x="505" y="52" width="168" height="52" rx="10" fill="#ffffff" stroke="#2b90e8" stroke-width="1.6"/>
+              <text x="589" y="73" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Terima No. A-001</text>
+              <text x="589" y="90" text-anchor="middle" fill="#64748b" font-size="10.5">Menunggu giliran</text>
+              <rect x="530" y="24" width="118" height="20" rx="5" fill="#f59e0b"/>
+              <text x="589" y="38" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">QueueNumber (VO)</text>
             </g>
 
             <g class="map-item" data-ddd="order service">
-              <rect x="708" y="55" width="140" height="46" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4,3"/>
-              <text x="778" y="75" text-anchor="middle" fill="#be123c" font-size="11" font-weight="800">Minta Batal?</text>
-              <text x="778" y="90" text-anchor="middle" fill="#881337" font-size="9.5">(Hanya saat Menunggu)</text>
+              <rect x="708" y="55" width="140" height="46" rx="9" fill="#fff1f2" stroke="#be123c" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <text x="778" y="75" text-anchor="middle" fill="#be123c" font-size="11" font-weight="700">Minta Batal?</text>
+              <text x="778" y="90" text-anchor="middle" fill="#881337" font-size="9.5">Hanya saat Menunggu</text>
             </g>
 
             <g class="map-item" data-ddd="order stock service">
-              <rect x="706" y="252" width="148" height="46" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="1.8"/>
-              <text x="780" y="271" text-anchor="middle" fill="#be123c" font-size="11" font-weight="800">Batal &amp; Balikin Stok</text>
-              <text x="780" y="287" text-anchor="middle" fill="#15803d" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">+ StockMovement (+g)</text>
-              <rect x="706" y="302" width="148" height="19" rx="6" fill="#0f172a"/>
-              <text x="780" y="315" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800" font-family="JetBrains Mono, monospace">OrderDomainService</text>
-              <circle cx="888" cy="276" r="10" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
-              <circle cx="888" cy="276" r="5.5" fill="#be123c"/>
+              <rect x="706" y="252" width="148" height="46" rx="9" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+              <text x="780" y="271" text-anchor="middle" fill="#be123c" font-size="11" font-weight="700">Batal &amp; Balikin Stok</text>
+              <text x="780" y="287" text-anchor="middle" fill="#15803d" font-size="9.5" font-weight="700">+ StockMovement (+g)</text>
+              <rect x="711" y="302" width="138" height="19" rx="5" fill="#0f172a"/>
+              <text x="780" y="315" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">OrderDomainService</text>
+              <circle cx="888" cy="276" r="9.5" fill="#ffffff" stroke="#be123c" stroke-width="1.8"/>
+              <circle cx="888" cy="276" r="5" fill="#be123c"/>
             </g>
 
             <g class="map-item" data-ddd="order">
-              <rect x="528" y="354" width="180" height="56" rx="12" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.2"/>
-              <text x="618" y="377" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Ambil Antrean Depan</text>
+              <rect x="528" y="354" width="180" height="56" rx="10" fill="#fff9eb" stroke="#f59e0b" stroke-width="1.8"/>
+              <text x="618" y="377" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Ambil Antrean Depan</text>
               <text x="618" y="396" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="700">Status: Diproses</text>
-              <rect x="536" y="416" width="164" height="21" rx="6" fill="#2b90e8"/>
-              <text x="618" y="430" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">Order.StartProcessing()</text>
+              <rect x="540" y="416" width="156" height="21" rx="5" fill="#2b90e8"/>
+              <text x="618" y="430" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">Order.StartProcessing()</text>
             </g>
 
             <g class="map-item" data-ddd="vo">
-              <rect x="756" y="354" width="186" height="56" rx="12" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.2"/>
-              <text x="849" y="377" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Goreng &amp; Tabur Bumbu</text>
-              <text x="849" y="395" text-anchor="middle" fill="#92400e" font-size="10.5">Sesuai gram &amp; rasa</text>
-              <rect x="786" y="416" width="126" height="21" rx="6" fill="#f59e0b"/>
-              <text x="849" y="430" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">FlavorMix (5 Rasa)</text>
+              <rect x="756" y="354" width="186" height="56" rx="10" fill="#fff9eb" stroke="#f59e0b" stroke-width="1.8"/>
+              <text x="849" y="377" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Goreng &amp; Tabur Bumbu</text>
+              <text x="849" y="395" text-anchor="middle" fill="#64748b" font-size="10.5">Sesuai gram &amp; rasa</text>
+              <rect x="790" y="416" width="118" height="21" rx="5" fill="#f59e0b"/>
+              <text x="849" y="430" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">FlavorMix (5 Rasa)</text>
             </g>
 
             <g class="map-item" data-ddd="order">
-              <rect x="912" y="176" width="166" height="54" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
-              <text x="995" y="198" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Serahkan Pesanan</text>
+              <rect x="912" y="176" width="166" height="54" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.8"/>
+              <text x="995" y="198" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Serahkan Pesanan</text>
               <text x="995" y="216" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="700">Status: Selesai</text>
-              <rect x="931" y="150" width="128" height="20" rx="6" fill="#2b90e8"/>
-              <text x="995" y="164" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">Order.Complete()</text>
+              <rect x="935" y="150" width="120" height="20" rx="5" fill="#2b90e8"/>
+              <text x="995" y="164" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">Order.Complete()</text>
             </g>
 
             <g class="map-item" data-ddd="order">
-              <rect x="912" y="52" width="166" height="52" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
-              <text x="995" y="73" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Terima Cimol</text>
-              <text x="995" y="90" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="600">Transaksi tuntas ✓</text>
+              <rect x="912" y="52" width="166" height="52" rx="10" fill="#ecfdf3" stroke="#15803d" stroke-width="1.6"/>
+              <text x="995" y="73" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Terima Cimol</text>
+              <text x="995" y="90" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="600">Transaksi tuntas</text>
             </g>
 
-            <circle cx="1126" cy="78" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
-            <circle cx="1126" cy="78" r="7" fill="#0f172a"/>
+            <circle cx="1126" cy="78" r="11.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+            <circle cx="1126" cy="78" r="6.5" fill="#0f172a"/>
           </svg>
         </div>
 
-        <div class="bg-bf-ink text-white rounded-xl px-5 py-3 flex items-center justify-between gap-4 text-xs">
-          <div id="spot-caption" class="text-slate-100 leading-snug">
+        <div class="bg-white border border-bf-border rounded-xl px-5 py-3 flex items-center justify-between gap-4 text-xs">
+          <div id="spot-caption" class="text-bf-ink font-medium">
             Klik tombol filter di kanan atas untuk menyorot asal tiap bagian DDD.
           </div>
-          <span class="font-mono font-bold text-white shrink-0">03 / 07</span>
+          <span class="font-bold text-bf-muted shrink-0">03 / 07</span>
         </div>
       </section>
 
       <!-- ===================================================================
-           SLIDE ISI 3 (4 / 7): ISI FINAL, ATURAN MAIN & BUKTI TES 8/8 xUnit
+           SLIDE ISI 3 (4 / 7): ISI FINAL, ATURAN & BUKTI TES — ULTRA-CLEAN
       ==================================================================== -->
       <section
-        class="slide bg-bf-bg flex flex-col justify-between p-12"
+        class="slide bg-white flex flex-col justify-between p-14"
         data-title="3. Isi final & aturan BiteFlow.Domain"
         data-notes="Hasil bedah diagram tadi menjadi proyek BiteFlow.Domain — murni C# tanpa ketergantungan database. Di sebelah kanan kita lihat wujud finalnya: 4 Entity (Order+OrderItem, CimolStock+StockMovement, MenuVariant, UserAccount), 3 Value Object (Money anti minus, QueueNumber A-001, FlavorMix 5 bumbu), dan 1 OrderDomainService yang menyatukan aksi Pesanan dan Stok. Di sebelah kiri, Domain mengunci tiga aturan main: mengecek stok sebelum memotong (termasuk harga custom 20g/Rp 1.000 — beli 7 ribu memotong 140g), memaksa urutan status Menunggu sampai Selesai, dan membatasi batal hanya saat Menunggu dengan pengembalian stok tepat 1 kali. Semuanya sudah kita buktikan lewat 8 unit test xUnit yang lulus dalam 247 ms tanpa menyalakan database!"
       >
         <div class="flex items-start justify-between">
           <div>
-            <div class="text-xs font-extrabold uppercase tracking-wider text-bf-primary mb-1.5">03 • Wujud Final &amp; Aturan Domain</div>
-            <h2 class="text-[33px] font-extrabold text-bf-ink tracking-tight leading-tight">
+            <div class="text-xs font-bold uppercase tracking-[0.14em] text-bf-primary mb-2">03 • Wujud Final &amp; Aturan Domain</div>
+            <h2 class="text-[35px] font-extrabold text-bf-ink tracking-[-0.02em] leading-tight">
               Inti DDD menjaga seluruh aturan bisnis tanpa bergantung pada UI.
             </h2>
           </div>
           <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
         </div>
 
-        <!-- Asymmetric Split: Left 7 cols (State Track + 3 Active Rules), Right 5 cols (Domain Map) -->
-        <div class="grid grid-cols-12 gap-6 my-auto items-stretch">
-          <!-- Left 7 cols -->
-          <div class="col-span-7 flex flex-col justify-between gap-5">
-            <!-- Solid State Flow -->
-            <div class="bg-white rounded-2xl border-2 border-bf-border p-5">
+        <div class="grid grid-cols-12 gap-10 my-auto items-center">
+          <!-- Left 7 cols: State Track + 3 Clean Numbered Active Rules -->
+          <div class="col-span-7 space-y-7">
+            <!-- Clean State Track -->
+            <div class="bg-bf-bg rounded-2xl border border-bf-border p-5">
               <div class="grid grid-cols-11 items-center gap-1.5 text-center">
-                <div class="col-span-3 rounded-xl bg-bf-gold text-bf-ink py-3 px-2">
-                  <div class="text-sm font-extrabold">Menunggu</div>
-                </div>
-                <div class="col-span-1 font-mono text-xs font-extrabold text-bf-ink">→</div>
-                <div class="col-span-3 rounded-xl bg-bf-primary text-white py-3 px-2">
-                  <div class="text-sm font-extrabold">Diproses</div>
-                </div>
-                <div class="col-span-1 font-mono text-xs font-extrabold text-bf-ink">→</div>
-                <div class="col-span-3 rounded-xl bg-bf-success text-white py-3 px-2">
-                  <div class="text-sm font-extrabold">Selesai</div>
-                </div>
+                <div class="col-span-3 rounded-xl bg-bf-gold text-bf-ink py-3 px-2 text-sm font-bold">Menunggu</div>
+                <div class="col-span-1 text-xs font-bold text-bf-muted">→</div>
+                <div class="col-span-3 rounded-xl bg-bf-primary text-white py-3 px-2 text-sm font-bold">Diproses</div>
+                <div class="col-span-1 text-xs font-bold text-bf-muted">→</div>
+                <div class="col-span-3 rounded-xl bg-bf-success text-white py-3 px-2 text-sm font-bold">Selesai</div>
               </div>
-              <div class="mt-3 pt-3 border-t border-bf-border flex items-center gap-2.5 text-xs">
-                <span class="px-2 py-0.5 rounded bg-bf-danger text-white font-mono font-bold">Batal</span>
-                <span class="font-semibold text-bf-secondary">Khusus dari Menunggu — stok otomatis kembali tepat 1x.</span>
+              <div class="mt-3.5 pt-3 border-t border-bf-border flex items-center gap-2.5 text-xs">
+                <span class="px-2.5 py-0.5 rounded bg-bf-dangerSoft text-bf-danger font-bold">Batal</span>
+                <span class="text-bf-secondary font-medium">Khusus dari Menunggu — stok kembali tepat satu kali.</span>
               </div>
             </div>
 
-            <!-- 3 Short Active Rules (<= 10 words each) -->
-            <div class="bg-white rounded-2xl border-2 border-bf-border p-5 space-y-3.5 text-[15px] font-semibold text-bf-ink">
-              <div class="flex items-center gap-3.5">
-                <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64"><use href="#mascot-worried"/></svg>
+            <!-- 3 Clean Numbered Rules (No Forced Mascots!) -->
+            <div class="space-y-4 text-[17px] text-bf-ink font-semibold leading-snug">
+              <div class="flex items-center gap-4">
+                <span class="w-8 h-8 rounded-lg bg-bf-primarySoft text-bf-primaryDark text-xs font-extrabold flex items-center justify-center shrink-0">01</span>
                 <span>Domain mengecek adonan cukup sebelum memotong stok.</span>
               </div>
-              <div class="flex items-center gap-3.5 pt-3 border-t border-bf-border">
-                <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64"><use href="#mascot-cooking"/></svg>
+              <div class="flex items-center gap-4">
+                <span class="w-8 h-8 rounded-lg bg-bf-primarySoft text-bf-primaryDark text-xs font-extrabold flex items-center justify-center shrink-0">02</span>
                 <span>Order memaksa urutan status Menunggu sampai Selesai.</span>
               </div>
-              <div class="flex items-center gap-3.5 pt-3 border-t border-bf-border">
-                <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64"><use href="#mascot-spicy"/></svg>
+              <div class="flex items-center gap-4">
+                <span class="w-8 h-8 rounded-lg bg-bf-primarySoft text-bf-primaryDark text-xs font-extrabold flex items-center justify-center shrink-0">03</span>
                 <span>Value Object memvalidasi uang, antrean, dan lima bumbu.</span>
               </div>
             </div>
           </div>
 
-          <!-- Right 5 cols: Compact Final Inventory of BiteFlow.Domain -->
-          <div class="col-span-5 bg-white rounded-2xl border-2 border-bf-primary overflow-hidden flex flex-col justify-between">
-            <div class="bg-bf-primary text-white px-5 py-3 flex items-center justify-between">
-              <span class="font-mono text-xs font-extrabold uppercase tracking-wider">Isi Final BiteFlow.Domain</span>
-              <span class="px-2 py-0.5 rounded bg-white text-bf-primary font-mono text-[10px] font-extrabold">0 DB</span>
+          <!-- Right 5 cols: Clean Final Inventory Card -->
+          <div class="col-span-5 bg-bf-bg rounded-2xl border border-bf-border p-7 space-y-5">
+            <div class="flex items-center justify-between pb-3 border-b border-bf-border">
+              <span class="text-sm font-extrabold text-bf-ink">Isi Final BiteFlow.Domain</span>
+              <span class="text-xs font-bold text-bf-primaryDark bg-bf-primarySoft px-2.5 py-0.5 rounded-full">0 DB</span>
             </div>
 
-            <div class="p-5 space-y-3.5 text-xs my-auto">
-              <div class="p-3.5 rounded-xl bg-bf-primarySoft border border-bf-primaryBorder">
-                <div class="font-extrabold text-bf-primaryDark uppercase mb-1">4 Entity Utama</div>
-                <div class="font-mono font-bold text-bf-ink">Order • CimolStock • MenuVariant • UserAccount</div>
+            <div class="space-y-4 text-sm">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-bf-primary mb-1">4 Entity Utama</div>
+                <div class="font-semibold text-bf-ink">Order, CimolStock, MenuVariant, UserAccount</div>
               </div>
-
-              <div class="p-3.5 rounded-xl bg-bf-goldSoft border border-bf-goldBorder">
-                <div class="font-extrabold text-bf-goldDark uppercase mb-1">3 Value Object</div>
-                <div class="font-mono font-bold text-bf-ink">Money • QueueNumber • FlavorMix</div>
+              <div class="pt-3 border-t border-bf-border">
+                <div class="text-xs font-bold uppercase tracking-wider text-bf-goldDark mb-1">3 Value Object</div>
+                <div class="font-semibold text-bf-ink">Money, QueueNumber, FlavorMix</div>
               </div>
-
-              <div class="p-3.5 rounded-xl bg-bf-bg border border-bf-border">
-                <div class="font-extrabold text-bf-ink uppercase mb-1">1 Domain Service + 2 Event + 6 Interface</div>
-                <div class="font-mono font-bold text-bf-secondary">OrderDomainService (Pesanan ⇄ Stok)</div>
+              <div class="pt-3 border-t border-bf-border">
+                <div class="text-xs font-bold uppercase tracking-wider text-bf-secondary mb-1">1 Domain Service + 2 Event + 6 Interface</div>
+                <div class="font-semibold text-bf-ink">OrderDomainService (Pesanan ⇄ Stok)</div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Integrated Proof Strip (8/8 xUnit Passed — replaces redundant extra slide!) -->
-        <div class="bg-bf-success text-white rounded-xl px-6 py-3 flex items-center justify-between text-xs">
+        <!-- Clean Proof Strip (8/8 xUnit Passed) -->
+        <div class="bg-bf-successSoft border border-emerald-200 text-bf-success rounded-xl px-6 py-3 flex items-center justify-between text-xs">
           <div class="flex items-center gap-3">
-            <span class="px-2.5 py-0.5 rounded bg-white text-bf-success font-mono font-extrabold">✓ 8 / 8 LULUS</span>
-            <span class="font-semibold">Seluruh aturan bisnis lulus uji otomatis xUnit dalam <strong>247 ms</strong> tanpa database.</span>
+            <span class="px-2.5 py-0.5 rounded bg-bf-success text-white font-bold">8 / 8 Lulus</span>
+            <span class="font-semibold text-bf-ink">Seluruh aturan bisnis lulus uji otomatis xUnit dalam <strong>247 ms</strong> tanpa database.</span>
           </div>
-          <span class="font-mono font-bold shrink-0">04 / 07</span>
+          <span class="font-bold text-bf-muted shrink-0">04 / 07</span>
         </div>
       </section>
 
       <!-- ===================================================================
-           SLIDE ISI 4 (5 / 7): MEMBUNGKUS DOMAIN KE 4 LAPISAN (BiteFlow.sln)
+           SLIDE ISI 4 (5 / 7): ARSITEKTUR 4 LAPISAN (BiteFlow.sln)
       ==================================================================== -->
       <section
-        class="slide bg-white flex flex-col justify-between p-14"
+        class="slide bg-bf-bg flex flex-col justify-between p-14"
         data-title="4. Empat lapisan sistem BiteFlow"
         data-notes="Setelah inti BiteFlow.Domain terbukti lulus tes, kita membungkusnya ke dalam solusi BiteFlow.sln berisi 4 lapisan agar siap berjalan sebagai aplikasi utuh. BiteFlow.Domain tetap murni di pusat tanpa dependensi database. BiteFlow.Application mengatur 4 fitur utama (AuthService, OrderService, InventoryService, OwnerDashboardService) beserta DTO. BiteFlow.Infrastructure mengimplementasikan repository dengan EF Core, memetakan Value Object memakai OwnsOne(), menyatukan transaksi atomik di BiteFlowDbContext (IUnitOfWork), dan menyiapkan DbSeeder otomatis (akun internal, 3 porsi, stok 15 kg). Lapisan terluar adalah BiteFlow.API (dengan ExceptionHandlingMiddleware) plus StaffWeb dan OwnerWeb."
       >
         <div class="flex items-start justify-between">
           <div>
-            <div class="text-xs font-extrabold uppercase tracking-wider text-bf-primary mb-2">04 • Arsitektur 4 Lapisan</div>
-            <h2 class="text-[35px] font-extrabold text-bf-ink tracking-tight leading-tight">
+            <div class="text-xs font-bold uppercase tracking-[0.14em] text-bf-primary mb-2">04 • Arsitektur 4 Lapisan</div>
+            <h2 class="text-[35px] font-extrabold text-bf-ink tracking-[-0.02em] leading-tight">
               Empat lapisan menghubungkan otak DDD ke database dan REST API.
             </h2>
           </div>
           <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
         </div>
 
-        <div class="grid grid-cols-12 gap-10 items-center my-auto">
-          <!-- Stepped Solid 4-Layer Pyramid -->
+        <div class="grid grid-cols-12 gap-12 items-center my-auto">
+          <!-- Left 7 cols: Clean Stepped Stack -->
           <div class="col-span-7 flex flex-col items-center space-y-3">
-            <div class="w-full rounded-2xl bg-bf-bg border-2 border-bf-border px-6 py-4 flex items-center justify-between">
+            <div class="w-full rounded-xl bg-white border border-bf-border px-6 py-4 flex items-center justify-between">
               <div>
-                <div class="font-mono text-[11px] font-bold text-bf-muted">LAYER 04 • ANTARMUKA</div>
-                <div class="text-base font-extrabold text-bf-ink">BiteFlow.API • StaffWeb • OwnerWeb</div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-bf-muted">Layer 04 • Antarmuka</div>
+                <div class="text-base font-bold text-bf-ink">BiteFlow.API, StaffWeb, OwnerWeb</div>
               </div>
-              <span class="font-mono text-xs font-bold text-bf-secondary">REST + Web</span>
+              <span class="text-xs font-semibold text-bf-secondary">REST &amp; Web</span>
             </div>
 
-            <div class="w-[92%] rounded-2xl bg-bf-goldSoft border-2 border-bf-gold px-6 py-4 flex items-center justify-between">
+            <div class="w-[92%] rounded-xl bg-white border border-bf-border px-6 py-4 flex items-center justify-between">
               <div>
-                <div class="font-mono text-[11px] font-bold text-bf-goldDark">LAYER 03 • PENYIMPANAN</div>
-                <div class="text-base font-extrabold text-bf-ink">BiteFlow.Infrastructure</div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-bf-goldDark">Layer 03 • Penyimpanan</div>
+                <div class="text-base font-bold text-bf-ink">BiteFlow.Infrastructure</div>
               </div>
-              <span class="font-mono text-xs font-bold text-bf-goldDark">EF Core • SQLite / PG</span>
+              <span class="text-xs font-semibold text-bf-secondary">EF Core • SQLite / PostgreSQL</span>
             </div>
 
-            <div class="w-[84%] rounded-2xl bg-bf-primarySoft border-2 border-bf-primary px-6 py-4 flex items-center justify-between">
+            <div class="w-[84%] rounded-xl bg-bf-primarySoft border border-bf-primaryBorder px-6 py-4 flex items-center justify-between">
               <div>
-                <div class="font-mono text-[11px] font-bold text-bf-primaryDark">LAYER 02 • ALUR FITUR</div>
-                <div class="text-base font-extrabold text-bf-ink">BiteFlow.Application</div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-bf-primaryDark">Layer 02 • Alur Fitur</div>
+                <div class="text-base font-bold text-bf-ink">BiteFlow.Application</div>
               </div>
-              <span class="font-mono text-xs font-bold text-bf-primaryDark">4 Services • DTO</span>
+              <span class="text-xs font-semibold text-bf-primaryDark">4 Services &amp; DTO</span>
             </div>
 
-            <div class="w-[76%] rounded-2xl bg-bf-primary text-white px-6 py-5 flex items-center justify-between">
+            <div class="w-[76%] rounded-xl bg-bf-primary text-white px-6 py-5 flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64"><use href="#bf-mark-white"/></svg>
                 <div>
-                  <div class="font-mono text-[11px] font-bold text-sky-100">LAYER 01 • INTI DDD</div>
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-sky-100">Layer 01 • Inti DDD</div>
                   <div class="text-lg font-extrabold">BiteFlow.Domain</div>
                 </div>
               </div>
-              <span class="px-2.5 py-1 rounded-md bg-white text-bf-primary font-mono text-xs font-extrabold">0 Dependencies</span>
+              <span class="px-2.5 py-1 rounded-md bg-white text-bf-primary text-xs font-bold">0 Dependencies</span>
             </div>
           </div>
 
-          <!-- 3 Short Active Points (<= 10 words each) -->
+          <!-- Right 5 cols: 3 Short Active Points -->
           <div class="col-span-5 space-y-6">
-            <div class="border-l-4 border-bf-primary pl-5">
-              <div class="text-xs font-extrabold uppercase text-bf-primary mb-1">Inti Murni</div>
+            <div class="border-l-[3px] border-bf-primary pl-5">
+              <div class="text-xs font-bold uppercase tracking-wider text-bf-primary mb-1">Inti Murni</div>
               <p class="text-[17px] font-semibold text-bf-ink leading-snug">Domain berdiri murni tanpa ketergantungan framework atau database.</p>
             </div>
-            <div class="border-l-4 border-bf-gold pl-5">
-              <div class="text-xs font-extrabold uppercase text-bf-goldDark mb-1">Alur Fitur</div>
+            <div class="border-l-[3px] border-bf-gold pl-5">
+              <div class="text-xs font-bold uppercase tracking-wider text-bf-goldDark mb-1">Alur Fitur</div>
               <p class="text-[17px] font-semibold text-bf-ink leading-snug">Application menjalankan alur login, pesanan, stok, dan laporan.</p>
             </div>
-            <div class="border-l-4 border-bf-ink pl-5">
-              <div class="text-xs font-extrabold uppercase text-bf-ink mb-1">Database Fleksibel</div>
+            <div class="border-l-[3px] border-bf-ink pl-5">
+              <div class="text-xs font-bold uppercase tracking-wider text-bf-ink mb-1">Database Fleksibel</div>
               <p class="text-[17px] font-semibold text-bf-ink leading-snug">Infrastructure menyambungkan EF Core ke SQLite atau PostgreSQL.</p>
             </div>
           </div>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-bf-secondary pt-3 border-t border-bf-border">
-          <span>Arah dependensi selalu mengarah ke dalam menuju <code class="font-mono font-bold text-bf-ink">BiteFlow.Domain</code>.</span>
-          <span class="font-mono font-bold text-bf-ink">05 / 07</span>
+        <div class="flex items-center justify-between text-xs text-bf-muted pt-3 border-t border-bf-border">
+          <span>Arah dependensi selalu mengarah ke dalam menuju <strong class="text-bf-ink">BiteFlow.Domain</strong>.</span>
+          <span class="font-bold text-bf-muted">05 / 07</span>
         </div>
       </section>
 
@@ -891,180 +814,174 @@
            SLIDE ISI 5 (6 / 7): APLIKASI JADI — STAFFWEB & OWNERWEB
       ==================================================================== -->
       <section
-        class="slide bg-bf-bg flex flex-col justify-between p-12"
+        class="slide bg-white flex flex-col justify-between p-14"
         data-title="5. Dua aplikasi web sesuai peran"
-        data-notes="Dari satu backend BiteFlow.API, kita menyajikan dua aplikasi web terpisah agar setiap peran bekerja nyaman. Karyawan di gerobak memakai StaffWeb di HP — tampilannya fokus pada input cepat porsi/custom + chip 5 bumbu, layar antrean satu sentuhan, dan update stok harian. Owner (Aa Arul) memakai OwnerWeb untuk memantau omzet harian, estimasi sisa porsi, laporan penjualan hingga 31 hari, dan riwayat keluar-masuk adonan tanpa mengganggu kasir. Keduanya memakai Razor Pages + Precompiled Tailwind CSS dan tayang otomatis di Vercel lewat sync-vercel.ps1."
+        data-notes="Dari satu backend BiteFlow.API, kita menyajikan dua aplikasi web terpisah agar setiap peran bekerja nyaman. Karyawan di gerobak memakai StaffWeb di HP — tampilannya fokus pada input cepat porsi/custom + chip 5 bumbu, layar antrean satu sentuhan, dan update stok harian. Owner (Aa Arul) memakai OwnerWeb untuk memantau omzet harian, estimasi sisa porsi, laporan penjualan hingga 31 hari, dan riwayat keluar-masuk adonan tanpa mengganggu kasir. Keduanya memakai Razor Pages + Tailwind CSS dan tayang otomatis di Vercel lewat sync-vercel.ps1."
       >
         <div class="flex items-start justify-between">
           <div>
-            <div class="text-xs font-extrabold uppercase tracking-wider text-bf-primary mb-1.5">05 • Aplikasi Jadi</div>
-            <h2 class="text-[34px] font-extrabold text-bf-ink tracking-tight leading-tight">
+            <div class="text-xs font-bold uppercase tracking-[0.14em] text-bf-primary mb-2">05 • Aplikasi Jadi</div>
+            <h2 class="text-[35px] font-extrabold text-bf-ink tracking-[-0.02em] leading-tight">
               Satu API melayani dua aplikasi web sesuai peran pengguna.
             </h2>
           </div>
           <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
         </div>
 
-        <div class="grid grid-cols-12 gap-7 my-auto items-stretch">
-          <!-- Left: Mobile Phone Mockup (StaffWeb) -->
-          <div class="col-span-6 bg-white rounded-3xl border-[3px] border-bf-ink overflow-hidden flex flex-col justify-between">
-            <div class="bg-bf-primary text-white px-6 py-4 flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
-                  <svg class="w-8 h-8" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
+        <div class="grid grid-cols-2 gap-8 my-auto items-stretch">
+          <!-- StaffWeb Clean Card -->
+          <div class="bg-bf-bg rounded-2xl border border-bf-border overflow-hidden flex flex-col justify-between">
+            <div class="bg-bf-primary text-white px-7 py-5 flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center">
+                  <svg class="w-9 h-9" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
                 </div>
                 <div>
-                  <div class="text-base font-extrabold leading-tight">StaffWeb • Layar HP</div>
-                  <div class="text-xs text-sky-100">Untuk Kasir &amp; Koki</div>
+                  <div class="text-lg font-extrabold leading-tight">StaffWeb</div>
+                  <div class="text-xs text-sky-100">Layar HP • Kasir &amp; Koki</div>
                 </div>
               </div>
-              <span class="px-2.5 py-1 rounded-md bg-[#1d7bd0] font-mono text-[11px] font-bold">Mobile</span>
+              <span class="px-3 py-1 rounded-full bg-[#1d7bd0] text-xs font-bold">Mobile</span>
             </div>
 
-            <div class="p-6 space-y-3 my-auto text-[15px] text-bf-ink font-medium">
-              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-bf-primarySoft border border-bf-primaryBorder">
-                <span class="w-2.5 h-2.5 rounded-full bg-bf-primary shrink-0"></span>
+            <ul class="p-7 space-y-4 my-auto text-[16px] text-bf-ink font-medium">
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-bf-primary mt-2.5 shrink-0"></span>
                 <span>Mencatat porsi standar, harga bebas, dan lima bumbu.</span>
-              </div>
-              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-bf-primarySoft border border-bf-primaryBorder">
-                <span class="w-2.5 h-2.5 rounded-full bg-bf-primary shrink-0"></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-bf-primary mt-2.5 shrink-0"></span>
                 <span>Menggeser status antrean cukup dengan satu sentuhan.</span>
-              </div>
-              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-bf-primarySoft border border-bf-primaryBorder">
-                <span class="w-2.5 h-2.5 rounded-full bg-bf-primary shrink-0"></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-bf-primary mt-2.5 shrink-0"></span>
                 <span>Menginput stok awal harian dan koreksi fisik adonan.</span>
-              </div>
-            </div>
+              </li>
+            </ul>
 
-            <div class="px-6 py-3 bg-bf-bg border-t border-bf-border font-mono text-xs font-bold text-bf-primaryDark">
-              https://biteflow-staff.vercel.app
+            <div class="px-7 py-3.5 bg-white border-t border-bf-border text-xs font-bold text-bf-primaryDark">
+              biteflow-staff.vercel.app
             </div>
           </div>
 
-          <!-- Right: Browser Window Mockup (OwnerWeb) -->
-          <div class="col-span-6 bg-white rounded-3xl border-[3px] border-bf-ink overflow-hidden flex flex-col justify-between">
-            <div class="bg-bf-gold text-bf-ink px-6 py-4 flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
-                  <svg class="w-8 h-8" viewBox="0 0 64 64"><use href="#mascot-cup"/></svg>
+          <!-- OwnerWeb Clean Card -->
+          <div class="bg-bf-bg rounded-2xl border border-bf-border overflow-hidden flex flex-col justify-between">
+            <div class="bg-bf-gold text-bf-ink px-7 py-5 flex items-center justify-between">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center">
+                  <svg class="w-9 h-9" viewBox="0 0 64 64"><use href="#mascot-cup"/></svg>
                 </div>
                 <div>
-                  <div class="text-base font-extrabold leading-tight">OwnerWeb • Dashboard</div>
-                  <div class="text-xs text-amber-950 font-semibold">Untuk Pemilik (Aa Arul)</div>
+                  <div class="text-lg font-extrabold leading-tight">OwnerWeb</div>
+                  <div class="text-xs text-amber-950 font-semibold">Dashboard • Pemilik (Aa Arul)</div>
                 </div>
               </div>
-              <span class="px-2.5 py-1 rounded-md bg-white text-bf-goldDark font-mono text-[11px] font-bold">Desktop</span>
+              <span class="px-3 py-1 rounded-full bg-white text-bf-goldDark text-xs font-bold">Desktop</span>
             </div>
 
-            <div class="p-6 space-y-3 my-auto text-[15px] text-bf-ink font-medium">
-              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-bf-goldSoft border border-bf-goldBorder">
-                <span class="w-2.5 h-2.5 rounded-full bg-bf-gold shrink-0"></span>
+            <ul class="p-7 space-y-4 my-auto text-[16px] text-bf-ink font-medium">
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-bf-gold mt-2.5 shrink-0"></span>
                 <span>Memantau omzet harian, status antrean, dan sisa porsi.</span>
-              </div>
-              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-bf-goldSoft border border-bf-goldBorder">
-                <span class="w-2.5 h-2.5 rounded-full bg-bf-gold shrink-0"></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-bf-gold mt-2.5 shrink-0"></span>
                 <span>Menarik laporan penjualan rentang hingga 31 hari.</span>
-              </div>
-              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-bf-goldSoft border border-bf-goldBorder">
-                <span class="w-2.5 h-2.5 rounded-full bg-bf-gold shrink-0"></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-bf-gold mt-2.5 shrink-0"></span>
                 <span>Memeriksa catatan keluar-masuk adonan secara transparan.</span>
-              </div>
-            </div>
+              </li>
+            </ul>
 
-            <div class="px-6 py-3 bg-bf-bg border-t border-bf-border font-mono text-xs font-bold text-bf-goldDark">
-              https://biteflow-owner.vercel.app
+            <div class="px-7 py-3.5 bg-white border-t border-bf-border text-xs font-bold text-bf-goldDark">
+              biteflow-owner.vercel.app
             </div>
           </div>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-bf-secondary pt-2">
-          <span>Razor Pages • Precompiled Tailwind CSS • Atomic JS • <code class="font-mono font-bold text-bf-ink">sync-vercel.ps1</code></span>
-          <span class="font-mono font-bold text-bf-ink">06 / 07</span>
+        <div class="flex items-center justify-between text-xs text-bf-muted pt-3 border-t border-bf-border">
+          <span>Razor Pages • Precompiled Tailwind CSS • Atomic JS • sync-vercel.ps1</span>
+          <span class="font-bold text-bf-muted">06 / 07</span>
         </div>
       </section>
 
       <!-- ===================================================================
-           PENUTUP (SLIDE 7 / 7): LIVE DEMO + 3 SCANNABLE VECTOR QR CODES & LINKS
+           PENUTUP (SLIDE 7 / 7): CLEAN QR DEMO GALLERY (NO MASCOT CLUTTER)
       ==================================================================== -->
       <section
         class="slide bg-white flex flex-col justify-between"
         data-title="Penutup — Demo Live & QR Code"
         data-notes="Sebagai penutup, silakan pindai QR code di layar dengan kamera HP masing-masing untuk langsung mencoba BiteFlow! StaffWeb (biru) memakai akun karyawan/karyawan123 untuk mencoba catat pesanan dan antrean. OwnerWeb (emas) memakai akun owner/owner123 untuk melihat omzet dan laporan secara real-time. Untuk melihat dokumentasi REST API dan Swagger .NET 10, pindai QR ketiga di kanan. Terima kasih, mari kita lanjut ke demo langsung dan tanya jawab!"
       >
-        <div class="flex-1 flex flex-col justify-between px-12 pt-10 pb-6">
-          <!-- Top Brand Header -->
+        <div class="flex-1 flex flex-col justify-between px-14 pt-12 pb-8">
+          <!-- Clean Top Bar -->
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <svg class="w-11 h-11" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
-              <div>
-                <div class="text-2xl font-extrabold tracking-tight leading-none">
-                  <span class="text-bf-ink">Bite</span><span class="text-bf-primary">Flow</span>
-                </div>
-                <div class="text-xs font-extrabold uppercase tracking-widest text-bf-success mt-0.5">● Live Production</div>
+              <svg class="w-10 h-10" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
+              <div class="text-2xl font-extrabold tracking-tight leading-none">
+                <span class="text-bf-ink">Bite</span><span class="text-bf-primary">Flow</span>
               </div>
             </div>
-
-            <div class="flex items-end gap-2 bg-bf-bg border border-bf-border rounded-2xl px-4 py-1.5">
-              <svg class="w-10 h-10" viewBox="0 0 64 64"><use href="#mascot-happy"/></svg>
-              <svg class="w-11 h-11" viewBox="0 0 64 64"><use href="#mascot-cup"/></svg>
-              <svg class="w-10 h-10" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
-              <svg class="w-10 h-10" viewBox="0 0 64 64"><use href="#mascot-cooking"/></svg>
-            </div>
+            <span class="inline-flex items-center gap-2 text-xs font-bold text-bf-success bg-bf-successSoft px-3.5 py-1.5 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-bf-success"></span>
+              Live Production
+            </span>
           </div>
 
-          <!-- Center Title + 3 Live QR Demo Cards -->
+          <!-- Center Title + 3 Clean QR Cards -->
           <div class="my-auto">
-            <h2 class="text-[36px] font-extrabold text-bf-ink tracking-tight leading-tight mb-6">
+            <h2 class="text-[36px] font-extrabold text-bf-ink tracking-[-0.02em] leading-tight mb-7">
               BiteFlow sudah aktif online — pindai QR untuk mencoba langsung.
             </h2>
 
-            <div class="grid grid-cols-3 gap-6">
-              <!-- QR Card 1: StaffWeb -->
-              <div class="rounded-2xl bg-bf-primarySoft border-2 border-bf-primary p-5 flex flex-col items-center text-center">
-                <span class="px-3 py-1 rounded-md bg-bf-primary text-white text-[11px] font-extrabold uppercase tracking-wider mb-3">
+            <div class="grid grid-cols-3 gap-7">
+              <!-- QR 1: StaffWeb -->
+              <div class="rounded-2xl bg-bf-bg border border-bf-border p-6 flex flex-col items-center text-center">
+                <span class="px-3 py-1 rounded-full bg-bf-primary text-white text-xs font-bold mb-4">
                   Web Karyawan • StaffWeb
                 </span>
-                <div class="bg-white p-2 rounded-xl border-2 border-bf-primaryBorder mb-3">
+                <div class="bg-white p-2 rounded-xl border border-bf-border mb-4">
                   <svg class="w-40 h-40 block" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR Code StaffWeb">
                     <rect width="37" height="37" fill="#ffffff"/>
                     <path fill="#0f172a" d="M4,4h7v1h-7zM13,4h4v1h-4zM19,4h5v1h-5zM26,4h7v1h-7zM4,5h1v1h-1zM10,5h1v1h-1zM13,5h1v1h-1zM16,5h1v1h-1zM21,5h1v1h-1zM26,5h1v1h-1zM32,5h1v1h-1zM4,6h1v1h-1zM6,6h3v1h-3zM10,6h1v1h-1zM12,6h1v1h-1zM15,6h2v1h-2zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h3v1h-3zM26,6h1v1h-1zM28,6h3v1h-3zM32,6h1v1h-1zM4,7h1v1h-1zM6,7h3v1h-3zM10,7h1v1h-1zM12,7h2v1h-2zM20,7h2v1h-2zM26,7h1v1h-1zM28,7h3v1h-3zM32,7h1v1h-1zM4,8h1v1h-1zM6,8h3v1h-3zM10,8h1v1h-1zM12,8h3v1h-3zM17,8h3v1h-3zM23,8h2v1h-2zM26,8h1v1h-1zM28,8h3v1h-3zM32,8h1v1h-1zM4,9h1v1h-1zM10,9h1v1h-1zM12,9h2v1h-2zM16,9h6v1h-6zM26,9h1v1h-1zM32,9h1v1h-1zM4,10h7v1h-7zM12,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM26,10h7v1h-7zM12,11h3v1h-3zM17,11h1v1h-1zM19,11h1v1h-1zM22,11h3v1h-3zM4,12h1v1h-1zM6,12h5v1h-5zM13,12h2v1h-2zM16,12h1v1h-1zM18,12h2v1h-2zM21,12h1v1h-1zM26,12h5v1h-5zM4,13h2v1h-2zM7,13h1v1h-1zM11,13h1v1h-1zM15,13h1v1h-1zM19,13h2v1h-2zM22,13h7v1h-7zM32,13h1v1h-1zM6,14h1v1h-1zM8,14h1v1h-1zM10,14h1v1h-1zM14,14h3v1h-3zM24,14h1v1h-1zM27,14h2v1h-2zM4,15h1v1h-1zM6,15h1v1h-1zM12,15h3v1h-3zM18,15h1v1h-1zM20,15h1v1h-1zM25,15h5v1h-5zM31,15h1v1h-1zM4,16h2v1h-2zM10,16h2v1h-2zM21,16h1v1h-1zM29,16h2v1h-2zM4,17h1v1h-1zM6,17h1v1h-1zM8,17h2v1h-2zM12,17h3v1h-3zM17,17h3v1h-3zM23,17h6v1h-6zM32,17h1v1h-1zM5,18h1v1h-1zM9,18h2v1h-2zM12,18h1v1h-1zM15,18h1v1h-1zM17,18h3v1h-3zM21,18h2v1h-2zM26,18h1v1h-1zM28,18h3v1h-3zM4,19h1v1h-1zM9,19h1v1h-1zM12,19h3v1h-3zM17,19h1v1h-1zM19,19h1v1h-1zM22,19h1v1h-1zM24,19h2v1h-2zM27,19h2v1h-2zM31,19h1v1h-1zM6,20h3v1h-3zM10,20h3v1h-3zM14,20h3v1h-3zM18,20h4v1h-4zM24,20h1v1h-1zM27,20h1v1h-1zM29,20h2v1h-2zM4,21h2v1h-2zM7,21h2v1h-2zM11,21h5v1h-5zM20,21h1v1h-1zM22,21h7v1h-7zM30,21h1v1h-1zM32,21h1v1h-1zM4,22h1v1h-1zM10,22h1v1h-1zM13,22h2v1h-2zM16,22h1v1h-1zM19,22h1v1h-1zM21,22h2v1h-2zM24,22h1v1h-1zM26,22h3v1h-3zM30,22h1v1h-1zM4,23h1v1h-1zM7,23h2v1h-2zM12,23h3v1h-3zM16,23h1v1h-1zM18,23h2v1h-2zM23,23h1v1h-1zM26,23h1v1h-1zM31,23h1v1h-1zM4,24h1v1h-1zM7,24h2v1h-2zM10,24h1v1h-1zM12,24h1v1h-1zM15,24h1v1h-1zM19,24h3v1h-3zM24,24h5v1h-5zM30,24h3v1h-3zM12,25h1v1h-1zM14,25h1v1h-1zM17,25h2v1h-2zM20,25h1v1h-1zM22,25h3v1h-3zM28,25h5v1h-5zM4,26h7v1h-7zM13,26h1v1h-1zM15,26h6v1h-6zM23,26h2v1h-2zM26,26h1v1h-1zM28,26h3v1h-3zM4,27h1v1h-1zM10,27h1v1h-1zM12,27h3v1h-3zM17,27h1v1h-1zM19,27h1v1h-1zM23,27h2v1h-2zM28,27h1v1h-1zM4,28h1v1h-1zM6,28h3v1h-3zM10,28h1v1h-1zM12,28h3v1h-3zM16,28h1v1h-1zM18,28h2v1h-2zM21,28h1v1h-1zM24,28h5v1h-5zM30,28h2v1h-2zM4,29h1v1h-1zM6,29h3v1h-3zM10,29h1v1h-1zM12,29h2v1h-2zM16,29h1v1h-1zM20,29h4v1h-4zM29,29h4v1h-4zM4,30h1v1h-1zM6,30h3v1h-3zM10,30h1v1h-1zM12,30h1v1h-1zM16,30h1v1h-1zM19,30h1v1h-1zM23,30h2v1h-2zM26,30h6v1h-6zM4,31h1v1h-1zM10,31h1v1h-1zM15,31h1v1h-1zM20,31h1v1h-1zM22,31h1v1h-1zM24,31h1v1h-1zM29,31h1v1h-1zM31,31h1v1h-1zM4,32h7v1h-7zM12,32h1v1h-1zM14,32h2v1h-2zM17,32h2v1h-2zM21,32h2v1h-2zM26,32h1v1h-1zM28,32h1v1h-1zM30,32h1v1h-1z"/>
                   </svg>
                 </div>
-                <a href="https://biteflow-staff.vercel.app" target="_blank" rel="noopener" class="font-mono text-xs font-extrabold text-bf-primaryDark underline underline-offset-2 mb-1.5">
+                <a href="https://biteflow-staff.vercel.app" target="_blank" rel="noopener" class="text-xs font-bold text-bf-primaryDark underline underline-offset-2 mb-1">
                   https://biteflow-staff.vercel.app
                 </a>
-                <div class="text-xs text-bf-secondary">Login: <code class="font-mono font-bold text-bf-ink">karyawan / karyawan123</code></div>
+                <div class="text-xs text-bf-secondary">Login: <strong class="text-bf-ink">karyawan / karyawan123</strong></div>
               </div>
 
-              <!-- QR Card 2: OwnerWeb -->
-              <div class="rounded-2xl bg-bf-goldSoft border-2 border-bf-gold p-5 flex flex-col items-center text-center">
-                <span class="px-3 py-1 rounded-md bg-bf-gold text-bf-ink text-[11px] font-extrabold uppercase tracking-wider mb-3">
+              <!-- QR 2: OwnerWeb -->
+              <div class="rounded-2xl bg-bf-bg border border-bf-border p-6 flex flex-col items-center text-center">
+                <span class="px-3 py-1 rounded-full bg-bf-gold text-bf-ink text-xs font-bold mb-4">
                   Web Owner • OwnerWeb
                 </span>
-                <div class="bg-white p-2 rounded-xl border-2 border-bf-goldBorder mb-3">
+                <div class="bg-white p-2 rounded-xl border border-bf-border mb-4">
                   <svg class="w-40 h-40 block" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR Code OwnerWeb">
                     <rect width="37" height="37" fill="#ffffff"/>
                     <path fill="#0f172a" d="M4,4h7v1h-7zM13,4h1v1h-1zM19,4h5v1h-5zM26,4h7v1h-7zM4,5h1v1h-1zM10,5h1v1h-1zM14,5h3v1h-3zM21,5h1v1h-1zM26,5h1v1h-1zM32,5h1v1h-1zM4,6h1v1h-1zM6,6h3v1h-3zM10,6h1v1h-1zM12,6h3v1h-3zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h2v1h-2zM26,6h1v1h-1zM28,6h3v1h-3zM32,6h1v1h-1zM4,7h1v1h-1zM6,7h3v1h-3zM10,7h1v1h-1zM12,7h1v1h-1zM20,7h2v1h-2zM24,7h1v1h-1zM26,7h1v1h-1zM28,7h3v1h-3zM32,7h1v1h-1zM4,8h1v1h-1zM6,8h3v1h-3zM10,8h1v1h-1zM12,8h3v1h-3zM17,8h3v1h-3zM23,8h2v1h-2zM26,8h1v1h-1zM28,8h3v1h-3zM32,8h1v1h-1zM4,9h1v1h-1zM10,9h1v1h-1zM12,9h1v1h-1zM16,9h6v1h-6zM24,9h1v1h-1zM26,9h1v1h-1zM32,9h1v1h-1zM4,10h7v1h-7zM12,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM26,10h7v1h-7zM12,11h4v1h-4zM17,11h1v1h-1zM19,11h1v1h-1zM22,11h1v1h-1zM24,11h1v1h-1zM4,12h1v1h-1zM6,12h5v1h-5zM13,12h4v1h-4zM18,12h2v1h-2zM21,12h1v1h-1zM26,12h5v1h-5zM8,13h1v1h-1zM11,13h1v1h-1zM14,13h1v1h-1zM19,13h2v1h-2zM22,13h7v1h-7zM32,13h1v1h-1zM5,14h2v1h-2zM8,14h1v1h-1zM10,14h1v1h-1zM14,14h3v1h-3zM27,14h2v1h-2zM4,15h1v1h-1zM6,15h4v1h-4zM11,15h3v1h-3zM15,15h1v1h-1zM18,15h1v1h-1zM20,15h1v1h-1zM23,15h7v1h-7zM31,15h1v1h-1zM6,16h2v1h-2zM9,16h3v1h-3zM13,16h3v1h-3zM21,16h1v1h-1zM23,16h1v1h-1zM29,16h2v1h-2zM4,17h1v1h-1zM6,17h3v1h-3zM11,17h1v1h-1zM15,17h1v1h-1zM17,17h3v1h-3zM23,17h6v1h-6zM32,17h1v1h-1zM5,18h1v1h-1zM10,18h1v1h-1zM13,18h3v1h-3zM17,18h3v1h-3zM21,18h2v1h-2zM24,18h1v1h-1zM26,18h1v1h-1zM28,18h3v1h-3zM4,19h2v1h-2zM8,19h1v1h-1zM11,19h1v1h-1zM13,19h3v1h-3zM17,19h1v1h-1zM19,19h1v1h-1zM22,19h4v1h-4zM27,19h2v1h-2zM31,19h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM12,20h2v1h-2zM15,20h2v1h-2zM18,20h4v1h-4zM24,20h1v1h-1zM27,20h1v1h-1zM29,20h2v1h-2zM4,21h3v1h-3zM12,21h2v1h-2zM15,21h1v1h-1zM20,21h1v1h-1zM22,21h7v1h-7zM30,21h1v1h-1zM32,21h1v1h-1zM4,22h1v1h-1zM6,22h2v1h-2zM9,22h2v1h-2zM12,22h3v1h-3zM16,22h1v1h-1zM19,22h1v1h-1zM21,22h2v1h-2zM24,22h1v1h-1zM26,22h3v1h-3zM30,22h1v1h-1zM4,23h1v1h-1zM7,23h1v1h-1zM11,23h3v1h-3zM15,23h1v1h-1zM18,23h2v1h-2zM23,23h2v1h-2zM26,23h1v1h-1zM31,23h1v1h-1zM4,24h1v1h-1zM8,24h3v1h-3zM16,24h1v1h-1zM19,24h3v1h-3zM23,24h6v1h-6zM30,24h3v1h-3zM12,25h1v1h-1zM14,25h2v1h-2zM17,25h2v1h-2zM20,25h1v1h-1zM22,25h1v1h-1zM24,25h1v1h-1zM28,25h5v1h-5zM4,26h7v1h-7zM14,26h7v1h-7zM23,26h2v1h-2zM26,26h1v1h-1zM28,26h3v1h-3zM4,27h1v1h-1zM10,27h1v1h-1zM12,27h2v1h-2zM16,27h2v1h-2zM19,27h1v1h-1zM23,27h2v1h-2zM28,27h1v1h-1zM4,28h1v1h-1zM6,28h3v1h-3zM10,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM18,28h2v1h-2zM21,28h1v1h-1zM24,28h5v1h-5zM30,28h2v1h-2zM4,29h1v1h-1zM6,29h3v1h-3zM10,29h1v1h-1zM12,29h1v1h-1zM14,29h3v1h-3zM20,29h4v1h-4zM29,29h4v1h-4zM4,30h1v1h-1zM6,30h3v1h-3zM10,30h1v1h-1zM12,30h1v1h-1zM17,30h3v1h-3zM23,30h2v1h-2zM26,30h6v1h-6zM4,31h1v1h-1zM10,31h1v1h-1zM15,31h1v1h-1zM20,31h1v1h-1zM22,31h1v1h-1zM24,31h1v1h-1zM29,31h1v1h-1zM31,31h1v1h-1zM4,32h7v1h-7zM12,32h2v1h-2zM15,32h3v1h-3zM21,32h2v1h-2zM26,32h1v1h-1zM28,32h1v1h-1zM30,32h1v1h-1z"/>
                   </svg>
                 </div>
-                <a href="https://biteflow-owner.vercel.app" target="_blank" rel="noopener" class="font-mono text-xs font-extrabold text-bf-goldDark underline underline-offset-2 mb-1.5">
+                <a href="https://biteflow-owner.vercel.app" target="_blank" rel="noopener" class="text-xs font-bold text-bf-goldDark underline underline-offset-2 mb-1">
                   https://biteflow-owner.vercel.app
                 </a>
-                <div class="text-xs text-bf-secondary">Login: <code class="font-mono font-bold text-bf-ink">owner / owner123</code></div>
+                <div class="text-xs text-bf-secondary">Login: <strong class="text-bf-ink">owner / owner123</strong></div>
               </div>
 
-              <!-- QR Card 3: REST API Swagger -->
-              <div class="rounded-2xl bg-bf-bg border-2 border-bf-ink p-5 flex flex-col items-center text-center">
-                <span class="px-3 py-1 rounded-md bg-bf-ink text-white text-[11px] font-extrabold uppercase tracking-wider mb-3">
+              <!-- QR 3: REST API Swagger -->
+              <div class="rounded-2xl bg-bf-bg border border-bf-border p-6 flex flex-col items-center text-center">
+                <span class="px-3 py-1 rounded-full bg-bf-ink text-white text-xs font-bold mb-4">
                   REST API • Swagger
                 </span>
-                <div class="bg-white p-2 rounded-xl border-2 border-bf-border mb-3">
+                <div class="bg-white p-2 rounded-xl border border-bf-border mb-4">
                   <svg class="w-40 h-40 block" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR Code API Swagger">
                     <rect width="37" height="37" fill="#ffffff"/>
                     <path fill="#0f172a" d="M4,4h7v1h-7zM12,4h3v1h-3zM19,4h6v1h-6zM26,4h7v1h-7zM4,5h1v1h-1zM10,5h1v1h-1zM12,5h1v1h-1zM14,5h1v1h-1zM16,5h1v1h-1zM18,5h2v1h-2zM22,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM32,5h1v1h-1zM4,6h1v1h-1zM6,6h3v1h-3zM10,6h1v1h-1zM13,6h3v1h-3zM17,6h3v1h-3zM24,6h1v1h-1zM26,6h1v1h-1zM28,6h3v1h-3zM32,6h1v1h-1zM4,7h1v1h-1zM6,7h3v1h-3zM10,7h1v1h-1zM12,7h1v1h-1zM16,7h1v1h-1zM20,7h2v1h-2zM23,7h1v1h-1zM26,7h1v1h-1zM28,7h3v1h-3zM32,7h1v1h-1zM4,8h1v1h-1zM6,8h3v1h-3zM10,8h1v1h-1zM14,8h4v1h-4zM21,8h1v1h-1zM23,8h2v1h-2zM26,8h1v1h-1zM28,8h3v1h-3zM32,8h1v1h-1zM4,9h1v1h-1zM10,9h1v1h-1zM13,9h2v1h-2zM18,9h1v1h-1zM22,9h2v1h-2zM26,9h1v1h-1zM32,9h1v1h-1zM4,10h7v1h-7zM12,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM26,10h7v1h-7zM12,11h1v1h-1zM16,11h3v1h-3zM21,11h2v1h-2zM24,11h1v1h-1zM4,12h1v1h-1zM6,12h2v1h-2zM9,12h3v1h-3zM13,12h3v1h-3zM17,12h2v1h-2zM20,12h5v1h-5zM26,12h1v1h-1zM29,12h1v1h-1zM31,12h2v1h-2zM8,13h2v1h-2zM15,13h2v1h-2zM19,13h2v1h-2zM23,13h6v1h-6zM32,13h1v1h-1zM4,14h1v1h-1zM10,14h3v1h-3zM14,14h2v1h-2zM18,14h2v1h-2zM21,14h2v1h-2zM25,14h4v1h-4zM30,14h2v1h-2zM4,15h1v1h-1zM6,15h4v1h-4zM12,15h1v1h-1zM14,15h2v1h-2zM17,15h3v1h-3zM26,15h2v1h-2zM29,15h1v1h-1zM32,15h1v1h-1zM4,16h5v1h-5zM10,16h2v1h-2zM15,16h1v1h-1zM21,16h2v1h-2zM24,16h1v1h-1zM29,16h2v1h-2zM5,17h2v1h-2zM8,17h1v1h-1zM12,17h1v1h-1zM17,17h1v1h-1zM23,17h1v1h-1zM26,17h1v1h-1zM31,17h2v1h-2zM6,18h2v1h-2zM9,18h2v1h-2zM12,18h2v1h-2zM15,18h1v1h-1zM18,18h1v1h-1zM20,18h6v1h-6zM27,18h1v1h-1zM29,18h4v1h-4zM5,19h1v1h-1zM8,19h2v1h-2zM13,19h2v1h-2zM17,19h1v1h-1zM26,19h3v1h-3zM31,19h1v1h-1zM5,20h1v1h-1zM7,20h1v1h-1zM9,20h3v1h-3zM15,20h2v1h-2zM20,20h1v1h-1zM22,20h1v1h-1zM24,20h2v1h-2zM27,20h2v1h-2zM31,20h1v1h-1zM6,21h3v1h-3zM11,21h3v1h-3zM17,21h1v1h-1zM19,21h1v1h-1zM22,21h1v1h-1zM24,21h2v1h-2zM27,21h1v1h-1zM30,21h2v1h-2zM4,22h1v1h-1zM6,22h1v1h-1zM9,22h4v1h-4zM14,22h2v1h-2zM19,22h4v1h-4zM24,22h1v1h-1zM28,22h3v1h-3zM7,23h1v1h-1zM9,23h1v1h-1zM11,23h2v1h-2zM14,23h3v1h-3zM20,23h4v1h-4zM25,23h2v1h-2zM30,23h1v1h-1zM5,24h6v1h-6zM13,24h1v1h-1zM17,24h1v1h-1zM20,24h3v1h-3zM24,24h7v1h-7zM12,25h2v1h-2zM16,25h3v1h-3zM20,25h1v1h-1zM24,25h1v1h-1zM28,25h5v1h-5zM4,26h7v1h-7zM12,26h2v1h-2zM15,26h1v1h-1zM17,26h1v1h-1zM20,26h1v1h-1zM22,26h3v1h-3zM26,26h1v1h-1zM28,26h2v1h-2zM31,26h1v1h-1zM4,27h1v1h-1zM10,27h1v1h-1zM12,27h5v1h-5zM19,27h1v1h-1zM22,27h1v1h-1zM24,27h1v1h-1zM28,27h1v1h-1zM31,27h2v1h-2zM4,28h1v1h-1zM6,28h3v1h-3zM10,28h1v1h-1zM16,28h1v1h-1zM18,28h2v1h-2zM21,28h1v1h-1zM24,28h5v1h-5zM30,28h2v1h-2zM4,29h1v1h-1zM6,29h3v1h-3zM10,29h1v1h-1zM12,29h10v1h-10zM24,29h1v1h-1zM28,29h1v1h-1zM30,29h1v1h-1zM32,29h1v1h-1zM4,30h1v1h-1zM6,30h3v1h-3zM10,30h1v1h-1zM12,30h2v1h-2zM16,30h2v1h-2zM27,30h1v1h-1zM29,30h2v1h-2zM32,30h1v1h-1zM4,31h1v1h-1zM10,31h1v1h-1zM14,31h1v1h-1zM20,31h1v1h-1zM24,31h1v1h-1zM26,31h4v1h-4zM31,31h1v1h-1zM4,32h7v1h-7zM12,32h2v1h-2zM15,32h2v1h-2zM18,32h1v1h-1zM22,32h3v1h-3zM26,32h3v1h-3zM31,32h1v1h-1z"/>
                   </svg>
                 </div>
-                <a href="http://biteflow.doasp.net/swagger" target="_blank" rel="noopener" class="font-mono text-xs font-extrabold text-bf-ink underline underline-offset-2 mb-1.5">
+                <a href="http://biteflow.doasp.net/swagger" target="_blank" rel="noopener" class="text-xs font-bold text-bf-ink underline underline-offset-2 mb-1">
                   http://biteflow.doasp.net/swagger
                 </a>
                 <div class="text-xs text-bf-secondary">.NET 10 • Auto-Seed 15 kg adonan</div>
@@ -1073,21 +990,21 @@
           </div>
         </div>
 
-        <!-- Solid Brand Bottom Closing Ribbon -->
-        <div class="bg-bf-primary text-white px-12 py-4 flex items-center justify-between">
-          <span class="text-base font-extrabold">Terima kasih — mari kita lanjut ke sesi demo langsung &amp; tanya jawab!</span>
-          <span class="font-mono text-sm font-bold">07 / 07</span>
+        <!-- Clean Solid Brand Footer Bar -->
+        <div class="bg-bf-primary text-white px-14 py-4 flex items-center justify-between">
+          <span class="text-base font-bold">Terima kasih — mari kita lanjut ke sesi demo langsung &amp; tanya jawab.</span>
+          <span class="text-sm font-bold">07 / 07</span>
         </div>
       </section>
 
     </div>
   </main>
 
-  <!-- Floating Speaker Notes Popover (Solid Light Card, Toggle with Notes / N) -->
-  <aside id="notes-popover" class="is-hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-50 w-[min(92vw,880px)] rounded-2xl bg-white border-2 border-bf-primary text-bf-ink shadow-xl p-4">
+  <!-- Floating Speaker Notes Popover (Toggle with Notes / N) -->
+  <aside id="notes-popover" class="is-hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-50 w-[min(92vw,860px)] rounded-2xl bg-white border border-bf-primary text-bf-ink shadow-xl p-4">
     <div class="flex items-start justify-between gap-4">
       <div class="flex items-start gap-3">
-        <span class="font-mono text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-bf-primary text-white shrink-0 mt-0.5">
+        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-bf-primary text-white shrink-0 mt-0.5">
           Speaker Notes
         </span>
         <p id="notes-text" class="text-[13.5px] leading-relaxed text-bf-ink m-0"></p>
@@ -1096,19 +1013,19 @@
     </div>
   </aside>
 
-  <!-- Solid Clean Light-Contrast Bottom Presenter HUD -->
-  <nav id="hud-controls" class="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border-2 border-bf-border text-bf-ink shadow-lg">
+  <!-- Clean Light Bottom Presenter HUD -->
+  <nav id="hud-controls" class="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-bf-border text-bf-ink shadow-md">
     <button id="btn-prev" title="Slide Sebelumnya (←)" class="w-8 h-8 rounded-full hover:bg-bf-bg flex items-center justify-center transition cursor-pointer disabled:opacity-30">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
     </button>
-    <div class="px-2 text-xs font-mono font-bold text-bf-ink select-none min-w-[60px] text-center">
+    <div class="px-2 text-xs font-bold text-bf-ink select-none min-w-[58px] text-center">
       <span id="slide-counter">01 / 07</span>
     </div>
     <button id="btn-next" title="Slide Berikutnya (→ / Space)" class="w-8 h-8 rounded-full hover:bg-bf-bg flex items-center justify-center transition cursor-pointer disabled:opacity-30">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
     </button>
     <div class="w-px h-5 bg-bf-border mx-1"></div>
-    <span id="slide-label" class="hidden sm:inline-block text-xs font-semibold text-bf-secondary max-w-[210px] truncate px-1">Cover — BiteFlow</span>
+    <span id="slide-label" class="hidden sm:inline-block text-xs font-medium text-bf-secondary max-w-[210px] truncate px-1">Cover — BiteFlow</span>
     <div class="w-px h-5 bg-bf-border mx-1"></div>
     <button id="btn-notes" title="Buka/Tutup Speaker Notes (N)" class="px-2.5 py-1 rounded-full hover:bg-bf-primarySoft text-xs font-bold text-bf-primaryDark cursor-pointer">Notes</button>
     <button id="btn-grid" title="Lihat Semua Slide (G)" class="px-2.5 py-1 rounded-full hover:bg-bf-bg text-xs font-semibold text-bf-secondary cursor-pointer">Grid</button>
@@ -1117,8 +1034,8 @@
   </nav>
 
   <!-- Overview Grid -->
-  <div id="overview-modal" class="fixed inset-0 z-[60] bg-slate-900/50 hidden items-center justify-center p-8">
-    <div class="w-full max-w-4xl max-h-[85vh] bg-white border-2 border-bf-border rounded-2xl p-6 flex flex-col shadow-2xl">
+  <div id="overview-modal" class="fixed inset-0 z-[60] bg-slate-900/45 hidden items-center justify-center p-8">
+    <div class="w-full max-w-4xl max-h-[85vh] bg-white border border-bf-border rounded-2xl p-6 flex flex-col shadow-xl">
       <div class="flex items-center justify-between pb-4 border-b border-bf-border">
         <div class="flex items-center gap-2.5">
           <svg class="w-7 h-7" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
@@ -1177,13 +1094,13 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = [
-            'text-left p-3.5 rounded-xl border-2 transition cursor-pointer',
+            'text-left p-3.5 rounded-xl border transition cursor-pointer',
             i === current
               ? 'bg-bf-primarySoft border-bf-primary text-bf-ink'
               : 'bg-bf-bg border-bf-border text-bf-secondary hover:border-bf-primaryBorder hover:text-bf-ink'
           ].join(' ');
           btn.innerHTML = `
-            <div class="font-mono text-[11px] font-extrabold ${i === current ? 'text-bf-primaryDark' : 'text-bf-muted'} mb-1">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+            <div class="text-[11px] font-bold ${i === current ? 'text-bf-primaryDark' : 'text-bf-muted'} mb-1">SLIDE ${String(i + 1).padStart(2, '0')}</div>
             <div class="text-xs font-bold leading-snug">${title}</div>
           `;
           btn.addEventListener('click', () => { goTo(i); toggleGrid(false); });
