@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BiteFlow — Dari alur usaha ke model DDD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; font-family: 'DM Sans', system-ui, sans-serif; background: #101827; color: #f8fafc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow: hidden; }
+    button { font: inherit; cursor: pointer; }
+    #viewport { position: fixed; inset: 0 0 56px; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at 15% 15%, #173c60 0, transparent 36%), radial-gradient(circle at 90% 80%, #503e22 0, transparent 32%), #101827; }
+    body.notes-open #viewport { bottom: 288px; }
+    #stage { position: relative; width: 1280px; height: 720px; flex: none; transform-origin: center; border-radius: 22px; overflow: hidden; box-shadow: 0 28px 90px #030712aa; }
+    .slide { position: absolute; inset: 0; padding: 68px 76px 54px; display: none; flex-direction: column; background: #f7f9fc; color: #12233a; }
+    .slide.active { display: flex; }
+    .slide.dark { color: white; background: radial-gradient(circle at 80% 18%, #235a86 0, transparent 37%), radial-gradient(circle at 15% 90%, #7e5822 0, transparent 36%), #11243b; }
+    .eyebrow { margin: 0 0 20px; color: #1775b5; font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: .13em; }
+    .dark .eyebrow { color: #93d7ff; }
+    h1, h2 { margin: 0; max-width: 1080px; font-weight: 800; letter-spacing: -.045em; line-height: 1.12; }
+    h1 { font-size: 68px; }
+    h2 { font-size: 52px; }
+    .accent { color: #187dc0; }
+    .dark .accent { color: #72d1ff; }
+    .content { flex: 1; display: flex; align-items: center; justify-content: center; padding: 25px 0 10px; }
+    .cards { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card { min-height: 235px; padding: 30px; border: 1px solid #d9e5ef; border-radius: 24px; background: white; box-shadow: 0 12px 30px #12324a0b; display: flex; flex-direction: column; justify-content: space-between; }
+    .dark .card { background: #ffffff13; border-color: #ffffff28; box-shadow: none; }
+    .num { font: 700 18px 'JetBrains Mono', monospace; color: #1884c5; }
+    .dark .num { color: #8bd7ff; }
+    .card strong { font-size: 29px; line-height: 1.23; letter-spacing: -.035em; }
+    .card code, .chip code { font: 700 .84em 'JetBrains Mono', monospace; }
+    .diagram { width: 100%; display: flex; align-items: stretch; justify-content: center; gap: 14px; }
+    .node { flex: 1; min-height: 195px; max-width: 330px; display: grid; place-items: center; text-align: center; padding: 30px; background: white; border: 2px solid #bad8ea; border-radius: 26px; font-size: 28px; font-weight: 800; line-height: 1.25; }
+    .node.gold { border-color: #edbd67; background: #fff8eb; }
+    .node.green { border-color: #86cbb4; background: #effbf6; }
+    .arrow { display: grid; place-items: center; color: #2685ba; font-size: 46px; font-weight: 800; }
+    .flow-wrap { width: 100%; }
+    .branch { margin-top: 25px; text-align: center; color: #9d4a4f; font-size: 24px; font-weight: 700; }
+    .big-message { max-width: 1050px; font-size: 35px; line-height: 1.34; font-weight: 700; letter-spacing: -.03em; }
+    .note-hint { margin-top: auto; padding-top: 18px; border-top: 1px solid #dce6ef; color: #64748b; font-size: 17px; }
+    .dark .note-hint { border-color: #ffffff36; color: #cbd5e1; }
+    .speaker-notes { display: none; }
+    #controls { position: fixed; inset: auto 0 0; height: 56px; display: flex; align-items: center; justify-content: center; gap: 12px; background: #0b1523; border-top: 1px solid #ffffff20; }
+    #controls button { border: 1px solid #ffffff2a; border-radius: 10px; color: white; background: #ffffff12; padding: 7px 13px; }
+    #controls button:hover, #controls button:focus-visible { background: #2473a6; }
+    #controls button:disabled { opacity: .35; cursor: default; }
+    #counter { min-width: 75px; text-align: center; font: 700 13px 'JetBrains Mono', monospace; }
+    #notes-panel { display: none; position: fixed; left: 0; right: 0; bottom: 56px; height: 232px; padding: 20px max(28px, calc((100vw - 1050px)/2)); overflow-y: auto; background: #f7f9fc; color: #24364b; border-top: 4px solid #278bca; box-shadow: 0 -12px 35px #0005; }
+    body.notes-open #notes-panel { display: block; }
+    #notes-panel h3 { margin: 0 0 9px; font-size: 17px; color: #1875b1; }
+    #notes-panel p { margin: 0 0 9px; line-height: 1.5; font-size: 15px; }
+    #notes-panel ul { margin: 0; padding-left: 22px; line-height: 1.5; font-size: 15px; }
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      body { overflow: visible; background: white; }
+      #viewport { position: static; display: block; padding: 0; background: white; }
+      #stage { width: 1280px; height: auto; transform: none !important; border-radius: 0; box-shadow: none; overflow: visible; }
+      .slide, .slide.active { position: relative; display: flex; width: 1280px; height: 720px; break-after: page; page-break-after: always; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+      #controls, #notes-panel { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main id="viewport"><div id="stage">
+    <section class="slide dark active" data-title="Aturan usaha membentuk DDD BiteFlow">
+      <p class="eyebrow">BiteFlow · Cimol Aa Arul</p>
+      <h1>Aturan usaha membentuk <span class="accent">DDD BiteFlow.</span></h1>
+      <div class="content"><div class="big-message">Kita baca alur jualan, temukan aturannya, lalu tuangkan ke model aplikasi.</div></div>
+      <div class="note-hint">Dari activity diagram ke kode · Tekan N untuk Speaker Notes</div>
+      <aside class="speaker-notes"><p>Buka dengan pertanyaan: kenapa project ini punya Order, CimolStock, dan OrderDomainService? Jawabannya berasal dari cara usaha mencatat pesanan, menjaga stok, dan melayani antrean. Activity diagram membantu kita melihat proses itu, tetapi tidak otomatis menghasilkan class. Kita tetap perlu menguji tiap keputusan terhadap aturan usaha dan implementasi.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Diagram memperlihatkan keputusan usaha">
+      <p class="eyebrow">01 · Baca alur</p>
+      <h2>Diagram memperlihatkan <span class="accent">keputusan usaha.</span></h2>
+      <div class="content"><div class="flow-wrap"><div class="diagram"><div class="node">Pelanggan pilih pesanan</div><div class="arrow">→</div><div class="node gold">Kasir cek stok</div><div class="arrow">→</div><div class="node green">Koki proses antrean</div></div><div class="branch">Stok kurang? Tolak pesanan. Batal sebelum proses? Kembalikan stok.</div></div></div>
+      <div class="note-hint">Lihat pelaku, keputusan, dan akibatnya.</div>
+      <aside class="speaker-notes"><p>Activity diagram menggambarkan pelanggan memilih porsi atau harga custom dan bumbu. Kasir mencatat pesanan, mengecek adonan, menghitung total, lalu memberi nomor antrean. Koki mengambil antrean dan menyelesaikan pesanan. Cabang “stok cukup?” dan “minta batal?” paling berguna untuk menemukan aturan yang harus dijaga aplikasi. Diagram menjelaskan alur kerja; ia belum menentukan bentuk class atau batas aggregate.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Identitas dan riwayat menentukan entity">
+      <p class="eyebrow">02 · Pilih entity</p>
+      <h2>Identitas dan riwayat menentukan <span class="accent">entity.</span></h2>
+      <div class="content"><div class="cards"><div class="card"><span class="num">01</span><strong><code>Order</code> melacak satu pesanan.</strong></div><div class="card"><span class="num">02</span><strong><code>CimolStock</code> melacak adonan.</strong></div><div class="card"><span class="num">03</span><strong><code>MenuVariant</code> menyimpan porsi.</strong></div></div></div>
+      <div class="note-hint">Satu entity tetap sama meski datanya berubah.</div>
+      <aside class="speaker-notes"><p>Order menjadi entity karena setiap pesanan punya identitas, kumpulan item, nomor antrean, dan status yang berubah. Order adalah aggregate root; OrderItem berada di dalamnya karena aturan jumlah dan total pesanan dijaga Order. CimolStock juga punya identitas dan jumlah gram yang berubah; StockMovement mencatat riwayat perubahan itu. MenuVariant menyimpan pilihan porsi, harga, dan takaran. UserAccount adalah entity lain untuk akun internal. Pelanggan dan koki dalam diagram adalah pelaku proses; mereka tidak otomatis perlu menjadi entity di aplikasi.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Nilai beraturan menjadi value object">
+      <p class="eyebrow">03 · Pilih value object</p>
+      <h2>Nilai beraturan menjadi <span class="accent">value object.</span></h2>
+      <div class="content"><div class="cards"><div class="card"><span class="num">01</span><strong><code>Money</code> menjaga nilai harga.</strong></div><div class="card"><span class="num">02</span><strong><code>QueueNumber</code> menjaga urutan harian.</strong></div><div class="card"><span class="num">03</span><strong><code>FlavorMix</code> membatasi pilihan bumbu.</strong></div></div></div>
+      <div class="note-hint">Nilainya penting; identitas terpisah tidak diperlukan.</div>
+      <aside class="speaker-notes"><p>Diagram menyebut harga, nomor antrean, dan bumbu. Ketiganya memiliki aturan, tetapi kita tidak perlu melacak identitas masing-masing seperti pesanan. Money menolak nilai negatif dan menjaga mata uang. QueueNumber membentuk kode seperti A-001 berdasarkan tanggal dan urutan. FlavorMix hanya menerima Asin, Pedas, Keju, Balado, atau Bawang, dan bisa menggabungkan beberapa rasa. Aturan ini tinggal dekat dengan nilainya agar seluruh aplikasi memakainya secara konsisten.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Aksi usaha menjadi perilaku domain">
+      <p class="eyebrow">04 · Tempatkan perilaku</p>
+      <h2>Aksi usaha menjadi <span class="accent">perilaku domain.</span></h2>
+      <div class="content"><div class="cards"><div class="card"><span class="num">01</span><strong><code>Order</code> menghitung total.</strong></div><div class="card"><span class="num">02</span><strong><code>Order</code> menjaga status.</strong></div><div class="card"><span class="num">03</span><strong><code>CimolStock</code> menjaga gram.</strong></div></div></div>
+      <div class="note-hint">Aturan berada pada objek yang punya datanya.</div>
+      <aside class="speaker-notes"><p>“Catat pesanan” menjadi AddItem atau AddCustomItem di Order. Setiap item menambah subtotal dan kebutuhan adonan; Order menghitung TotalAmount dan TotalDoughGrams. “Mulai goreng” menjadi StartProcessing, “selesai” menjadi Complete, dan “batal” menjadi Cancel. CimolStock memiliki ReduceGrams, RestoreGrams, SetInitialStock, serta CorrectStock. Misalnya, ReduceGrams menolak pengurangan yang melebihi stok dan menghasilkan StockMovement. Dengan begitu, validasi tidak hanya hidup di tombol atau controller.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Satu pesanan mengubah pesanan dan stok">
+      <p class="eyebrow">05 · Koordinasi domain</p>
+      <h2>Satu pesanan mengubah <span class="accent">pesanan dan stok.</span></h2>
+      <div class="content"><div class="diagram"><div class="node"><code>Order</code></div><div class="arrow">↔</div><div class="node gold"><code>OrderDomainService</code></div><div class="arrow">↔</div><div class="node green"><code>CimolStock</code></div></div></div>
+      <div class="note-hint">Buat pesanan: cek stok, potong gram, catat pergerakan.</div>
+      <aside class="speaker-notes"><p>Saat kasir menerima pesanan, dua aggregate harus berubah bersama: Order dibuat dan adonan berkurang. OrderDomainService menyusun item, mengecek kecukupan stok, memanggil ReduceGrams, lalu menandai pesanan siap disimpan. Saat pembatalan, service memanggil Cancel, RestoreGrams, dan MarkStockRestored. Tanda terakhir mencegah stok kembali dua kali. OrderService di lapisan Application kemudian menyimpan Order, CimolStock, dan StockMovement lewat satu unit of work. Inilah alasan service tersebut muncul dari aturan lintas objek, bukan sekadar karena diagram memiliki dua kotak.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Aturan status mencegah langkah keliru">
+      <p class="eyebrow">06 · Jaga transisi</p>
+      <h2>Aturan status mencegah <span class="accent">langkah keliru.</span></h2>
+      <div class="content"><div class="flow-wrap"><div class="diagram"><div class="node">Menunggu</div><div class="arrow">→</div><div class="node gold">Diproses</div><div class="arrow">→</div><div class="node green">Selesai</div></div><div class="branch">Batal hanya saat Menunggu.</div></div></div>
+      <div class="note-hint">Status mengikuti kerja nyata di antrean.</div>
+      <aside class="speaker-notes"><p>Diagram menunjukkan koki mengambil pesanan dari antrean sebelum pesanan selesai. Karena itu Order.StartProcessing hanya menerima status Menunggu, dan Order.Complete hanya menerima Diproses. Order.Cancel juga hanya boleh saat Menunggu, yaitu sebelum proses dimulai. Jika ada permintaan Complete langsung dari Menunggu atau Cancel setelah Diproses, domain melempar DomainException. Urutan ini menjaga aturan yang sama walaupun nanti tampilan web berubah.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Lapisan aplikasi menjalankan model domain">
+      <p class="eyebrow">07 · Hubungkan ke aplikasi</p>
+      <h2>Lapisan aplikasi menjalankan <span class="accent">model domain.</span></h2>
+      <div class="content"><div class="cards"><div class="card"><span class="num">01</span><strong>Domain menjaga aturan.</strong></div><div class="card"><span class="num">02</span><strong>Application menjalankan use case.</strong></div><div class="card"><span class="num">03</span><strong>API dan database menghubungkan semuanya.</strong></div></div></div>
+      <div class="note-hint">Empat lapisan kode memberi aturan usaha jalur ke pengguna.</div>
+      <aside class="speaker-notes"><p>Project membagi kode menjadi Domain, Application, Infrastructure, dan API. Domain berisi entity, value object, aturan, serta interface repository. Application menyediakan use case seperti CreateOrderAsync dan CancelOrderAsync, mengambil data yang dibutuhkan, memanggil domain, dan menyimpan hasilnya. Infrastructure menjalankan repository lewat Entity Framework Core. API menerima permintaan dari web dan mengembalikan respons. Empat lapisan adalah cara menyusun implementasi; keputusan tentang model tetap berasal dari aturan usaha.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Tes menjaga aturan saat kode berubah">
+      <p class="eyebrow">08 · Buktikan aturan</p>
+      <h2>Tes menjaga aturan saat <span class="accent">kode berubah.</span></h2>
+      <div class="content"><div class="cards"><div class="card"><span class="num">01</span><strong>Stok kurang? Pesanan ditolak.</strong></div><div class="card"><span class="num">02</span><strong>Status lompat? Aplikasi menolak.</strong></div><div class="card"><span class="num">03</span><strong>Batal dua kali? Stok tetap aman.</strong></div></div></div>
+      <div class="note-hint">Tes memakai aturan usaha sebagai patokan.</div>
+      <aside class="speaker-notes"><p>BusinessRulesTests menguji Order tanpa item, jumlah item tidak valid, bumbu di luar pilihan, total harga, harga custom, serta kebutuhan adonan. Tes juga membuktikan stok kurang tidak berubah saat pesanan ditolak. Untuk status, tes mencoba Complete sebelum StartProcessing dan memastikan domain menolak. Untuk pembatalan, tes memastikan stok pulih sekali dan percobaan kedua gagal. Ini memberi bukti bahwa aturan tidak hanya tertulis di slide.</p></aside>
+    </section>
+
+    <section class="slide" data-title="Dua web memakai aturan yang sama">
+      <p class="eyebrow">09 · Pakai di produk</p>
+      <h2>Dua web memakai <span class="accent">aturan yang sama.</span></h2>
+      <div class="content"><div class="diagram"><div class="node">Web karyawan</div><div class="arrow">→</div><div class="node gold">API BiteFlow</div><div class="arrow">←</div><div class="node green">Web owner</div></div></div>
+      <div class="note-hint">Satu domain melayani pencatatan dan pemantauan.</div>
+      <aside class="speaker-notes"><p>StaffWeb dipakai karyawan untuk mencatat pesanan, melihat antrean, dan mengelola stok. OwnerWeb dipakai owner untuk melihat dashboard, laporan, dan persediaan. Keduanya mengakses API yang menjalankan use case pada Application dan aturan pada Domain. Dashboard owner terutama membaca serta merangkum data; ia tidak otomatis membutuhkan aggregate baru. Pembagian dua web mengikuti kebutuhan pengguna, bukan berarti kita punya dua model aturan bisnis yang terpisah.</p></aside>
+    </section>
+
+    <section class="slide dark" data-title="Mulai dari alur, lalu uji tiap keputusan">
+      <p class="eyebrow">10 · Kesimpulan</p>
+      <h2>Mulai dari alur, lalu <span class="accent">uji tiap keputusan.</span></h2>
+      <div class="content"><div class="cards"><div class="card"><span class="num">01</span><strong>Gambar proses kerja nyata.</strong></div><div class="card"><span class="num">02</span><strong>Temukan identitas, nilai, dan aturan.</strong></div><div class="card"><span class="num">03</span><strong>Cocokkan model dengan kode dan tes.</strong></div></div></div>
+      <div class="note-hint">Activity diagram memberi petunjuk; aturan usaha menentukan model.</div>
+      <aside class="speaker-notes"><p>Tutup dengan menegaskan proses penalarannya. Activity diagram membuat alur dan percabangan terlihat. Kita bertanya: benda mana yang punya identitas dan riwayat, nilai mana yang punya validasi, aksi mana yang mengubah benda itu, dan aksi mana yang menyentuh beberapa aggregate. Jawabannya kita cocokkan dengan kebutuhan nyata, lalu wujudkan sebagai domain model dan tes. Repo menunjukkan hubungan diagram, presentasi, dan kode saat ini; repo tidak membuktikan urutan historis apakah diagram dibuat sebelum implementasi.</p></aside>
+    </section>
+  </div></main>
+
+  <div id="notes-panel" aria-live="polite"><h3>Speaker Notes</h3><div id="notes-content"></div></div>
+  <nav id="controls" aria-label="Kontrol presentasi">
+    <button id="prev" type="button" aria-label="Slide sebelumnya">← Sebelumnya</button>
+    <span id="counter">01 / 11</span>
+    <button id="next" type="button" aria-label="Slide berikutnya">Berikutnya →</button>
+    <button id="notes-toggle" type="button" aria-pressed="false" title="Tampilkan Speaker Notes (N)">Speaker Notes</button>
+    <button id="print" type="button" title="Cetak slide atau simpan PDF (P)">PDF</button>
+  </nav>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const stage = document.getElementById('stage');
+      const counter = document.getElementById('counter');
+      const notesContent = document.getElementById('notes-content');
+      const notesToggle = document.getElementById('notes-toggle');
+      let current = Math.min(slides.length - 1, Math.max(0, Number(location.hash.match(/^#slide-(\d+)$/)?.[1] || 1) - 1));
+
+      function fit() {
+        const viewport = document.getElementById('viewport');
+        const scale = Math.min((viewport.clientWidth - 48) / 1280, (viewport.clientHeight - 48) / 720);
+        stage.style.transform = `scale(${Math.max(.2, scale)})`;
+      }
+      function show(index) {
+        current = Math.min(slides.length - 1, Math.max(0, index));
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+        counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        notesContent.innerHTML = slides[current].querySelector('.speaker-notes').innerHTML;
+        document.getElementById('prev').disabled = current === 0;
+        document.getElementById('next').disabled = current === slides.length - 1;
+        history.replaceState(null, '', `#slide-${current + 1}`);
+      }
+      function toggleNotes() {
+        document.body.classList.toggle('notes-open');
+        notesToggle.setAttribute('aria-pressed', String(document.body.classList.contains('notes-open')));
+        fit();
+      }
+      document.getElementById('prev').addEventListener('click', () => show(current - 1));
+      document.getElementById('next').addEventListener('click', () => show(current + 1));
+      document.getElementById('print').addEventListener('click', () => window.print());
+      notesToggle.addEventListener('click', toggleNotes);
+      window.addEventListener('resize', fit);
+      window.addEventListener('hashchange', () => {
+        const index = Number(location.hash.match(/^#slide-(\d+)$/)?.[1]);
+        if (index) show(index - 1);
+      });
+      window.addEventListener('keydown', event => {
+        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); show(current + 1); }
+        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
+        if (event.key.toLowerCase() === 'n') toggleNotes();
+        if (event.key.toLowerCase() === 'p') window.print();
+      });
+      let touchX = 0;
+      stage.addEventListener('touchstart', event => { touchX = event.changedTouches[0].screenX; }, { passive: true });
+      stage.addEventListener('touchend', event => {
+        const delta = touchX - event.changedTouches[0].screenX;
+        if (Math.abs(delta) > 50) show(current + (delta > 0 ? 1 : -1));
+      }, { passive: true });
+      show(current);
+      fit();
+    })();
+  </script>
+</body>
+</html>
