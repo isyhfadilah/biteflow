@@ -19,6 +19,7 @@
     .slide.active { display: flex; }
     .slide::before { content: ''; position: absolute; bottom: 24px; left: 76px; width: 152px; height: 40px; background: url('assets/biteflow-horizontal.svg') left center / contain no-repeat; }
     .slide:not(.cover)::after { content: ''; position: absolute; right: 32px; bottom: 15px; width: 92px; height: 92px; background: url('assets/cimol-ball.png') center / contain no-repeat; }
+    .slide.diagram-slide::after { display: none; }
     .slide.cover { background: radial-gradient(circle at 80% 46%, #e1f3ff 0, transparent 36%), radial-gradient(circle at 15% 100%, #fff0d2 0, transparent 34%), #ffffff; border-top-color: #f59e0b; }
     .slide.cover::before { display: none; }
     .eyebrow { margin: 0 0 20px; color: #17699f; font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: .13em; }
@@ -78,15 +79,24 @@
 </head>
 <body>
   <main id="viewport"><div id="stage">
-    <section class="slide dark active" data-title="Aturan usaha membentuk DDD BiteFlow">
-      <p class="eyebrow">BiteFlow · Cimol Aa Arul</p>
-      <h1>Aturan usaha membentuk <span class="accent">DDD BiteFlow.</span></h1>
-      <div class="content"><div class="big-message">Kita baca alur jualan, temukan aturannya, lalu tuangkan ke model aplikasi.</div></div>
-      <div class="note-hint">Dari activity diagram ke kode · Tekan N untuk Speaker Notes</div>
+    <section class="slide cover active" data-title="Aturan usaha membentuk DDD BiteFlow">
+      <img class="cover-logo" src="assets/biteflow-horizontal.svg" alt="BiteFlow">
+      <div class="cover-body">
+        <div class="cover-copy">
+          <p class="eyebrow">Cimol Aa Arul · Dari alur ke aplikasi</p>
+          <h1>Aturan usaha membentuk <span class="accent">DDD BiteFlow.</span></h1>
+          <div class="big-message">Kita baca alur jualan, temukan aturannya, lalu tuangkan ke model aplikasi.</div>
+        </div>
+        <div class="cover-visual" aria-hidden="true">
+          <img class="cover-cup" src="assets/cimol-cup.png" alt="">
+          <img class="cover-ball" src="assets/cimol-ball.png" alt="">
+        </div>
+      </div>
+      <div class="note-hint">Tekan N untuk membuka Speaker Notes</div>
       <aside class="speaker-notes"><p>Buka dengan pertanyaan: kenapa project ini punya Order, CimolStock, dan OrderDomainService? Jawabannya berasal dari cara usaha mencatat pesanan, menjaga stok, dan melayani antrean. Activity diagram membantu kita melihat proses itu, tetapi tidak otomatis menghasilkan class. Kita tetap perlu menguji tiap keputusan terhadap aturan usaha dan implementasi.</p></aside>
     </section>
 
-    <section class="slide" data-title="Diagram memperlihatkan keputusan usaha">
+    <section class="slide diagram-slide" data-title="Diagram memperlihatkan keputusan usaha">
       <p class="eyebrow">01 · Baca alur</p>
       <h2>Diagram memperlihatkan <span class="accent">keputusan usaha.</span></h2>
       <div class="content"><img class="activity-diagram" src="activity-diagram.svg" alt="Activity diagram Cimol Aa Arul: pelanggan memilih pesanan, kasir mencatat dan mengecek stok, lalu koki memproses antrean; cabang stok kurang menolak pesanan dan pembatalan mengembalikan stok."></div>
@@ -149,7 +159,7 @@
       <aside class="speaker-notes"><p>Karyawan memakai StaffWeb untuk mencatat pesanan, melihat antrean, dan mengelola stok. Owner memakai OwnerWeb untuk melihat dashboard, laporan, dan persediaan. Keduanya mengakses API yang menjalankan use case pada Application dan aturan pada Domain. Dashboard owner terutama membaca serta merangkum data; ia tidak otomatis membutuhkan aggregate baru. Pembagian dua web mengikuti kebutuhan pengguna, bukan berarti kita punya dua model aturan bisnis yang terpisah.</p></aside>
     </section>
 
-    <section class="slide dark" data-title="Mulai dari alur, lalu uji tiap keputusan">
+    <section class="slide" data-title="Mulai dari alur, lalu uji tiap keputusan">
       <p class="eyebrow">10 · Kesimpulan</p>
       <h2>Mulai dari alur, lalu <span class="accent">uji tiap keputusan.</span></h2>
       <div class="content"><div class="cards"><div class="card"><span class="num">01</span><strong>Gambar proses kerja nyata.</strong></div><div class="card"><span class="num">02</span><strong>Temukan identitas, nilai, dan aturan.</strong></div><div class="card"><span class="num">03</span><strong>Cocokkan model dengan kode dan tes.</strong></div></div></div>
