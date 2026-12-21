@@ -21,7 +21,7 @@ const NAV_ITEMS = [
 
 export function mountBottomNav(targetEl, activeId) {
   targetEl.innerHTML = `
-    <div class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-[396px] z-30">
+    <div class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-[388px] z-30">
       <nav class="bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-2xl p-1 grid grid-cols-3 gap-1 shadow-md shadow-slate-900/5">
         ${NAV_ITEMS.map(
           (item) => `
