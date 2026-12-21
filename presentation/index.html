@@ -212,7 +212,7 @@
       <section
         class="slide is-active bg-white grid grid-cols-12"
         data-title="Cover — BiteFlow"
-        data-notes="Selamat pagi/siang semuanya. Hari ini kita membedah BiteFlow untuk usaha Cimol Aa Arul. Dalam 5 langkah inti, kita akan melihat bagaimana aktivitas nyata Customer, Kasir, dan Koki di gerobak melahirkan arsitektur Domain-Driven Design (DDD), hingga menjadi dua aplikasi web yang aktif online."
+        data-notes="Selamat pagi/siang semuanya. Hari ini kita membedah BiteFlow untuk usaha Cimol Aa Arul. Dalam 5 langkah inti, kita akan melihat bagaimana aktivitas nyata Customer, Kasir, dan Koki di gerobak melahirkan arsitektur Domain-Driven Design (DDD), hingga menjadi dua aplikasi web siap pakai."
       >
         <!-- Left 7 cols: Crisp White -->
         <div class="col-span-7 flex flex-col justify-between p-16">
@@ -228,10 +228,10 @@
               Studi Kasus • Cimol Aa Arul
             </div>
             <h1 class="text-[50px] font-extrabold leading-[1.08] tracking-[-0.03em] text-bf-ink mb-6">
-              BiteFlow mengubah <span class="text-bf-primary">alur gerobak</span> menjadi aplikasi DDD.
+              BiteFlow menerjemahkan <span class="text-bf-primary">alur jualan cimol</span> ke arsitektur DDD.
             </h1>
             <p class="text-[19px] text-bf-secondary leading-relaxed max-w-lg font-normal">
-              Dari aktivitas Customer, Kasir, dan Koki hingga dua aplikasi web yang aktif online.
+              Dari aktivitas Customer, Kasir, dan Koki hingga dua aplikasi web siap pakai.
             </p>
           </div>
 
@@ -254,7 +254,7 @@
             </div>
             <div class="flex items-baseline gap-4 pb-4 border-b border-white/20">
               <span class="text-xs font-extrabold text-[#fde68a]">02</span>
-              <span class="text-[16px] font-semibold">Menyorot asal DDD di diagram</span>
+              <span class="text-[16px] font-semibold">Memetakan alur ke DDD</span>
             </div>
             <div class="flex items-baseline gap-4 pb-4 border-b border-white/20">
               <span class="text-xs font-extrabold text-[#fde68a]">03</span>
@@ -262,7 +262,7 @@
             </div>
             <div class="flex items-baseline gap-4 pb-4 border-b border-white/20">
               <span class="text-xs font-extrabold text-[#fde68a]">04</span>
-              <span class="text-[16px] font-semibold">Membungkus ke empat lapisan</span>
+              <span class="text-[16px] font-semibold">Menyusun empat lapisan sistem</span>
             </div>
             <div class="flex items-baseline gap-4">
               <span class="text-xs font-extrabold text-[#fde68a]">05</span>
@@ -380,16 +380,16 @@
 
             <rect x="518" y="160" width="200" height="62" rx="10" fill="#eff7ff" stroke="#2b90e8" stroke-width="1.8"/>
             <text x="618" y="182" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Potong Stok &amp; Hitung Total</text>
-            <text x="618" y="198" text-anchor="middle" fill="#1d7bd0" font-size="10.5" font-weight="700">Kasih No. Antrean A-001</text>
+            <text x="618" y="198" text-anchor="middle" fill="#1d7bd0" font-size="10.5" font-weight="700">Beri No. Antrean A-001</text>
             <text x="618" y="213" text-anchor="middle" fill="#64748b" font-size="9.5">Status: Menunggu</text>
 
             <rect x="505" y="42" width="168" height="52" rx="10" fill="#ffffff" stroke="#2b90e8" stroke-width="1.6"/>
             <text x="589" y="63" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Terima No. A-001</text>
             <text x="589" y="80" text-anchor="middle" fill="#64748b" font-size="10.5">Menunggu giliran</text>
 
-            <rect x="708" y="45" width="136" height="46" rx="9" fill="#fff1f2" stroke="#be123c" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <rect x="706" y="45" width="140" height="46" rx="9" fill="#fff1f2" stroke="#be123c" stroke-width="1.4" stroke-dasharray="4,3"/>
             <text x="776" y="65" text-anchor="middle" fill="#be123c" font-size="11" font-weight="700">Minta Batal?</text>
-            <text x="776" y="80" text-anchor="middle" fill="#881337" font-size="9.5">Asal belum goreng</text>
+            <text x="776" y="80" text-anchor="middle" fill="#881337" font-size="9.5">Sebelum Koki menggoreng</text>
 
             <rect x="706" y="253" width="148" height="46" rx="9" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
             <text x="780" y="272" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="700">Batalkan Pesanan</text>
@@ -422,7 +422,7 @@
           <div><strong class="text-bf-ink">Customer</strong> memilih porsi, menentukan bumbu, dan menunggu antrean.</div>
           <div><strong class="text-bf-ink">Kasir</strong> mengecek adonan, memotong stok, dan menerbitkan antrean.</div>
           <div class="flex items-center justify-between">
-            <span><strong class="text-bf-ink">Koki</strong> mengambil urutan depan lalu menggoreng cimol.</span>
+            <span><strong class="text-bf-ink">Koki</strong> mengambil antrean terdepan lalu menggoreng cimol.</span>
             <span class="font-bold text-bf-muted ml-3">02 / 07</span>
           </div>
         </div>
@@ -590,7 +590,7 @@
 
             <g class="map-item" data-ddd="order stock service">
               <rect x="706" y="252" width="148" height="46" rx="9" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
-              <text x="780" y="271" text-anchor="middle" fill="#be123c" font-size="11" font-weight="700">Batal &amp; Balikin Stok</text>
+              <text x="780" y="271" text-anchor="middle" fill="#be123c" font-size="11" font-weight="700">Batal &amp; Pulihkan Stok</text>
               <text x="780" y="287" text-anchor="middle" fill="#15803d" font-size="9.5" font-weight="700">+ StockMovement (+g)</text>
               <rect x="711" y="302" width="138" height="19" rx="5" fill="#0f172a"/>
               <text x="780" y="315" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">OrderDomainService</text>
@@ -647,7 +647,7 @@
       <section
         class="slide bg-white flex flex-col justify-between p-14"
         data-title="3. Isi final & aturan BiteFlow.Domain"
-        data-notes="Hasil bedah diagram tadi menjadi proyek BiteFlow.Domain — murni C# tanpa ketergantungan database. Di sebelah kanan kita lihat wujud finalnya: 4 Entity (Order+OrderItem, CimolStock+StockMovement, MenuVariant, UserAccount), 3 Value Object (Money anti minus, QueueNumber A-001, FlavorMix 5 bumbu), dan 1 OrderDomainService yang menyatukan aksi Pesanan dan Stok. Di sebelah kiri, Domain mengunci tiga aturan main: mengecek stok sebelum memotong (termasuk harga custom 20g/Rp 1.000 — beli 7 ribu memotong 140g), memaksa urutan status Menunggu sampai Selesai, dan membatasi batal hanya saat Menunggu dengan pengembalian stok tepat 1 kali. Semuanya sudah kita buktikan lewat 8 unit test xUnit yang lulus dalam 247 ms tanpa menyalakan database!"
+        data-notes="Hasil bedah diagram tadi menjadi proyek BiteFlow.Domain — murni C# tanpa ketergantungan database. Di sebelah kanan kita lihat wujud finalnya: 4 Entity (Order+OrderItem, CimolStock+StockMovement, MenuVariant, UserAccount), 3 Value Object (Money anti minus, QueueNumber A-001, FlavorMix 5 bumbu), dan 1 OrderDomainService yang menyatukan aksi Pesanan dan Stok. Di sebelah kiri, Domain mengunci tiga aturan main: mengecek kecukupan adonan sebelum memotong stok (termasuk harga custom 20g/Rp 1.000 — beli 7 ribu memotong 140g), menjaga urutan status Menunggu sampai Selesai, dan membatasi batal hanya saat Menunggu dengan pengembalian stok tepat 1 kali. Semuanya sudah kita buktikan lewat 8 unit test xUnit yang lulus dalam 247 ms tanpa menyalakan database!"
       >
         <div class="flex items-start justify-between">
           <div>
@@ -681,11 +681,11 @@
             <div class="space-y-4 text-[17px] text-bf-ink font-semibold leading-snug">
               <div class="flex items-center gap-4">
                 <span class="w-8 h-8 rounded-lg bg-bf-primarySoft text-bf-primaryDark text-xs font-extrabold flex items-center justify-center shrink-0">01</span>
-                <span>Domain mengecek adonan cukup sebelum memotong stok.</span>
+                <span>Domain mengecek kecukupan adonan sebelum memotong stok.</span>
               </div>
               <div class="flex items-center gap-4">
                 <span class="w-8 h-8 rounded-lg bg-bf-primarySoft text-bf-primaryDark text-xs font-extrabold flex items-center justify-center shrink-0">02</span>
-                <span>Order memaksa urutan status Menunggu sampai Selesai.</span>
+                <span>Order menjaga urutan status Menunggu sampai Selesai.</span>
               </div>
               <div class="flex items-center gap-4">
                 <span class="w-8 h-8 rounded-lg bg-bf-primarySoft text-bf-primaryDark text-xs font-extrabold flex items-center justify-center shrink-0">03</span>
@@ -740,7 +740,7 @@
           <div>
             <div class="text-xs font-bold uppercase tracking-[0.14em] text-bf-primary mb-2">04 • Arsitektur 4 Lapisan</div>
             <h2 class="text-[35px] font-extrabold text-bf-ink tracking-[-0.02em] leading-tight">
-              Empat lapisan menghubungkan otak DDD ke database dan REST API.
+              Empat lapisan menghubungkan inti DDD ke database dan REST API.
             </h2>
           </div>
           <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
@@ -803,7 +803,7 @@
         </div>
 
         <div class="flex items-center justify-between text-xs text-bf-muted pt-3 border-t border-bf-border">
-          <span>Arah dependensi selalu mengarah ke dalam menuju <strong class="text-bf-ink">BiteFlow.Domain</strong>.</span>
+          <span>Seluruh lapisan bergantung ke dalam menuju <strong class="text-bf-ink">BiteFlow.Domain</strong>.</span>
           <span class="font-bold text-bf-muted">05 / 07</span>
         </div>
       </section>
@@ -853,7 +853,7 @@
               </li>
               <li class="flex items-start gap-3">
                 <span class="w-2 h-2 rounded-full bg-bf-primary mt-2.5 shrink-0"></span>
-                <span>Menginput stok awal harian dan koreksi fisik adonan.</span>
+                <span>Mengatur stok awal harian dan koreksi fisik adonan.</span>
               </li>
             </ul>
 
@@ -884,11 +884,11 @@
               </li>
               <li class="flex items-start gap-3">
                 <span class="w-2 h-2 rounded-full bg-bf-gold mt-2.5 shrink-0"></span>
-                <span>Menarik laporan penjualan rentang hingga 31 hari.</span>
+                <span>Melihat laporan penjualan hingga 31 hari.</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="w-2 h-2 rounded-full bg-bf-gold mt-2.5 shrink-0"></span>
-                <span>Memeriksa catatan keluar-masuk adonan secara transparan.</span>
+                <span>Memeriksa seluruh riwayat keluar-masuk adonan.</span>
               </li>
             </ul>
 
@@ -930,7 +930,7 @@
           <!-- Center Title + 3 Clean QR Cards -->
           <div class="my-auto">
             <h2 class="text-[36px] font-extrabold text-bf-ink tracking-[-0.02em] leading-tight mb-7">
-              BiteFlow sudah aktif online — pindai QR untuk mencoba langsung.
+              BiteFlow siap dicoba — pindai QR di bawah.
             </h2>
 
             <div class="grid grid-cols-3 gap-7">
@@ -990,7 +990,7 @@
 
         <!-- Clean Solid Brand Footer Bar -->
         <div class="bg-bf-primary text-white px-14 py-4 flex items-center justify-between">
-          <span class="text-base font-bold">Terima kasih — mari kita lanjut ke sesi demo langsung &amp; tanya jawab.</span>
+          <span class="text-base font-bold">Terima kasih — silakan coba aplikasinya atau lanjut tanya jawab.</span>
           <span class="text-sm font-bold">07 / 07</span>
         </div>
       </section>
