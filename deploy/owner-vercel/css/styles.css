@@ -198,7 +198,6 @@ body {
 .badge-Selesai { background: var(--bf-success-bg); color: var(--bf-success-text); }
 .badge-Dibatalkan { background: var(--bf-danger-bg); color: var(--bf-danger-text); }
 
-<<<<<<< HEAD
 @keyframes cimolFloat {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-3px); }
@@ -368,7 +367,8 @@ body {
 @keyframes splashLoad {
   from { width: 0%; }
   to { width: 100%; }
-=======
+}
+
 .owner-dashboard {
   display: flex;
   flex-direction: column;
@@ -1163,5 +1163,4 @@ body {
   .owner-dashboard .report-bar-column {
     grid-template-rows: 20px 158px 22px;
   }
->>>>>>> 2bcfdf3afd3fd0fe346e6b36cd55c21bab1df555
 }

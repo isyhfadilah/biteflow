@@ -1,4 +1,4 @@
-import { apiFetch, formatRupiah } from "/js/api.js";
+import { apiFetch, formatRupiah, getCachedJson } from "/js/api.js?v=2";
 import { mountTopBar } from "/components/organisms/TopBar.js";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
 import { showToast } from "/components/atoms/Toast.js";
@@ -28,51 +28,52 @@ function metricCard(label, value, tone = "") {
   `;
 }
 
+function renderReport(report) {
+  metricsEl.innerHTML =
+    metricCard("Omzet Selesai", formatRupiah(report.totalCompletedSales), "metric-primary") +
+    metricCard("Pesanan Selesai", report.completedOrders, "metric-success") +
+    metricCard("Pesanan Dibatalkan", report.cancelledOrders, "metric-danger") +
+    metricCard("Rata-rata Pesanan", formatRupiah(report.averageCompletedOrder));
+
+  const maxSales = Math.max(...report.dailySales.map((day) => day.sales), 1);
+  chartEl.innerHTML = report.dailySales.map((day, index) => {
+    const height = day.sales > 0 ? Math.max(8, Math.round((day.sales / maxSales) * 100)) : 3;
+    const isAccent = index === report.dailySales.length - 1;
+    return `
+      <div class="report-bar-column" title="${formatDay(day.date)}: ${formatRupiah(day.sales)}">
+        <div class="report-bar-value">${day.sales > 0 ? formatRupiah(day.sales).replace("Rp", "").trim() : "-"}</div>
+        <div class="report-bar-track">
+          <div class="report-bar ${isAccent ? "is-accent" : ""}" style="height:${height}%"></div>
+        </div>
+        <span>${formatDay(day.date)}</span>
+      </div>
+    `;
+  }).join("");
+
+  periodEl.textContent = `${formatDay(report.from)} – ${formatDay(report.to)}`;
+
+  const totalCount = report.completedOrders + report.cancelledOrders + report.activeOrders;
+  const completionRate = totalCount > 0 ? Math.round((report.completedOrders / totalCount) * 100) : 0;
+
+  performanceEl.innerHTML = `
+    <div class="performance-row"><span>Tingkat penyelesaian</span><strong>${completionRate}%</strong></div>
+    <div class="performance-row"><span>Pesanan aktif</span><strong>${report.activeOrders}</strong></div>
+    <div class="performance-row"><span>Omzet rata-rata harian</span><strong>${formatRupiah(report.totalCompletedSales / Math.max(report.dailySales.length, 1))}</strong></div>
+  `;
+}
+
 async function loadReport() {
   const today = new Date();
   const from = new Date(today);
   from.setDate(today.getDate() - 6);
-  const fromValue = isoDate(from);
-  const toValue = isoDate(today);
+  const path = `/api/dashboard/report?from=${encodeURIComponent(isoDate(from))}&to=${encodeURIComponent(isoDate(today))}`;
+
+  const cached = getCachedJson(path);
+  if (cached) renderReport(cached);
 
   try {
-    const report = await apiFetch(
-      `/api/dashboard/report?from=${encodeURIComponent(fromValue)}&to=${encodeURIComponent(toValue)}`
-    );
-
-    metricsEl.innerHTML =
-      metricCard("Omzet Selesai", formatRupiah(report.totalCompletedSales), "metric-primary") +
-      metricCard("Pesanan Selesai", report.completedOrders, "metric-success") +
-      metricCard("Pesanan Dibatal", report.cancelledOrders, "metric-danger") +
-      metricCard("Rata-rata Pesanan", formatRupiah(report.averageCompletedOrder));
-
-    const maxSales = Math.max(...report.dailySales.map((day) => day.sales), 1);
-    chartEl.innerHTML = report.dailySales.map((day, index) => {
-      const height = day.sales > 0 ? Math.max(8, Math.round((day.sales / maxSales) * 100)) : 3;
-      const isAccent = index === report.dailySales.length - 1;
-      return `
-        <div class="report-bar-column" title="${formatDay(day.date)}: ${formatRupiah(day.sales)}">
-          <div class="report-bar-value">${day.sales > 0 ? formatRupiah(day.sales).replace("Rp", "").trim() : "-"}</div>
-          <div class="report-bar-track">
-            <div class="report-bar ${isAccent ? "is-accent" : ""}" style="height:${height}%"></div>
-          </div>
-          <span>${formatDay(day.date)}</span>
-        </div>
-      `;
-    }).join("");
-
-    periodEl.textContent =
-      `${formatDay(report.from)} – ${formatDay(report.to)}`;
-
-    const completionRate = report.completedOrders + report.cancelledOrders + report.activeOrders > 0
-      ? Math.round((report.completedOrders / (report.completedOrders + report.cancelledOrders + report.activeOrders)) * 100)
-      : 0;
-
-    performanceEl.innerHTML = `
-      <div class="performance-row"><span>Tingkat penyelesaian</span><strong>${completionRate}%</strong></div>
-      <div class="performance-row"><span>Pesanan aktif</span><strong>${report.activeOrders}</strong></div>
-      <div class="performance-row"><span>Omzet rata-rata harian</span><strong>${formatRupiah(report.totalCompletedSales / Math.max(report.dailySales.length, 1))}</strong></div>
-    `;
+    const report = await apiFetch(path);
+    renderReport(report);
   } catch (error) {
     showToast(error.message, "error");
   }
