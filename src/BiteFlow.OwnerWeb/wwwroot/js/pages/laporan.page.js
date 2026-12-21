@@ -1,5 +1,5 @@
 import { apiFetch, formatRupiah, getCachedJson } from "/js/api.js?v=2";
-import { mountTopBar } from "/components/organisms/TopBar.js";
+import { mountTopBar } from "/components/organisms/TopBar.js?v=2";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
 import { showToast } from "/components/atoms/Toast.js";
 
