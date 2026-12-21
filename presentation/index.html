@@ -12,8 +12,10 @@
     * { box-sizing: border-box; }
     body { margin: 0; overflow: hidden; }
     button { font: inherit; cursor: pointer; }
-    #viewport { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: #edf3f9; }
-    #stage { position: relative; width: 1280px; height: 720px; flex: none; transform-origin: center; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px #0f172a1a; }
+    #viewport { position: fixed; inset: 0; background: #edf3f9; }
+    #stage { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: top left; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px #0f172a1a; }
+    html:fullscreen #viewport { background: #f6f8fb; }
+    html:fullscreen #stage { border-radius: 0; box-shadow: none; }
     .slide { position: absolute; inset: 0; padding: 68px 76px 64px; display: none; flex-direction: column; background: #f6f8fb; color: #0f172a; border-top: 9px solid #2b90e8; }
     .slide.active { display: flex; }
     .slide::before { content: ''; position: absolute; bottom: 24px; left: 76px; width: 152px; height: 40px; background: url('assets/biteflow-horizontal.svg') left center / contain no-repeat; }
@@ -80,7 +82,7 @@
     @media print {
       body { overflow: visible; background: white; }
       #viewport { position: static; display: block; padding: 0; background: white; }
-      #stage { width: 1280px; height: auto; transform: none !important; border-radius: 0; box-shadow: none; overflow: visible; }
+      #stage { position: relative; left: auto !important; top: auto !important; width: 1280px; height: auto; transform: none !important; border-radius: 0; box-shadow: none; overflow: visible; }
       .slide, .slide.active { position: relative; display: flex; width: 1280px; height: 720px; break-after: page; page-break-after: always; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .slide:last-child { break-after: auto; page-break-after: auto; }
       #control-zone, #notes-panel { display: none !important; }
@@ -210,8 +212,13 @@
 
       function fit() {
         const viewport = document.getElementById('viewport');
-        const scale = Math.min((viewport.clientWidth - 48) / 1280, (viewport.clientHeight - 48) / 720);
-        stage.style.transform = `scale(${Math.max(.2, scale)})`;
+        const width = viewport.clientWidth;
+        const height = viewport.clientHeight;
+        const margin = document.fullscreenElement ? 0 : 24;
+        const scale = Math.max(0.01, Math.min((width - margin * 2) / 1280, (height - margin * 2) / 720));
+        stage.style.left = `${(width - 1280 * scale) / 2}px`;
+        stage.style.top = `${(height - 720 * scale) / 2}px`;
+        stage.style.transform = `scale(${scale})`;
       }
       function show(index) {
         current = Math.min(slides.length - 1, Math.max(0, index));
