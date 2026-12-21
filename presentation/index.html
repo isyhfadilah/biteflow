@@ -79,14 +79,14 @@
       <p class="eyebrow">01 · Baca alur</p>
       <h2>Diagram memperlihatkan <span class="accent">keputusan usaha.</span></h2>
       <div class="content"><div class="diagram"><div class="node">Pelanggan pilih pesanan</div><div class="arrow">→</div><div class="node gold">Kasir cek stok</div><div class="arrow">→</div><div class="node green">Koki proses antrean</div></div></div>
-      <aside class="speaker-notes"><p>Activity diagram menggambarkan pelanggan memilih porsi atau harga custom dan bumbu. Kasir mencatat pesanan, mengecek adonan, menghitung total, lalu memberi nomor antrean. Koki mengambil antrean dan menyelesaikan pesanan. Cabang “stok cukup?” dan “minta batal?” paling berguna untuk menemukan aturan yang harus dijaga aplikasi. Diagram menjelaskan alur kerja; ia belum menentukan bentuk class atau batas aggregate.</p></aside>
+      <aside class="speaker-notes"><p>Activity diagram menggambarkan pelanggan memilih porsi atau harga custom dan bumbu. Kasir mencatat pesanan, mengecek adonan, menghitung total, lalu memberi nomor antrean. Koki mengambil antrean dan menyelesaikan pesanan. Cabang “stok cukup?” dan “minta batal?” membantu kita menemukan aturan yang harus aplikasi jaga. Diagram menjelaskan alur kerja; ia belum menentukan bentuk class atau batas aggregate.</p></aside>
     </section>
 
     <section class="slide" data-title="Identitas dan riwayat menentukan entity">
       <p class="eyebrow">02 · Pilih entity</p>
       <h2>Identitas dan riwayat menentukan <span class="accent">entity.</span></h2>
       <div class="content"><div class="cards"><div class="card"><span class="num">01</span><strong><code>Order</code> melacak satu pesanan.</strong></div><div class="card"><span class="num">02</span><strong><code>CimolStock</code> melacak adonan.</strong></div><div class="card"><span class="num">03</span><strong><code>MenuVariant</code> menyimpan porsi.</strong></div></div></div>
-      <aside class="speaker-notes"><p>Order menjadi entity karena setiap pesanan punya identitas, kumpulan item, nomor antrean, dan status yang berubah. Order adalah aggregate root; OrderItem berada di dalamnya karena aturan jumlah dan total pesanan dijaga Order. CimolStock juga punya identitas dan jumlah gram yang berubah; StockMovement mencatat riwayat perubahan itu. MenuVariant menyimpan pilihan porsi, harga, dan takaran. UserAccount adalah entity lain untuk akun internal. Pelanggan dan koki dalam diagram adalah pelaku proses; mereka tidak otomatis perlu menjadi entity di aplikasi.</p></aside>
+      <aside class="speaker-notes"><p>Order menjadi entity karena setiap pesanan punya identitas, kumpulan item, nomor antrean, dan status yang berubah. Order adalah aggregate root; Order menjaga jumlah dan total dari seluruh OrderItem di dalamnya. CimolStock juga punya identitas dan jumlah gram yang berubah; StockMovement mencatat riwayat perubahan itu. MenuVariant menyimpan pilihan porsi, harga, dan takaran. UserAccount adalah entity lain untuk akun internal. Pelanggan dan koki dalam diagram adalah pelaku proses; mereka tidak otomatis perlu menjadi entity di aplikasi.</p></aside>
     </section>
 
     <section class="slide" data-title="Nilai beraturan menjadi value object">
@@ -107,7 +107,7 @@
       <p class="eyebrow">05 · Koordinasi domain</p>
       <h2>Satu pesanan mengubah <span class="accent">pesanan dan stok.</span></h2>
       <div class="content"><div class="diagram"><div class="node"><code>Order</code></div><div class="arrow">←</div><div class="node gold"><code>OrderDomainService</code></div><div class="arrow">→</div><div class="node green"><code>CimolStock</code></div></div></div>
-      <aside class="speaker-notes"><p>Saat kasir menerima pesanan, dua aggregate harus berubah bersama: Order dibuat dan adonan berkurang. OrderDomainService menyusun item, mengecek kecukupan stok, memanggil ReduceGrams, lalu menandai pesanan siap disimpan. Saat pembatalan, service memanggil Cancel, RestoreGrams, dan MarkStockRestored. Tanda terakhir mencegah stok kembali dua kali. OrderService di lapisan Application kemudian menyimpan Order, CimolStock, dan StockMovement lewat satu unit of work. Inilah alasan service tersebut muncul dari aturan lintas objek, bukan sekadar karena diagram memiliki dua kotak.</p></aside>
+      <aside class="speaker-notes"><p>Saat kasir menerima pesanan, dua aggregate harus berubah bersama: Order terbentuk dan adonan berkurang. OrderDomainService menyusun item, mengecek kecukupan stok, memanggil ReduceGrams, lalu menyiapkan pesanan untuk penyimpanan. Saat pembatalan, service memanggil Cancel, RestoreGrams, dan MarkStockRestored. Tanda terakhir mencegah stok kembali dua kali. OrderService di lapisan Application kemudian menyimpan Order, CimolStock, dan StockMovement lewat satu unit of work. Inilah alasan service tersebut muncul dari aturan lintas objek, bukan sekadar karena diagram memiliki dua kotak.</p></aside>
     </section>
 
     <section class="slide" data-title="Aturan status mencegah langkah keliru">
@@ -127,7 +127,7 @@
     <section class="slide" data-title="Tes menjaga aturan saat kode berubah">
       <p class="eyebrow">08 · Buktikan aturan</p>
       <h2>Tes menjaga aturan saat <span class="accent">kode berubah.</span></h2>
-      <div class="content"><div class="cards"><div class="card"><span class="num">01</span><strong>Stok kurang? Pesanan ditolak.</strong></div><div class="card"><span class="num">02</span><strong>Status lompat? Aplikasi menolak.</strong></div><div class="card"><span class="num">03</span><strong>Batal dua kali? Stok tetap aman.</strong></div></div></div>
+      <div class="content"><div class="cards"><div class="card"><span class="num">01</span><strong>Stok kurang? Tolak pesanan.</strong></div><div class="card"><span class="num">02</span><strong>Status lompat? Aplikasi menolak.</strong></div><div class="card"><span class="num">03</span><strong>Batal dua kali? Stok tetap aman.</strong></div></div></div>
       <aside class="speaker-notes"><p>BusinessRulesTests menguji Order tanpa item, jumlah item tidak valid, bumbu di luar pilihan, total harga, harga custom, serta kebutuhan adonan. Tes juga membuktikan stok kurang tidak berubah saat pesanan ditolak. Untuk status, tes mencoba Complete sebelum StartProcessing dan memastikan domain menolak. Untuk pembatalan, tes memastikan stok pulih sekali dan percobaan kedua gagal. Ini memberi bukti bahwa aturan tidak hanya tertulis di slide.</p></aside>
     </section>
 
@@ -135,7 +135,7 @@
       <p class="eyebrow">09 · Pakai di produk</p>
       <h2>Dua web memakai <span class="accent">aturan yang sama.</span></h2>
       <div class="content"><div class="diagram"><div class="node">Web karyawan</div><div class="arrow">→</div><div class="node gold">API BiteFlow</div><div class="arrow">←</div><div class="node green">Web owner</div></div></div>
-      <aside class="speaker-notes"><p>StaffWeb dipakai karyawan untuk mencatat pesanan, melihat antrean, dan mengelola stok. OwnerWeb dipakai owner untuk melihat dashboard, laporan, dan persediaan. Keduanya mengakses API yang menjalankan use case pada Application dan aturan pada Domain. Dashboard owner terutama membaca serta merangkum data; ia tidak otomatis membutuhkan aggregate baru. Pembagian dua web mengikuti kebutuhan pengguna, bukan berarti kita punya dua model aturan bisnis yang terpisah.</p></aside>
+      <aside class="speaker-notes"><p>Karyawan memakai StaffWeb untuk mencatat pesanan, melihat antrean, dan mengelola stok. Owner memakai OwnerWeb untuk melihat dashboard, laporan, dan persediaan. Keduanya mengakses API yang menjalankan use case pada Application dan aturan pada Domain. Dashboard owner terutama membaca serta merangkum data; ia tidak otomatis membutuhkan aggregate baru. Pembagian dua web mengikuti kebutuhan pengguna, bukan berarti kita punya dua model aturan bisnis yang terpisah.</p></aside>
     </section>
 
     <section class="slide dark" data-title="Mulai dari alur, lalu uji tiap keputusan">
