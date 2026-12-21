@@ -203,6 +203,10 @@
           if (!notesWindow) return;
           notesWindow.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>BiteFlow · Speaker Notes</title><style>body{margin:0;padding:32px;font:16px/1.65 system-ui,sans-serif;color:#0f172a;background:#f6f8fb;border-top:8px solid #2b90e8}h1{margin:0 0 24px;color:#1d7bd0;font-size:22px;line-height:1.3}p{margin:0 0 16px}small{display:block;margin-bottom:16px;color:#64748b}</style></head><body><small>BiteFlow · Speaker Notes</small><h1 id="notes-title"></h1><div id="notes-body"></div></body></html>`);
           notesWindow.document.close();
+          notesWindow.addEventListener('keydown', event => {
+            if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); show(current + 1); }
+            if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
+          });
         }
         updateNotes();
         notesWindow.focus();
