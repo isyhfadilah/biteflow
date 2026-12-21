@@ -1,437 +1,1552 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BiteFlow — Dari alur usaha ke model DDD</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BiteFlow — Dari Alur Gerobak ke Arsitektur DDD</title>
+
+  <!-- Editorial Typography: Bricolage Grotesque (Display) + Plus Jakarta Sans (Body) + JetBrains Mono (Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            paper: '#F8F7F4',
+            surface: '#FFFFFF',
+            line: '#E6E2D8',
+            ink: '#141413',
+            muted: '#5C5A54',
+            subtle: '#8A867C',
+            accent: '#D95D39',
+            accentSoft: '#FDF1ED',
+            cobalt: '#2563EB',
+            cobaltSoft: '#EFF4FF',
+            sage: '#15803D',
+            sageSoft: '#ECFDF3',
+            plum: '#6D28D9',
+            plumSoft: '#F5F3FF',
+            amberTone: '#B45309',
+            amberSoft: '#FEF7E6',
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root { color-scheme: light; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #edf3f9; color: #0f172a; }
+    :root {
+      --slide-w: 1280px;
+      --slide-h: 720px;
+    }
+
     * { box-sizing: border-box; }
-    body { margin: 0; overflow: hidden; }
-    button { font: inherit; cursor: pointer; }
-    #viewport { position: fixed; inset: 0; background: #edf3f9; }
-    #stage { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: top left; overflow: hidden; box-shadow: 0 4px 16px #0f172a1a; }
-    html:fullscreen #viewport { background: #f6f8fb; }
-    html:fullscreen #stage { border-radius: 0; box-shadow: none; }
-    .slide { position: absolute; inset: 0; padding: 60px 80px 52px; display: none; flex-direction: column; background: #ffffff; color: #0f172a; }
-    .slide.active { display: flex; }
-    .slide::before { content: 'BiteFlow  /  Cimol Aa Arul'; position: absolute; bottom: 28px; left: 80px; color: #94a3b8; font-size: 12px; font-weight: 700; letter-spacing: .03em; }
-    .slide.cover { background: #f6f8fb; }
-    .slide.cover::before { display: none; }
-    .eyebrow { margin: 0 0 18px; color: #64748b; font-size: 14px; font-weight: 700; letter-spacing: .02em; }
-    h1, h2 { margin: 0; max-width: 1060px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
-    h1 { font-size: 58px; line-height: 1.12; font-weight: 800; }
-    h2 { font-size: 38px; }
-    .slide:not(.cover):not(.showcase-slide) h2 .accent { color: inherit; }
-    .slide.diagram-slide h2 { font-size: 40px; }
-    .slide.showcase-slide h2 { font-size: 42px; }
-    .accent { color: #1d7bd0; }
-    .content { flex: 1; display: flex; align-items: center; justify-content: center; padding: 30px 0 16px; }
-    .cover-logo { display: block; width: 212px; height: 56px; margin-bottom: 24px; }
-    .cover-body { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: center; gap: 30px; flex: 1; }
-    .cover-copy { max-width: 740px; }
-    .cover .big-message { margin-top: 28px; max-width: 650px; color: #475569; font-size: 23px; line-height: 1.5; font-weight: 500; }
-    .cover-visual { position: relative; min-height: 420px; display: grid; place-items: center; }
-    .cover-visual::before { content: ''; position: absolute; right: -80px; top: -135px; width: 490px; height: 760px; background: #ecf6ff; }
-    .cover-cup { position: relative; z-index: 1; width: 380px; max-height: 450px; object-fit: contain; filter: drop-shadow(0 12px 10px #4b719020); }
-    .cover-ball { position: absolute; z-index: 2; width: 100px; bottom: 8px; left: 0; transform: rotate(-12deg); }
-    .num { font: 700 18px 'JetBrains Mono', monospace; color: #1884c5; }
-    .activity-diagram { display: block; width: 100%; max-height: 460px; background: #ffffff; border: 1px solid #e4ebf2; border-radius: 16px; box-shadow: 0 1px 2px #0f172a0a; }
-    .entity-map { width: 100%; display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; }
-    .entity-primary, .entity-secondary { background: #ffffff; border: 1px solid #e4ebf2; border-radius: 12px; padding: 27px 30px; }
-    .entity-primary { min-height: 360px; border-left: 4px solid #2b90e8; display: flex; flex-direction: column; justify-content: space-between; }
-    .entity-secondary { min-height: 178px; }
-    .entity-secondary + .entity-secondary { margin-top: 24px; border-left: 4px solid #f59e0b; }
-    .micro-label { display: block; color: #64748b; font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
-    .entity-map h3, .method-sheet h3 { margin: 12px 0; font-size: 30px; line-height: 1.2; }
-    .entity-map p, .method-sheet p { margin: 0; color: #475569; font-size: 18px; line-height: 1.5; }
-    .entity-tags { display: flex; gap: 10px; flex-wrap: wrap; }
-    .entity-tags span { padding: 10px 14px; border-radius: 999px; background: #ecf6ff; color: #1d7bd0; font: 700 17px 'JetBrains Mono', monospace; }
-    .receipt { width: 640px; padding: 28px 36px; background: #ffffff; border: 1px solid #f59e0b; border-radius: 4px; box-shadow: 8px 8px 0 #fff7e6; }
-    .receipt-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 19px; border-bottom: 2px dashed #e4ebf2; }
-    .receipt-head strong { font-size: 25px; }
-    .receipt-head span { color: #64748b; font-size: 17px; }
-    .receipt-row { display: flex; justify-content: space-between; gap: 28px; padding: 18px 0; border-bottom: 1px solid #e4ebf2; font-size: 22px; }
-    .receipt-row:last-child { border-bottom: 0; }
-    .receipt-row span { color: #475569; }
-    .receipt-row strong { color: #0f172a; text-align: right; }
-    .behavior-layout { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .method-sheet { min-height: 350px; padding: 30px; border-radius: 12px; background: #ffffff; border: 1px solid #e4ebf2; border-top: 4px solid #2b90e8; }
-    .method-sheet.stock { border-top-color: #f59e0b; }
-    .method-sheet ul { margin: 25px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-    .method-sheet li { padding: 10px 0; border-bottom: 1px solid #e4ebf2; font: 600 17px 'JetBrains Mono', monospace; }
-    .method-sheet.stock li { background: transparent; }
-    .layer-list { width: 100%; display: grid; gap: 12px; }
-    .layer-row { display: grid; grid-template-columns: 52px 250px 1fr; align-items: center; gap: 20px; padding: 16px 24px; border: 1px solid #e4ebf2; border-left: 4px solid #2b90e8; border-radius: 8px; background: #ffffff; }
-    .layer-row:nth-child(2) { border-left-color: #f59e0b; }
-    .layer-row:nth-child(3) { border-left-color: #16a34a; }
-    .layer-row:nth-child(4) { border-left-color: #64748b; }
-    .layer-row b { font-size: 22px; }
-    .layer-row span:last-child { color: #475569; font-size: 18px; }
-    .test-board { width: 100%; max-width: 930px; background: #ffffff; border: 1px solid #e4ebf2; border-radius: 10px; overflow: hidden; }
-    .test-board-head { padding: 20px 30px; background: #ecf6ff; color: #1d7bd0; font-size: 18px; font-weight: 800; }
-    .test-case { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 16px; padding: 20px 30px; border-top: 1px solid #e4ebf2; font-size: 20px; font-weight: 600; }
-    .test-case .check { color: #15803d; font-size: 30px; }
-    .test-case small { color: #15803d; font-size: 17px; }
-    .status-layout { width: 100%; }
-    .status-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; position: relative; }
-    .status-track::before { content: ''; position: absolute; z-index: 0; left: 15%; right: 15%; top: 38px; height: 5px; background: #bae0fd; }
-    .status-step { position: relative; z-index: 1; text-align: center; }
-    .status-dot { width: 80px; height: 80px; margin: 0 auto 18px; display: grid; place-items: center; border: 5px solid #2b90e8; border-radius: 50%; background: #ffffff; color: #1d7bd0; font: 800 27px 'JetBrains Mono', monospace; }
-    .status-step:nth-child(2) .status-dot { border-color: #f59e0b; color: #b45309; }
-    .status-step:nth-child(3) .status-dot { border-color: #16a34a; color: #15803d; }
-    .status-step strong { display: block; font-size: 24px; }
-    .status-step p { margin: 9px 0 0; color: #475569; font-size: 18px; }
-    .status-cancel { width: fit-content; margin: 38px auto 0; padding: 12px 18px; border-left: 4px solid #e11d48; background: #fff1f2; color: #9f1239; font-size: 18px; font-weight: 700; }
-    .closing-line { max-width: 900px; font-size: 36px; line-height: 1.35; font-weight: 700; letter-spacing: -.025em; text-align: left; }
-    .closing-line em { font-style: normal; color: #1d7bd0; }
-    .coord-layout { width: 100%; max-width: 940px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; align-items: start; }
-    .coord-step { padding: 18px 0 20px; border-top: 2px solid #0f172a; }
-    .coord-step span { display: block; color: #64748b; font-size: 14px; font-weight: 700; }
-    .coord-step strong { display: block; margin: 15px 0 8px; font-size: 28px; line-height: 1.25; }
-    .coord-step p { margin: 0; color: #1d7bd0; font: 700 19px 'JetBrains Mono', monospace; }
-    .coord-note { grid-column: 1 / -1; margin-top: 38px; padding-left: 22px; border-left: 4px solid #f59e0b; color: #475569; font-size: 22px; line-height: 1.4; }
-    .clients-layout { width: 100%; max-width: 970px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-    .client-column { padding: 25px 0; border-top: 2px solid #0f172a; border-bottom: 1px solid #e4ebf2; }
-    .client-column small { display: block; color: #1d7bd0; font-size: 15px; font-weight: 700; }
-    .client-column strong { display: block; margin: 17px 0; font-size: 31px; line-height: 1.25; }
-    .client-column p { margin: 0; color: #475569; font-size: 19px; }
-    .clients-shared { grid-column: 1 / -1; margin-top: 10px; padding: 20px 26px; background: #ecf6ff; color: #1d7bd0; font-size: 20px; font-weight: 700; text-align: center; }
-    .showcase-content { flex: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 42px; width: 100%; max-width: 990px; margin: 0 auto; padding-top: 12px; }
-    .phone-group { width: 100%; }
-    .phone-label { display: flex; align-items: center; margin-bottom: 10px; color: #475569; font-size: 17px; font-weight: 700; }
-    .phone-label span { display: none; }
-    .phone { height: 428px; border: 1px solid #cbd5e1; border-radius: 15px; overflow: hidden; background: #f6f8fb; box-shadow: 0 8px 24px #0f172a14; }
-    .phone-top { height: 46px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; background: #ffffff; border-bottom: 1px solid #e4ebf2; }
-    .phone-top img { width: 112px; }
-    .phone-top span { color: #64748b; font-size: 12px; }
-    .phone-body { padding: 16px; }
-    .phone-hero { padding: 14px; color: #ffffff; background: #2b90e8; border-radius: 15px; }
-    .phone-hero small { display: block; font-size: 11px; opacity: .95; }
-    .phone-hero strong { display: block; margin-top: 4px; font-size: 26px; line-height: 1.15; }
-    .phone-hero .mini-metrics { display: flex; gap: 8px; margin-top: 12px; }
-    .mini-metrics span { flex: 1; padding: 7px; border-radius: 8px; background: #ffffff2e; font-size: 10px; line-height: 1.2; }
-    .mini-metrics b { display: block; font-size: 15px; }
-    .phone-card { margin-top: 12px; padding: 13px; border: 1px solid #e4ebf2; border-radius: 13px; background: #ffffff; }
-    .phone-card-title { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 800; }
-    .phone-card-title span:last-child { color: #1d7bd0; }
-    .phone-card p { margin: 8px 0 0; color: #64748b; font-size: 12px; }
-    .choice-row { display: flex; gap: 6px; margin-top: 11px; }
-    .choice-row span { flex: 1; padding: 7px 4px; border: 1px solid #bae0fd; border-radius: 8px; text-align: center; color: #1d7bd0; font-size: 12px; font-weight: 700; }
-    .choice-row span.selected { color: #ffffff; background: #2b90e8; }
-    .phone-button { margin-top: 12px; padding: 10px; border-radius: 10px; color: #ffffff; background: #2b90e8; text-align: center; font-size: 13px; font-weight: 800; }
-    .phone-nav { display: flex; justify-content: space-around; margin: 15px 10px 0; padding: 9px 0; border: 1px solid #e4ebf2; border-radius: 12px; background: #ffffff; color: #64748b; font-size: 11px; }
-    .phone-nav b { color: #1d7bd0; }
-    .showcase-caption { margin: 10px 0 0; color: #64748b; font-size: 15px; line-height: 1.5; }
-    .slide.showcase-slide::before { display: none; }
-    .big-message { max-width: 1050px; font-size: 35px; line-height: 1.34; font-weight: 700; letter-spacing: -.03em; }
-    .speaker-notes { display: none; }
-    #control-zone { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; height: 96px; display: flex; justify-content: center; align-items: flex-end; }
-    #controls { display: flex; align-items: center; gap: 4px; margin-bottom: 16px; padding: 7px; color: #0f172a; background: #ffffff; border: 1px solid #e4ebf2; border-radius: 999px; box-shadow: 0 4px 16px #0f172a20; opacity: 0; transform: translateY(18px); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
-    #control-zone:hover #controls, #control-zone:focus-within #controls { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    #controls button { width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #1d7bd0; background: transparent; }
-    #controls button:hover, #controls button:focus-visible, #controls button[aria-expanded="true"] { background: #ecf6ff; outline: none; }
-    #controls button:focus-visible { box-shadow: inset 0 0 0 2px #2b90e8; }
-    #controls button:disabled { opacity: .3; cursor: default; }
-    #controls svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    #counter { min-width: 72px; padding: 0 8px; text-align: center; font: 700 13px 'JetBrains Mono', monospace; color: #475569; }
-    .control-divider { width: 1px; height: 22px; margin: 0 3px; background: #e4ebf2; }
-    #notes-panel { position: absolute; z-index: 20; top: 24px; right: 24px; width: min(430px, calc(100vw - 48px)); max-height: min(58vh, 420px); display: flex; flex-direction: column; overflow: hidden; color: #0f172a; background: #ffffff; border: 1px solid #e4ebf2; border-radius: 18px; box-shadow: 0 8px 30px #0f172a2b; }
-    #notes-panel[hidden] { display: none; }
-    .notes-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: #ecf6ff; border-bottom: 1px solid #bae0fd; cursor: grab; touch-action: none; user-select: none; }
-    .notes-head:active { cursor: grabbing; }
-    .notes-head strong { display: block; font-size: 14px; color: #1d7bd0; }
-    .notes-head span { display: block; margin-top: 2px; font-size: 12px; color: #475569; }
-    .notes-head button { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #ffffff; color: #475569; font-size: 22px; line-height: 1; }
-    .notes-head button:hover, .notes-head button:focus-visible { background: #bae0fd; }
-    #notes-body { padding: 18px 20px 22px; overflow-y: auto; font-size: 14px; line-height: 1.65; color: #334155; }
-    #notes-body p { margin: 0 0 12px; }
-    #notes-body p:last-child { margin-bottom: 0; }
-    @media (hover: none) { #controls { opacity: 1; transform: none; pointer-events: auto; } }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #1A1917;
+      color: #141413;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* App Shell: Slide Stage on top + Docked Speaker Notes below */
+    #app-shell {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(217, 93, 57, 0.08), transparent 40%),
+        radial-gradient(circle at 88% 90%, rgba(37, 99, 235, 0.07), transparent 40%),
+        #1A1917;
+    }
+
+    #stage-region {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 12px;
+      position: relative;
+    }
+
+    #deck-stage {
+      position: relative;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      transform-origin: center center;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #F8F7F4;
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.28s;
+      overflow: hidden;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      z-index: 2;
+    }
+
+    /* Subtle warm paper texture for light slides */
+    .paper-canvas {
+      background-color: #F8F7F4;
+      background-image: radial-gradient(rgba(20, 20, 19, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Deep warm obsidian for cover & closing */
+    .obsidian-canvas {
+      background-color: #141413;
+      background-image:
+        linear-gradient(rgba(248, 247, 244, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(248, 247, 244, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Speaker Notes + Controls Bottom Dock */
+    #presenter-dock {
+      flex: 0 0 auto;
+      background: #141413;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      color: #E7E5E0;
+      z-index: 40;
+    }
+
+    #notes-panel {
+      max-height: 152px;
+      overflow-y: auto;
+      transition: max-height 0.25s ease, padding 0.25s ease, opacity 0.2s ease;
+    }
+
+    #notes-panel.is-collapsed {
+      max-height: 0;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      opacity: 0;
+      overflow: hidden;
+      border-bottom-width: 0 !important;
+    }
+
+    /* Interactive DDD Spotlight on Slide 7 */
+    #ddd-map-svg .map-item {
+      transition: opacity 0.24s ease, filter 0.24s ease;
+    }
+    #ddd-map-svg.is-filtering .map-item {
+      opacity: 0.14;
+    }
+    #ddd-map-svg.is-filtering .map-item.is-spotlit {
+      opacity: 1;
+      filter: drop-shadow(0 4px 12px rgba(20, 20, 19, 0.12));
+    }
+    .spot-btn.is-selected {
+      background-color: #141413 !important;
+      color: #F8F7F4 !important;
+      border-color: #141413 !important;
+    }
+
+    /* Overview Grid Modal */
+    #overview-modal { backdrop-filter: blur(12px); }
+
+    /* Print / Export PDF (16:9 exact slides) */
     @page { size: 1280px 720px; margin: 0; }
     @media print {
-      body { overflow: visible; background: white; }
-      #viewport { position: static; display: block; padding: 0; background: white; }
-      #stage { position: relative; left: auto !important; top: auto !important; width: 1280px; height: auto; transform: none !important; border-radius: 0; box-shadow: none; overflow: visible; }
-      .slide, .slide.active { position: relative; display: flex; width: 1280px; height: 720px; break-after: page; page-break-after: always; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      .slide:last-child { break-after: auto; page-break-after: auto; }
-      #control-zone, #notes-panel { display: none !important; }
+      html, body {
+        width: 1280px;
+        height: auto;
+        overflow: visible !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #presenter-dock, #progress-wrap, #overview-modal { display: none !important; }
+      #app-shell, #stage-region {
+        position: static !important;
+        display: block !important;
+        padding: 0 !important;
+        background: none !important;
+      }
+      #deck-stage {
+        width: 1280px !important;
+        height: auto !important;
+        transform: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        pointer-events: auto !important;
+        page-break-after: always;
+        break-after: page;
+        width: 1280px !important;
+        height: 720px !important;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
     }
   </style>
 </head>
 <body>
-  <main id="viewport"><div id="stage">
-    <section class="slide cover active" data-title="Aturan usaha membentuk DDD BiteFlow">
-      <img class="cover-logo" src="assets/biteflow-horizontal.svg" alt="BiteFlow">
-      <div class="cover-body">
-        <div class="cover-copy">
-          <p class="eyebrow">Cimol Aa Arul · Dari alur ke aplikasi</p>
-          <h1>Aturan usaha membentuk <span class="accent">DDD BiteFlow.</span></h1>
-          <div class="big-message">Kita baca alur jualan, temukan aturannya, lalu tuangkan ke model aplikasi.</div>
-        </div>
-        <div class="cover-visual" aria-hidden="true">
-          <img class="cover-cup" src="assets/cimol-cup.png" alt="">
-          <img class="cover-ball" src="assets/cimol-ball.png" alt="">
-        </div>
-      </div>
-      <aside class="speaker-notes"><p>Buka dengan pertanyaan: kenapa project ini punya Order, CimolStock, dan OrderDomainService? Jawabannya berasal dari cara usaha mencatat pesanan, menjaga stok, dan melayani antrean. Activity diagram membantu kita melihat proses itu, tetapi tidak otomatis menghasilkan class. Kita tetap perlu menguji tiap keputusan terhadap aturan usaha dan implementasi.</p></aside>
-    </section>
 
-    <section class="slide diagram-slide" data-title="Diagram jualan memperlihatkan titik keputusan">
-      <p class="eyebrow">01 · Baca alur</p>
-      <h2>Diagram jualan memperlihatkan <span class="accent">titik keputusan.</span></h2>
-      <div class="content"><img class="activity-diagram" src="activity-diagram.svg" alt="Activity diagram Cimol Aa Arul: pelanggan memilih pesanan, kasir mencatat dan mengecek stok, lalu koki memproses antrean; cabang stok kurang menolak pesanan dan pembatalan mengembalikan stok."></div>
-      <aside class="speaker-notes"><p>Activity diagram menggambarkan pelanggan memilih porsi atau harga custom dan bumbu. Kasir mencatat pesanan, mengecek adonan, menghitung total, lalu memberi nomor antrean. Koki mengambil antrean dan menyelesaikan pesanan. Cabang “stok cukup?” dan “minta batal?” membantu kita menemukan aturan yang harus aplikasi jaga. Diagram menjelaskan alur kerja; ia belum menentukan bentuk class atau batas aggregate.</p></aside>
-    </section>
-
-    <section class="slide" data-title="Setiap pesanan perlu identitas sendiri">
-      <p class="eyebrow">02 · Pilih entity</p>
-      <h2>Setiap pesanan perlu <span class="accent">identitas sendiri.</span></h2>
-      <div class="content"><div class="entity-map">
-        <div class="entity-primary"><div><span class="micro-label">Pusat pemesanan</span><h3>Order</h3><p>Satu pesanan punya identitas, item, total, dan status yang terus berubah.</p></div><div class="entity-tags"><span>OrderItem</span><span>Menunggu</span><span>A-001</span></div></div>
-        <div><div class="entity-secondary"><span class="micro-label">Persediaan</span><h3>CimolStock</h3><p>Jumlah adonan dan riwayatnya perlu kita lacak.</p></div><div class="entity-secondary"><span class="micro-label">Pilihan jualan</span><h3>MenuVariant</h3><p>Porsi punya harga serta takaran adonan sendiri.</p></div></div>
-      </div></div>
-      <aside class="speaker-notes"><p>Order menjadi entity karena setiap pesanan punya identitas, kumpulan item, nomor antrean, dan status yang berubah. Order adalah aggregate root; Order menjaga jumlah dan total dari seluruh OrderItem di dalamnya. CimolStock juga punya identitas dan jumlah gram yang berubah; StockMovement mencatat riwayat perubahan itu. MenuVariant menyimpan pilihan porsi, harga, dan takaran. UserAccount adalah entity lain untuk akun internal. Pelanggan dan koki dalam diagram adalah pelaku proses; mereka tidak otomatis perlu menjadi entity di aplikasi.</p></aside>
-    </section>
-
-    <section class="slide" data-title="Nomor harga dan bumbu punya aturan sendiri">
-      <p class="eyebrow">03 · Pilih value object</p>
-      <h2>Nomor, harga, dan bumbu punya <span class="accent">aturan sendiri.</span></h2>
-      <div class="content"><div class="receipt" aria-label="Contoh nilai dalam satu pesanan">
-        <div class="receipt-head"><strong>Isi satu tiket pesanan</strong><span>Contoh nilai</span></div>
-        <div class="receipt-row"><span>QueueNumber</span><strong>A-001</strong></div>
-        <div class="receipt-row"><span>Money</span><strong>Rp 25.000</strong></div>
-        <div class="receipt-row"><span>FlavorMix</span><strong>Pedas + Bawang</strong></div>
-      </div></div>
-      <aside class="speaker-notes"><p>Diagram menyebut harga, nomor antrean, dan bumbu. Ketiganya memiliki aturan, tetapi kita tidak perlu melacak identitas masing-masing seperti pesanan. Money menolak nilai negatif dan menjaga mata uang. QueueNumber membentuk kode seperti A-001 berdasarkan tanggal dan urutan. FlavorMix hanya menerima Asin, Pedas, Keju, Balado, atau Bawang, dan bisa menggabungkan beberapa rasa. Aturan ini tinggal dekat dengan nilainya agar seluruh aplikasi memakainya secara konsisten.</p></aside>
-    </section>
-
-    <section class="slide" data-title="Aturan kerja ada di Order dan CimolStock">
-      <p class="eyebrow">04 · Tempatkan perilaku</p>
-      <h2>Aturan kerja ada di <span class="accent">Order dan CimolStock.</span></h2>
-      <div class="content"><div class="behavior-layout">
-        <div class="method-sheet"><span class="micro-label">Perilaku pesanan</span><h3>Order</h3><p>Pesanan menghitung total dan menjaga urutan statusnya.</p><ul><li>AddItem()</li><li>StartProcessing()</li><li>Complete() / Cancel()</li></ul></div>
-        <div class="method-sheet stock"><span class="micro-label">Perilaku persediaan</span><h3>CimolStock</h3><p>Stok hanya berubah lewat aksi yang mencatat pergerakan.</p><ul><li>ReduceGrams()</li><li>RestoreGrams()</li><li>CorrectStock()</li></ul></div>
-      </div></div>
-      <aside class="speaker-notes"><p>“Catat pesanan” menjadi AddItem atau AddCustomItem di Order. Setiap item menambah subtotal dan kebutuhan adonan; Order menghitung TotalAmount dan TotalDoughGrams. “Mulai goreng” menjadi StartProcessing, “selesai” menjadi Complete, dan “batal” menjadi Cancel. CimolStock memiliki ReduceGrams, RestoreGrams, SetInitialStock, serta CorrectStock. Misalnya, ReduceGrams menolak pengurangan yang melebihi stok dan menghasilkan StockMovement. Dengan begitu, validasi tidak hanya hidup di tombol atau controller.</p></aside>
-    </section>
-
-    <section class="slide" data-title="OrderDomainService menjaga pesanan dan stok sejalan">
-      <p class="eyebrow">05 · Koordinasi domain</p>
-      <h2>OrderDomainService menjaga <span class="accent">pesanan dan stok sejalan.</span></h2>
-      <div class="content"><div class="coord-layout">
-        <div class="coord-step"><span>SAAT PESANAN MASUK</span><strong>Pesanan tercatat</strong><p>Contoh: stok −400 gram</p></div>
-        <div class="coord-step"><span>SAAT PESANAN BATAL</span><strong>Status berubah</strong><p>Contoh: stok +400 gram</p></div>
-        <div class="coord-note">OrderDomainService memastikan perubahan pada pesanan dan stok berjalan bersama.</div>
-      </div></div>
-      <aside class="speaker-notes"><p>Saat kasir menerima pesanan, dua aggregate harus berubah bersama: Order terbentuk dan adonan berkurang. OrderDomainService menyusun item, mengecek kecukupan stok, memanggil ReduceGrams, lalu menyiapkan pesanan untuk penyimpanan. Saat pembatalan, service memanggil Cancel, RestoreGrams, dan MarkStockRestored. Tanda terakhir mencegah stok kembali dua kali. OrderService di lapisan Application kemudian menyimpan Order, CimolStock, dan StockMovement lewat satu unit of work. Inilah alasan service tersebut muncul dari aturan lintas objek, bukan sekadar karena diagram memiliki dua kotak.</p></aside>
-    </section>
-
-    <section class="slide" data-title="Pesanan harus diproses sebelum selesai">
-      <p class="eyebrow">06 · Jaga transisi</p>
-      <h2>Pesanan harus diproses <span class="accent">sebelum selesai.</span></h2>
-      <div class="content"><div class="status-layout"><div class="status-track">
-        <div class="status-step"><div class="status-dot">1</div><strong>Menunggu</strong><p>Kasir mencatat pesanan.</p></div>
-        <div class="status-step"><div class="status-dot">2</div><strong>Diproses</strong><p>Koki mengambil antrean.</p></div>
-        <div class="status-step"><div class="status-dot">3</div><strong>Selesai</strong><p>Pesanan siap diserahkan.</p></div>
-      </div><div class="status-cancel">Batal hanya boleh dari Menunggu → stok kembali.</div></div></div>
-      <aside class="speaker-notes"><p>Diagram menunjukkan koki mengambil pesanan dari antrean sebelum pesanan selesai. Karena itu Order.StartProcessing hanya menerima status Menunggu, dan Order.Complete hanya menerima Diproses. Order.Cancel juga hanya boleh saat Menunggu, yaitu sebelum proses dimulai. Jika ada permintaan Complete langsung dari Menunggu atau Cancel setelah Diproses, domain melempar DomainException. Urutan ini menjaga aturan yang sama walaupun nanti tampilan web berubah.</p></aside>
-    </section>
-
-    <section class="slide" data-title="Empat lapisan membawa aturan ke dua web">
-      <p class="eyebrow">07 · Hubungkan ke aplikasi</p>
-      <h2>Empat lapisan membawa aturan <span class="accent">ke dua web.</span></h2>
-      <div class="content"><div class="layer-list">
-        <div class="layer-row"><span class="num">01</span><b>API</b><span>Menerima permintaan dari web karyawan dan owner.</span></div>
-        <div class="layer-row"><span class="num">02</span><b>Application</b><span>Menjalankan use case seperti buat atau batalkan pesanan.</span></div>
-        <div class="layer-row"><span class="num">03</span><b>Domain</b><span>Menjaga aturan pesanan, stok, nilai, dan status.</span></div>
-        <div class="layer-row"><span class="num">04</span><b>Infrastructure</b><span>Menyimpan data lewat repository dan database.</span></div>
-      </div></div>
-      <aside class="speaker-notes"><p>Project membagi kode menjadi Domain, Application, Infrastructure, dan API. Domain berisi entity, value object, aturan, serta interface repository. Application menyediakan use case seperti CreateOrderAsync dan CancelOrderAsync, mengambil data yang dibutuhkan, memanggil domain, dan menyimpan hasilnya. Infrastructure menjalankan repository lewat Entity Framework Core. API menerima permintaan dari web dan mengembalikan respons. Empat lapisan adalah cara menyusun implementasi; keputusan tentang model tetap berasal dari aturan usaha.</p></aside>
-    </section>
-
-    <section class="slide" data-title="Tes menjaga stok dan antrean tetap benar">
-      <p class="eyebrow">08 · Buktikan aturan</p>
-      <h2>Tes menjaga stok dan antrean <span class="accent">tetap benar.</span></h2>
-      <div class="content"><div class="test-board"><div class="test-board-head">Contoh aturan yang dites langsung di Domain</div>
-        <div class="test-case"><span class="check">✓</span><span>Stok kurang menolak pesanan.</span><small>Lolos</small></div>
-        <div class="test-case"><span class="check">✓</span><span>Status tak boleh melompati proses.</span><small>Lolos</small></div>
-        <div class="test-case"><span class="check">✓</span><span>Batal dua kali tak menambah stok lagi.</span><small>Lolos</small></div>
-      </div></div>
-      <aside class="speaker-notes"><p>BusinessRulesTests menguji Order tanpa item, jumlah item tidak valid, bumbu di luar pilihan, total harga, harga custom, serta kebutuhan adonan. Tes juga membuktikan stok kurang tidak berubah saat pesanan ditolak. Untuk status, tes mencoba Complete sebelum StartProcessing dan memastikan domain menolak. Untuk pembatalan, tes memastikan stok pulih sekali dan percobaan kedua gagal. Ini memberi bukti bahwa aturan tidak hanya tertulis di slide.</p></aside>
-    </section>
-
-    <section class="slide" data-title="Dua web berbagi aturan dari API yang sama">
-      <p class="eyebrow">09 · Pakai di produk</p>
-      <h2>Dua web berbagi aturan dari <span class="accent">API yang sama.</span></h2>
-      <div class="content"><div class="clients-layout">
-        <div class="client-column"><small>STAFFWEB / KARYAWAN</small><strong>Catat pesanan.<br>Jalankan antrean.</strong><p>Kasir melihat pekerjaan hari ini.</p></div>
-        <div class="client-column"><small>OWNERWEB / OWNER</small><strong>Pantau omzet.<br>Periksa persediaan.</strong><p>Owner membaca kondisi usaha.</p></div>
-        <div class="clients-shared">Keduanya memakai aturan yang sama lewat BiteFlow API.</div>
-      </div></div>
-      <aside class="speaker-notes"><p>Karyawan memakai StaffWeb untuk mencatat pesanan, melihat antrean, dan mengelola stok. Owner memakai OwnerWeb untuk melihat dashboard, laporan, dan persediaan. Keduanya mengakses API yang menjalankan use case pada Application dan aturan pada Domain. Dashboard owner terutama membaca serta merangkum data; ia tidak otomatis membutuhkan aggregate baru. Pembagian dua web mengikuti kebutuhan pengguna, bukan berarti kita punya dua model aturan bisnis yang terpisah.</p></aside>
-    </section>
-
-    <section class="slide" data-title="Dari diagram kita cek aturan sebelum menulis model">
-      <p class="eyebrow">10 · Kesimpulan</p>
-      <h2>Dari diagram, kita cek aturan <span class="accent">sebelum menulis model.</span></h2>
-      <div class="content"><div class="closing-line">Activity diagram memberi kita alurnya. <em>Aturan usaha</em> membantu kita memutuskan model DDD yang tepat.</div></div>
-      <aside class="speaker-notes"><p>Tutup dengan menegaskan proses penalarannya. Activity diagram membuat alur dan percabangan terlihat. Kita bertanya: benda mana yang punya identitas dan riwayat, nilai mana yang punya validasi, aksi mana yang mengubah benda itu, dan aksi mana yang menyentuh beberapa aggregate. Jawabannya kita cocokkan dengan kebutuhan nyata, lalu wujudkan sebagai domain model dan tes. Repo menunjukkan hubungan diagram, presentasi, dan kode saat ini; repo tidak membuktikan urutan historis apakah diagram dibuat sebelum implementasi.</p></aside>
-    </section>
-
-    <section class="slide showcase-slide" data-title="Dua tampilan BiteFlow untuk kerja harian">
-      <p class="eyebrow">11 · Hasil aplikasi</p>
-      <h2>Dua tampilan BiteFlow untuk <span class="accent">kerja harian.</span></h2>
-      <div class="showcase-content">
-        <div class="phone-group"><div class="phone-label"><span></span>Web karyawan</div>
-          <div class="phone">
-            <div class="phone-top"><img src="assets/biteflow-horizontal.svg" alt="BiteFlow"><span>Catat Pesanan</span></div>
-            <div class="phone-body">
-              <div class="phone-hero"><small>Sisa Adonan · Antrean Aktif</small><strong>14,5 kg &nbsp; 3 aktif</strong></div>
-              <div class="phone-card"><div class="phone-card-title"><span>Porsi Cimol</span><span>1 antrean</span></div><div class="choice-row"><span>Kecil</span><span class="selected">Sedang</span><span>Jumbo</span></div><p>Bumbu: Pedas, Bawang · Jumlah: 2</p></div>
-              <div class="phone-card"><div class="phone-card-title"><span>Total Pesanan</span><span>Rp 20.000</span></div><p>Adonan yang dipakai: 400 gram</p></div>
-              <div class="phone-button">Simpan &amp; Buat Antrean</div>
-              <div class="phone-nav"><b>Pesanan</b><span>Antrean</span><span>Persediaan</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="phone-group"><div class="phone-label"><span></span>Web owner</div>
-          <div class="phone">
-            <div class="phone-top"><img src="assets/biteflow-horizontal.svg" alt="BiteFlow"><span>Dashboard</span></div>
-            <div class="phone-body">
-              <div class="phone-hero"><small>Total Omzet Hari Ini</small><strong>Rp 325.000</strong><div class="mini-metrics"><span>Selesai<b>12</b></span><span>Aktif<b>3</b></span><span>Batal<b>1</b></span></div></div>
-              <div class="phone-card"><div class="phone-card-title"><span>Ringkasan Stok Adonan</span><span>Aman</span></div><p>14,5 kg tersisa · 3.500 gram terpakai</p></div>
-              <div class="phone-card"><div class="phone-card-title"><span>Estimasi Sisa per Porsi</span><span>Stok →</span></div><div class="choice-row"><span>Kecil<br>145</span><span>Sedang<br>72</span><span>Jumbo<br>48</span></div></div>
-              <div class="phone-nav"><b>Dashboard</b><span>Stok</span><span>Laporan</span></div>
-            </div>
-          </div>
-        </div>
-        <p class="showcase-caption">Cuplikan UI berdasarkan halaman aplikasi. Angka di layar ini adalah data contoh.</p>
-      </div>
-      <aside class="speaker-notes"><p>Inilah wujud akhir dari model yang tadi kita bahas. Web karyawan memakai alur CreateOrder untuk mencatat porsi, bumbu, jumlah, total, kebutuhan adonan, dan antrean. Web owner menampilkan omzet, status pesanan, dan ringkasan stok. Cuplikan di slide ini mengikuti struktur serta warna halaman StaffWeb dan OwnerWeb yang ada di project, dengan angka contoh agar tampilannya mudah dibaca. Saat demo langsung, buka aplikasi karyawan dan dashboard owner dari tautan deployment di README project.</p></aside>
-    </section>
+  <!-- Thin Top Progress Hairline -->
+  <div id="progress-wrap" class="fixed top-0 left-0 right-0 h-[3px] bg-white/10 z-50">
+    <div id="progress-bar" class="h-full bg-[#D95D39] transition-all duration-300" style="width: 9.09%"></div>
   </div>
-    <aside id="notes-panel" aria-label="Speaker Notes" hidden>
-      <div class="notes-head" id="notes-handle">
-        <div><strong>Speaker Notes</strong><span id="notes-title"></span></div>
-        <button id="notes-close" type="button" aria-label="Tutup Speaker Notes" title="Tutup">×</button>
+
+  <div id="app-shell">
+    <!-- Slide Viewport -->
+    <main id="stage-region">
+      <div id="deck-stage">
+
+        <!-- =================================================================
+             SLIDE 1 — COVER
+        ================================================================== -->
+        <section
+          class="slide is-active obsidian-canvas text-[#F8F7F4] flex flex-col justify-between p-16 relative"
+          data-title="Cover — BiteFlow DDD"
+          data-notes="Selamat pagi/siang semuanya. Hari ini kita membedah proyek BiteFlow untuk usaha Cimol Aa Arul. Kita akan mengikuti perjalanan nyata: mulai dari menggambar aktivitas Customer, Kasir, dan Koki di gerobak, menarik model Domain-Driven Design (DDD) langkah demi langkah, mengujinya secara otomatis, hingga menayangkan dua aplikasi web online."
+        >
+          <!-- Subtle ambient warmth -->
+          <div class="pointer-events-none absolute -top-24 right-12 w-[420px] h-[420px] rounded-full bg-[#D95D39]/15 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-32 left-16 w-[380px] h-[380px] rounded-full bg-[#2563EB]/12 blur-3xl"></div>
+
+          <!-- Header -->
+          <header class="relative z-10 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-[#D95D39] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none">
+                  <path d="M44 13 C 33 10, 22 14, 22 25 L 22 40 C 22 48.5, 28.5 54, 36 54 C 44 54, 50 48, 50 40.5 C 50 33, 44 27.5, 36 27.5 L 14 27.5"
+                        stroke="#F8F7F4" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="font-display text-xl font-bold tracking-tight">BiteFlow</span>
+            </div>
+            <span class="font-mono text-xs tracking-widest uppercase text-[#A8A49B]">
+              Studi Kasus • Cimol Aa Arul
+            </span>
+          </header>
+
+          <!-- Main Asymmetric Split -->
+          <div class="relative z-10 grid grid-cols-12 gap-12 items-end my-auto">
+            <div class="col-span-8">
+              <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#F08D6E] mb-6">
+                <span class="w-6 h-[2px] bg-[#D95D39]"></span>
+                Arsitektur Domain-Driven Design
+              </div>
+              <h1 class="font-display text-[54px] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#F8F7F4] mb-6">
+                BiteFlow mengubah alur gerobak menjadi aplikasi DDD.
+              </h1>
+              <p class="text-[19px] text-[#B8B4AA] leading-relaxed max-w-xl">
+                Dari aktivitas Customer, Kasir, dan Koki hingga dua aplikasi web yang aktif online.
+              </p>
+            </div>
+
+            <!-- Right Editorial Chapter Index -->
+            <div class="col-span-4 border-l border-white/15 pl-8 space-y-4">
+              <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8A867C]">Alur Cerita</div>
+              <div class="space-y-3 text-sm text-[#DDDAD2]">
+                <div class="flex items-baseline gap-3">
+                  <span class="font-mono text-xs text-[#F08D6E]">01</span>
+                  <span>Memetakan alur jualan nyata</span>
+                </div>
+                <div class="flex items-baseline gap-3">
+                  <span class="font-mono text-xs text-[#F08D6E]">02</span>
+                  <span>Menarik model DDD lewat 4 langkah</span>
+                </div>
+                <div class="flex items-baseline gap-3">
+                  <span class="font-mono text-xs text-[#F08D6E]">03</span>
+                  <span>Menyorot balik DDD ke diagram</span>
+                </div>
+                <div class="flex items-baseline gap-3">
+                  <span class="font-mono text-xs text-[#F08D6E]">04</span>
+                  <span>Menguji aturan &amp; merilis aplikasi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <footer class="relative z-10 flex items-center justify-between pt-6 border-t border-white/10 text-xs text-[#8A867C] font-mono">
+            <span>.NET 10 • ASP.NET Core • EF Core • xUnit • Tailwind CSS</span>
+            <span>01 / 11</span>
+          </footer>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 2 — ACTIVITY DIAGRAM (CUSTOMER | KASIR | KOKI)
+        ================================================================== -->
+        <section
+          class="slide paper-canvas flex flex-col justify-between px-14 py-11"
+          data-title="Alur jualan di gerobak"
+          data-notes="Kita tidak mulai dari merancang tabel database. Kita menggambar dulu alur nyata dari kiri ke kanan: Customer datang memilih porsi (Kecil/Sedang/Jumbo atau nominal bebas seperti 7 ribu) dan campur bumbu. Kasir mengecek apakah stok adonan masih cukup. Jika kurang, Kasir menolak pesanan. Jika cukup, Kasir memotong gram adonan, menghitung total harga, dan memberi nomor antrean A-001 (Menunggu). Koki mengambil antrean terdepan (Diproses), menggoreng, dan menabur bumbu. Terakhir, Kasir menyerahkan pesanan (Selesai). Perhatikan juga cabang batal: Customer hanya boleh batal sebelum Koki menggoreng."
+        >
+          <!-- Top Assertion Header -->
+          <header class="flex items-end justify-between">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent font-semibold mb-2">
+                01 • Titik Awal
+              </div>
+              <h2 class="font-display text-[34px] font-bold tracking-[-0.025em] text-ink leading-[1.15]">
+                Semua kebutuhan sistem lahir dari alur jualan di gerobak.
+              </h2>
+            </div>
+            <div class="flex items-center gap-4 text-xs text-muted pb-1">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cobalt"></span>Alur utama</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-accent"></span>Tolak / batal</span>
+            </div>
+          </header>
+
+          <!-- Clean Minimalist 3-Swimlane UML Activity Diagram -->
+          <div class="bg-surface rounded-2xl border border-line p-3 my-auto shadow-[0_2px_12px_rgba(20,20,19,0.04)]">
+            <svg viewBox="0 0 1168 412" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+              <defs>
+                <marker id="a-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#475569"/>
+                </marker>
+                <marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#2563EB"/>
+                </marker>
+                <marker id="a-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#15803D"/>
+                </marker>
+                <marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#D95D39"/>
+                </marker>
+              </defs>
+
+              <!-- Swimlane Rows -->
+              <rect x="0" y="0" width="1168" height="122" rx="10" fill="#FAFAF8"/>
+              <rect x="0" y="122" width="1168" height="168" fill="#FFFFFF"/>
+              <rect x="0" y="290" width="1168" height="122" rx="10" fill="#FAFAF8"/>
+              <rect x="1" y="1" width="1166" height="410" rx="10" fill="none" stroke="#E6E2D8" stroke-width="1.5"/>
+              <line x1="0" y1="122" x2="1168" y2="122" stroke="#E6E2D8" stroke-width="1.2"/>
+              <line x1="0" y1="290" x2="1168" y2="290" stroke="#E6E2D8" stroke-width="1.2"/>
+              <line x1="104" y1="0" x2="104" y2="412" stroke="#E6E2D8" stroke-width="1.2"/>
+
+              <!-- Lane Labels -->
+              <text x="52" y="59" text-anchor="middle" fill="#141413" font-size="13.5" font-weight="700">Customer</text>
+              <text x="52" y="75" text-anchor="middle" fill="#8A867C" font-size="10.5">Pembeli</text>
+
+              <text x="52" y="203" text-anchor="middle" fill="#141413" font-size="13.5" font-weight="700">Kasir</text>
+              <text x="52" y="219" text-anchor="middle" fill="#8A867C" font-size="10.5">Pencatat</text>
+
+              <text x="52" y="349" text-anchor="middle" fill="#141413" font-size="13.5" font-weight="700">Koki</text>
+              <text x="52" y="365" text-anchor="middle" fill="#8A867C" font-size="10.5">Penggoreng</text>
+
+              <!-- Connectors -->
+              <line x1="146" y1="61" x2="170" y2="61" stroke="#475569" stroke-width="1.8" marker-end="url(#a-ink)"/>
+              <line x1="254" y1="86" x2="254" y2="144" stroke="#2563EB" stroke-width="2" marker-end="url(#a-blue)"/>
+              <line x1="336" y1="173" x2="380" y2="173" stroke="#475569" stroke-width="1.8" marker-end="url(#a-ink)"/>
+
+              <!-- Tidak -->
+              <polyline points="420,205 420,254 360,254" fill="none" stroke="#D95D39" stroke-width="1.8" marker-end="url(#a-red)"/>
+              <text x="394" y="246" text-anchor="middle" fill="#D95D39" font-size="10.5" font-weight="700">Tidak</text>
+              <line x1="210" y1="254" x2="189" y2="254" stroke="#D95D39" stroke-width="1.8" marker-end="url(#a-red)"/>
+
+              <!-- Ya -->
+              <line x1="459" y1="173" x2="504" y2="173" stroke="#15803D" stroke-width="2" marker-end="url(#a-sage)"/>
+              <text x="480" y="164" text-anchor="middle" fill="#15803D" font-size="10.5" font-weight="700">Ya</text>
+
+              <!-- Kasir -> Customer A-001 -->
+              <line x1="578" y1="144" x2="578" y2="90" stroke="#2563EB" stroke-width="1.8" marker-end="url(#a-blue)"/>
+
+              <!-- Optional Cancel -->
+              <line x1="660" y1="61" x2="692" y2="61" stroke="#D95D39" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#a-red)"/>
+              <line x1="764" y1="84" x2="764" y2="227" stroke="#D95D39" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#a-red)"/>
+              <line x1="840" y1="253" x2="862" y2="253" stroke="#D95D39" stroke-width="1.8" marker-end="url(#a-red)"/>
+
+              <!-- Kasir -> Koki -->
+              <line x1="608" y1="203" x2="608" y2="320" stroke="#2563EB" stroke-width="2" marker-end="url(#a-blue)"/>
+              <line x1="696" y1="351" x2="742" y2="351" stroke="#475569" stroke-width="2" marker-end="url(#a-ink)"/>
+
+              <!-- Koki -> Kasir -> Customer -->
+              <polyline points="928,351 982,351 982,205" fill="none" stroke="#15803D" stroke-width="2" marker-end="url(#a-sage)"/>
+              <line x1="982" y1="145" x2="982" y2="90" stroke="#15803D" stroke-width="2" marker-end="url(#a-sage)"/>
+              <line x1="1064" y1="61" x2="1095" y2="61" stroke="#141413" stroke-width="1.8" marker-end="url(#a-ink)"/>
+
+              <!-- Nodes -->
+              <circle cx="136" cy="61" r="9.5" fill="#141413"/>
+
+              <rect x="174" y="36" width="162" height="50" rx="10" fill="#FFFFFF" stroke="#141413" stroke-width="1.6"/>
+              <text x="255" y="57" text-anchor="middle" fill="#141413" font-size="12.5" font-weight="700">Pesan Cimol</text>
+              <text x="255" y="74" text-anchor="middle" fill="#5C5A54" font-size="10.5">Porsi / harga + bumbu</text>
+
+              <rect x="174" y="148" width="162" height="50" rx="10" fill="#FFFFFF" stroke="#141413" stroke-width="1.6"/>
+              <text x="255" y="169" text-anchor="middle" fill="#141413" font-size="12.5" font-weight="700">Catat &amp; Cek Stok</text>
+              <text x="255" y="186" text-anchor="middle" fill="#5C5A54" font-size="10.5">Hitung butuh adonan</text>
+
+              <polygon points="420,141 459,173 420,205 381,173" fill="#FEF7E6" stroke="#B45309" stroke-width="1.8"/>
+              <text x="420" y="170" text-anchor="middle" fill="#141413" font-size="10.5" font-weight="700">Stok</text>
+              <text x="420" y="182" text-anchor="middle" fill="#141413" font-size="10.5" font-weight="700">Cukup?</text>
+
+              <rect x="210" y="233" width="146" height="42" rx="9" fill="#FDF1ED" stroke="#D95D39" stroke-width="1.5"/>
+              <text x="283" y="252" text-anchor="middle" fill="#B54220" font-size="11.5" font-weight="700">Tolak Pesanan</text>
+              <text x="283" y="266" text-anchor="middle" fill="#8A4B38" font-size="9.5">Stok tidak cukup</text>
+              <circle cx="174" cy="254" r="9.5" fill="#FFFFFF" stroke="#D95D39" stroke-width="1.8"/>
+              <circle cx="174" cy="254" r="5" fill="#D95D39"/>
+
+              <rect x="508" y="144" width="198" height="58" rx="10" fill="#EFF4FF" stroke="#2563EB" stroke-width="1.8"/>
+              <text x="607" y="166" text-anchor="middle" fill="#141413" font-size="12" font-weight="700">Potong Stok &amp; Buat A-001</text>
+              <text x="607" y="183" text-anchor="middle" fill="#2563EB" font-size="10.5" font-weight="600">Status: Menunggu</text>
+
+              <rect x="498" y="36" width="162" height="50" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+              <text x="579" y="57" text-anchor="middle" fill="#141413" font-size="12.5" font-weight="700">Terima No. A-001</text>
+              <text x="579" y="74" text-anchor="middle" fill="#5C5A54" font-size="10.5">Menunggu dipanggil</text>
+
+              <rect x="696" y="40" width="136" height="44" rx="9" fill="#FDF1ED" stroke="#D95D39" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <text x="764" y="59" text-anchor="middle" fill="#B54220" font-size="11" font-weight="700">Minta Batal?</text>
+              <text x="764" y="73" text-anchor="middle" fill="#8A4B38" font-size="9.5">Saat Menunggu</text>
+
+              <rect x="692" y="231" width="148" height="44" rx="9" fill="#FDF1ED" stroke="#D95D39" stroke-width="1.5"/>
+              <text x="766" y="250" text-anchor="middle" fill="#B54220" font-size="11" font-weight="700">Batalkan Pesanan</text>
+              <text x="766" y="264" text-anchor="middle" fill="#8A4B38" font-size="9.5">Kembalikan stok 1x</text>
+              <circle cx="876" cy="253" r="9.5" fill="#FFFFFF" stroke="#D95D39" stroke-width="1.8"/>
+              <circle cx="876" cy="253" r="5" fill="#D95D39"/>
+
+              <rect x="520" y="324" width="176" height="54" rx="10" fill="#FEF7E6" stroke="#B45309" stroke-width="1.8"/>
+              <text x="608" y="347" text-anchor="middle" fill="#141413" font-size="12.5" font-weight="700">Ambil Antrean Depan</text>
+              <text x="608" y="364" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="600">Status: Diproses</text>
+
+              <rect x="746" y="324" width="182" height="54" rx="10" fill="#FEF7E6" stroke="#B45309" stroke-width="1.8"/>
+              <text x="837" y="347" text-anchor="middle" fill="#141413" font-size="12.5" font-weight="700">Goreng &amp; Tabur Bumbu</text>
+              <text x="837" y="364" text-anchor="middle" fill="#5C5A54" font-size="10.5">Sesuai gram &amp; rasa</text>
+
+              <rect x="900" y="148" width="164" height="54" rx="10" fill="#ECFDF3" stroke="#15803D" stroke-width="1.8"/>
+              <text x="982" y="171" text-anchor="middle" fill="#141413" font-size="12.5" font-weight="700">Serahkan Pesanan</text>
+              <text x="982" y="188" text-anchor="middle" fill="#15803D" font-size="10.5" font-weight="600">Status: Selesai</text>
+
+              <rect x="900" y="36" width="164" height="50" rx="10" fill="#ECFDF3" stroke="#15803D" stroke-width="1.6"/>
+              <text x="982" y="57" text-anchor="middle" fill="#141413" font-size="12.5" font-weight="700">Terima Cimol</text>
+              <text x="982" y="74" text-anchor="middle" fill="#15803D" font-size="10.5" font-weight="600">Selesai dilayani</text>
+
+              <circle cx="1114" cy="61" r="11" fill="#FFFFFF" stroke="#141413" stroke-width="2.2"/>
+              <circle cx="1114" cy="61" r="6" fill="#141413"/>
+            </svg>
+          </div>
+
+          <!-- 3 Concise Anchor Points (<= 10 words each) -->
+          <div class="grid grid-cols-3 gap-6 pt-3 border-t border-line text-sm">
+            <div><strong class="text-ink">Customer</strong> <span class="text-muted">memilih porsi, menentukan bumbu, dan menunggu antrean.</span></div>
+            <div><strong class="text-ink">Kasir</strong> <span class="text-muted">mengecek adonan, memotong stok, dan menerbitkan antrean.</span></div>
+            <div class="flex items-center justify-between">
+              <span><strong class="text-ink">Koki</strong> <span class="text-muted">mengambil antrean terdepan lalu menggoreng cimol.</span></span>
+              <span class="font-mono text-xs text-subtle ml-3">02 / 11</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 3 — 4 LANGKAH MEMBENTUK DDD
+        ================================================================== -->
+        <section
+          class="slide paper-canvas flex flex-col justify-between p-16"
+          data-title="Empat pertanyaan membentuk DDD"
+          data-notes="Bagaimana cara kita mengubah gambar Activity Diagram tadi menjadi kode DDD? Kita memakai empat pertanyaan praktis seperti menyunting kalimat. Pertama, cari kata benda utama yang punya identitas unik — ini jadi Entity. Kedua, cari data kecil yang punya aturan ketat — ini jadi Value Object. Ketiga, ambil kata kerjanya lalu tempelkan ke bendanya — ini jadi Method. Keempat, pisahkan aksi yang mengubah dua benda sekaligus — ini jadi Domain Service. Mari kita terapkan langsung di tiga slide berikutnya."
+        >
+          <header>
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent font-semibold mb-3">
+              02 • Cara Membentuk DDD
+            </div>
+            <h2 class="font-display text-[40px] font-bold tracking-[-0.025em] text-ink leading-[1.12] max-w-4xl">
+              Kita membentuk DDD dengan membedah diagram lewat empat pertanyaan.
+            </h2>
+          </header>
+
+          <!-- Clean Swiss Editorial 4-Column Hairline Grid -->
+          <div class="grid grid-cols-4 gap-8 my-auto pt-4">
+            <div class="border-t-2 border-cobalt pt-6 flex flex-col justify-between min-h-[250px]">
+              <div>
+                <div class="font-mono text-xs font-bold text-cobalt mb-3">01 • KATA BENDA</div>
+                <p class="font-display text-xl font-bold text-ink leading-snug mb-3">
+                  Benda apa yang punya identitas unik?
+                </p>
+                <p class="text-sm text-muted leading-relaxed">
+                  Pesanan, stok adonan, porsi, dan akun staf.
+                </p>
+              </div>
+              <div class="font-mono text-xs font-bold text-ink pt-4 border-t border-line">→ Entity</div>
+            </div>
+
+            <div class="border-t-2 border-amberTone pt-6 flex flex-col justify-between min-h-[250px]">
+              <div>
+                <div class="font-mono text-xs font-bold text-amberTone mb-3">02 • NILAI KETAT</div>
+                <p class="font-display text-xl font-bold text-ink leading-snug mb-3">
+                  Data kecil apa yang punya aturan?
+                </p>
+                <p class="text-sm text-muted leading-relaxed">
+                  Nominal uang, nomor A-001, dan lima bumbu.
+                </p>
+              </div>
+              <div class="font-mono text-xs font-bold text-ink pt-4 border-t border-line">→ Value Object</div>
+            </div>
+
+            <div class="border-t-2 border-sage pt-6 flex flex-col justify-between min-h-[250px]">
+              <div>
+                <div class="font-mono text-xs font-bold text-sage mb-3">03 • KATA KERJA</div>
+                <p class="font-display text-xl font-bold text-ink leading-snug mb-3">
+                  Aksi apa yang mengubah benda itu?
+                </p>
+                <p class="text-sm text-muted leading-relaxed">
+                  Mulai goreng, selesaikan, batalkan, potong stok.
+                </p>
+              </div>
+              <div class="font-mono text-xs font-bold text-ink pt-4 border-t border-line">→ Method</div>
+            </div>
+
+            <div class="border-t-2 border-plum pt-6 flex flex-col justify-between min-h-[250px]">
+              <div>
+                <div class="font-mono text-xs font-bold text-plum mb-3">04 • AKSI GABUNGAN</div>
+                <p class="font-display text-xl font-bold text-ink leading-snug mb-3">
+                  Proses mana yang mengubah dua benda?
+                </p>
+                <p class="text-sm text-muted leading-relaxed">
+                  Buat pesanan sambil memotong stok adonan.
+                </p>
+              </div>
+              <div class="font-mono text-xs font-bold text-ink pt-4 border-t border-line">→ Domain Service</div>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-5 border-t border-line text-sm text-muted">
+            <span>Kita membaca bahasa lapangan dulu, bukan langsung menebak tabel database.</span>
+            <span class="font-mono text-xs text-subtle">03 / 11</span>
+          </footer>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 4 — LANGKAH 1 & 2: ENTITY & VALUE OBJECT
+        ================================================================== -->
+        <section
+          class="slide paper-canvas flex flex-col justify-between p-16"
+          data-title="Empat Entity & tiga Value Object"
+          data-notes="Perhatikan satu kalimat kunci dari Activity Diagram: 'Kasir mencatat Pesanan berisi Porsi + Bumbu & Harga, mengecek Stok Adonan, lalu memberi Nomor A-001.' Dari sini kita memisahkan dua kelompok. Entity punya identitas sendiri: Pesanan #1 berbeda dengan Pesanan #2 meski isinya sama, sehingga lahir Order (+ OrderItem), CimolStock (+ StockMovement), MenuVariant, dan UserAccount. Value Object cukup dinilai dari isinya: Rp 5.000 sama dengan Rp 5.000 lain dan menolak angka negatif (Money), nomor harian otomatis A-001 (QueueNumber), serta 5 bumbu sah yang menolak rasa asing seperti Coklat (FlavorMix)."
+        >
+          <header>
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent font-semibold mb-3">
+              03 • Langkah 1 &amp; 2
+            </div>
+            <h2 class="font-display text-[38px] font-bold tracking-[-0.025em] text-ink leading-[1.15]">
+              Kata benda di diagram membentuk empat Entity dan tiga Value Object.
+            </h2>
+          </header>
+
+          <!-- Balanced 50 / 50 Split -->
+          <div class="grid grid-cols-12 gap-12 items-center my-auto">
+            <!-- Left: Quote + 3 Short Active Points -->
+            <div class="col-span-5 space-y-7">
+              <div class="bg-surface border border-line rounded-xl p-5 text-sm leading-relaxed text-ink">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-subtle mb-2">Kutipan dari Diagram</div>
+                "Kasir mencatat <span class="bg-cobaltSoft text-cobalt font-semibold px-1.5 py-0.5 rounded">Pesanan</span> berisi
+                <span class="bg-cobaltSoft text-cobalt font-semibold px-1.5 py-0.5 rounded">Porsi</span>,
+                <span class="bg-amberSoft text-amberTone font-semibold px-1.5 py-0.5 rounded">Bumbu</span> &amp;
+                <span class="bg-amberSoft text-amberTone font-semibold px-1.5 py-0.5 rounded">Harga</span>, mengecek
+                <span class="bg-cobaltSoft text-cobalt font-semibold px-1.5 py-0.5 rounded">Stok</span>, lalu memberi
+                <span class="bg-amberSoft text-amberTone font-semibold px-1.5 py-0.5 rounded">No. A-001</span>."
+              </div>
+
+              <ul class="space-y-4 text-[17px] text-ink leading-snug">
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-cobalt mt-2.5 shrink-0"></span>
+                  <span><strong>Entity</strong> melacak objek unik seperti pesanan dan stok.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-amberTone mt-2.5 shrink-0"></span>
+                  <span><strong>Value Object</strong> mengunci aturan uang, antrean, dan bumbu.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-ink mt-2.5 shrink-0"></span>
+                  <span>Pemisahan ini mencegah validasi berulang di banyak tempat.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Right: Clean Visual Blueprint -->
+            <div class="col-span-7 grid grid-cols-2 gap-5">
+              <!-- Entity Column -->
+              <div class="bg-surface rounded-2xl border border-line p-6 shadow-[0_2px_10px_rgba(20,20,19,0.03)]">
+                <div class="font-mono text-xs font-bold uppercase tracking-wider text-cobalt mb-4">4 Entity Utama</div>
+                <div class="space-y-3">
+                  <div class="pb-3 border-b border-line">
+                    <div class="font-mono text-sm font-bold text-ink">Order <span class="text-xs font-normal text-subtle">+ OrderItem</span></div>
+                    <div class="text-xs text-muted mt-0.5">Pesanan &amp; daftar porsi</div>
+                  </div>
+                  <div class="pb-3 border-b border-line">
+                    <div class="font-mono text-sm font-bold text-ink">CimolStock <span class="text-xs font-normal text-subtle">+ Movement</span></div>
+                    <div class="text-xs text-muted mt-0.5">Adonan (gram) &amp; riwayat</div>
+                  </div>
+                  <div class="pb-3 border-b border-line">
+                    <div class="font-mono text-sm font-bold text-ink">MenuVariant</div>
+                    <div class="text-xs text-muted mt-0.5">Kecil, Sedang, Jumbo</div>
+                  </div>
+                  <div>
+                    <div class="font-mono text-sm font-bold text-ink">UserAccount</div>
+                    <div class="text-xs text-muted mt-0.5">Karyawan &amp; Owner</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Value Object Column -->
+              <div class="bg-surface rounded-2xl border border-line p-6 shadow-[0_2px_10px_rgba(20,20,19,0.03)]">
+                <div class="font-mono text-xs font-bold uppercase tracking-wider text-amberTone mb-4">3 Value Object</div>
+                <div class="space-y-4">
+                  <div class="pb-4 border-b border-line">
+                    <div class="font-mono text-sm font-bold text-ink">Money</div>
+                    <div class="text-xs text-muted mt-0.5">Menolak nominal negatif</div>
+                  </div>
+                  <div class="pb-4 border-b border-line">
+                    <div class="font-mono text-sm font-bold text-ink">QueueNumber</div>
+                    <div class="text-xs text-muted mt-0.5">Format harian A-001</div>
+                  </div>
+                  <div>
+                    <div class="font-mono text-sm font-bold text-ink">FlavorMix</div>
+                    <div class="text-xs text-muted mt-0.5">Validasi lima bumbu sah</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-5 border-t border-line text-xs font-mono text-subtle">
+            <span>BiteFlow.Domain / Entities &amp; ValueObjects</span>
+            <span>04 / 11</span>
+          </footer>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 5 — LANGKAH 3: METHOD & STATE MACHINE
+        ================================================================== -->
+        <section
+          class="slide paper-canvas flex flex-col justify-between p-16"
+          data-title="Entity menjaga aturannya sendiri"
+          data-notes="Ini bedanya DDD dengan CRUD biasa. Kita tidak membiarkan controller atau tampilan mengubah status seenaknya. Setiap properti memakai private set. Untuk menggeser pesanan, kode wajib memanggil order.StartProcessing() saat Koki mulai menggoreng, lalu order.Complete() saat Kasir menyerahkan cimol. Jika ada yang lompat dari Menunggu langsung ke Selesai, Order melempar DomainException. Contoh lain: Order.AddCustomItem() mendukung pembeli dengan nominal bebas (minimal Rp 1.000) dan otomatis menghitung 20 gram adonan per Rp 1.000. Begitu juga CimolStock yang langsung membuat StockMovement di tiap pengurangan atau koreksi."
+        >
+          <header>
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent font-semibold mb-3">
+              04 • Langkah 3
+            </div>
+            <h2 class="font-display text-[38px] font-bold tracking-[-0.025em] text-ink leading-[1.15]">
+              Setiap Entity menjaga aturannya sendiri tanpa bergantung pada UI.
+            </h2>
+          </header>
+
+          <!-- Clean Center State Machine Diagram -->
+          <div class="bg-surface rounded-2xl border border-line px-10 py-8 my-auto shadow-[0_2px_12px_rgba(20,20,19,0.04)]">
+            <div class="grid grid-cols-11 items-center gap-3 text-center">
+              <div class="col-span-3 rounded-xl bg-amberSoft border border-[#E8C97E] py-5 px-4">
+                <div class="font-display text-xl font-bold text-ink">Menunggu</div>
+                <div class="font-mono text-xs text-amberTone mt-1">Order baru tercatat</div>
+              </div>
+
+              <div class="col-span-1 flex flex-col items-center">
+                <span class="font-mono text-[10px] text-cobalt font-semibold mb-1">StartProcessing()</span>
+                <div class="w-full h-[2px] bg-cobalt"></div>
+              </div>
+
+              <div class="col-span-3 rounded-xl bg-cobaltSoft border border-[#B5CEFA] py-5 px-4">
+                <div class="font-display text-xl font-bold text-ink">Diproses</div>
+                <div class="font-mono text-xs text-cobalt mt-1">Koki menggoreng</div>
+              </div>
+
+              <div class="col-span-1 flex flex-col items-center">
+                <span class="font-mono text-[10px] text-sage font-semibold mb-1">Complete()</span>
+                <div class="w-full h-[2px] bg-sage"></div>
+              </div>
+
+              <div class="col-span-3 rounded-xl bg-sageSoft border border-[#9DE2B6] py-5 px-4">
+                <div class="font-display text-xl font-bold text-ink">Selesai</div>
+                <div class="font-mono text-xs text-sage mt-1">Masuk omzet harian</div>
+              </div>
+            </div>
+
+            <!-- Cancel Branch -->
+            <div class="mt-6 pt-5 border-t border-line flex items-center gap-4">
+              <span class="font-mono text-xs font-bold text-accent">↳ Khusus dari Menunggu: Cancel()</span>
+              <span class="px-3 py-1 rounded-lg bg-accentSoft border border-[#F0B9A7] text-accent font-mono text-xs font-bold">Dibatalkan</span>
+              <span class="text-xs text-muted ml-auto">Transisi ilegal langsung melempar <code class="font-mono text-ink">DomainException</code></span>
+            </div>
+          </div>
+
+          <!-- 3 Short Active Points (<= 10 words each) -->
+          <div class="grid grid-cols-3 gap-8 pt-2">
+            <div class="border-t-2 border-ink pt-3.5 text-[16px] text-ink leading-snug">
+              <code class="font-mono text-sm font-bold text-cobalt">Order</code> memaksa urutan status dari Menunggu sampai Selesai.
+            </div>
+            <div class="border-t-2 border-ink pt-3.5 text-[16px] text-ink leading-snug">
+              <code class="font-mono text-sm font-bold text-accent">Order</code> menolak pembatalan jika Koki sudah mulai menggoreng.
+            </div>
+            <div class="border-t-2 border-ink pt-3.5 text-[16px] text-ink leading-snug">
+              <code class="font-mono text-sm font-bold text-sage">CimolStock</code> melarang saldo minus dan mencatat tiap mutasi.
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-4 border-t border-line text-xs font-mono text-subtle">
+            <span>BiteFlow.Domain / Entities / Order.cs &amp; CimolStock.cs</span>
+            <span>05 / 11</span>
+          </footer>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 6 — LANGKAH 4: ORDERDOMAINSERVICE
+        ================================================================== -->
+        <section
+          class="slide paper-canvas flex flex-col justify-between p-16"
+          data-title="OrderDomainService menyatukan pesanan & stok"
+          data-notes="Pertanyaan klasik saat mendesain DDD: kenapa potongan stok tidak kita masukkan saja ke dalam class Order? Jawabannya karena Order hanya mengurus daftar item, total harga, dan status antrean — bukan saldo gudang adonan. Sebaliknya, CimolStock tidak perlu tahu detail pesanan. Karena aksi buat pesanan dan batal pesanan mengubah keduanya sekaligus, kita membuat OrderDomainService. Saat buat pesanan, layanan ini mengecek stok cukup lalu memotong adonan dan menghasilkan StockMovement. Saat batal, layanan ini membatalkan Order, mengembalikan gram adonan, dan menyalakan flag IsStockRestored agar stok tidak pernah kembali dua kali."
+        >
+          <header>
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent font-semibold mb-3">
+              05 • Langkah 4
+            </div>
+            <h2 class="font-display text-[38px] font-bold tracking-[-0.025em] text-ink leading-[1.15]">
+              OrderDomainService menyatukan perubahan pesanan dan stok.
+            </h2>
+          </header>
+
+          <!-- Asymmetric 45 / 55 Split -->
+          <div class="grid grid-cols-12 gap-12 items-center my-auto">
+            <!-- Left: 3 Short Active Bullets -->
+            <div class="col-span-5 space-y-6">
+              <ul class="space-y-5 text-[18px] text-ink leading-snug">
+                <li class="flex items-start gap-3.5">
+                  <span class="font-mono text-xs font-bold text-plum mt-1.5">01</span>
+                  <span>Transaksi pesan mengubah <code class="font-mono text-base font-bold">Order</code> dan <code class="font-mono text-base font-bold">CimolStock</code> bersamaan.</span>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span class="font-mono text-xs font-bold text-plum mt-1.5">02</span>
+                  <span>Layanan ini mengecek kecukupan adonan sebelum memotong stok.</span>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span class="font-mono text-xs font-bold text-plum mt-1.5">03</span>
+                  <span>Pembatalan mengembalikan gram adonan tepat satu kali saja.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Right: Crisp 3-Node Architecture Diagram -->
+            <div class="col-span-7 bg-surface rounded-2xl border border-line p-8 shadow-[0_2px_12px_rgba(20,20,19,0.04)]">
+              <div class="grid grid-cols-11 items-center gap-2">
+                <div class="col-span-3 rounded-xl bg-cobaltSoft border border-[#B5CEFA] p-4 text-center">
+                  <div class="font-mono text-base font-bold text-ink">Order</div>
+                  <div class="text-[11px] text-muted mt-1">Item &amp; Status</div>
+                </div>
+
+                <div class="col-span-1 text-center font-mono text-plum font-bold text-lg">⇄</div>
+
+                <div class="col-span-3 rounded-xl bg-ink text-[#F8F7F4] p-4 text-center shadow-lg">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-[#F08D6E] mb-1">Koordinator</div>
+                  <div class="font-mono text-xs font-bold">OrderDomainService</div>
+                </div>
+
+                <div class="col-span-1 text-center font-mono text-plum font-bold text-lg">⇄</div>
+
+                <div class="col-span-3 rounded-xl bg-sageSoft border border-[#9DE2B6] p-4 text-center">
+                  <div class="font-mono text-base font-bold text-ink">CimolStock</div>
+                  <div class="text-[11px] text-muted mt-1">Saldo Gram</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-line text-xs">
+                <div class="p-3.5 rounded-xl bg-paper border border-line">
+                  <div class="font-mono font-bold text-ink mb-1">CreateOrderWithStockDeduction()</div>
+                  <div class="text-muted">Cek adonan → potong stok → terbitkan Order.</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-paper border border-line">
+                  <div class="font-mono font-bold text-ink mb-1">CancelOrderAndRestoreStock()</div>
+                  <div class="text-muted">Batal Order → balikin adonan → kunci flag 1x.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-5 border-t border-line text-xs font-mono text-subtle">
+            <span>Final BiteFlow.Domain: 4 Entity • 3 Value Object • 1 Domain Service • 2 Event • 6 Interface</span>
+            <span>06 / 11</span>
+          </footer>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 7 — INTERACTIVE SPOTLIGHT BACK TO ACTIVITY DIAGRAM
+        ================================================================== -->
+        <section
+          class="slide paper-canvas flex flex-col justify-between px-12 py-10"
+          data-title="Sorot balik DDD ke Activity Diagram"
+          data-notes="Sekarang kita buktikan bahwa DDD kita bukan teori mengawang. Klik empat tombol filter di kanan atas satu per satu saat presentasi: (1) Klik Order & Status untuk menyorot seluruh perjalanan pesanan dari Customer sampai Selesai. (2) Klik Value Objects untuk melihat tepat 3 titik data ketat: harga & bumbu saat pesan, nomor A-001, dan racikan bumbu Koki. (3) Klik CimolStock untuk melihat area Kasir yang mengecek, menolak, memotong, dan mengembalikan adonan. (4) Klik OrderDomainService untuk menyorot dua kotak ungu tempat Order dan CimolStock berubah bersamaan."
+        >
+          <!-- Header + Clean Segmented Filter -->
+          <header class="flex items-end justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent font-semibold mb-1.5">
+                06 • Sorot Balik ke Diagram (Interaktif)
+              </div>
+              <h2 class="font-display text-[30px] font-bold tracking-[-0.025em] text-ink leading-[1.15]">
+                Setiap komponen DDD menempel tepat pada proses asalnya.
+              </h2>
+            </div>
+
+            <div id="spot-filters" class="flex items-center gap-1.5 bg-surface p-1.5 rounded-xl border border-line">
+              <button type="button" data-filter="all" class="spot-btn is-selected px-3 py-1.5 rounded-lg text-xs font-semibold border border-transparent transition cursor-pointer">
+                Semua
+              </button>
+              <button type="button" data-filter="order" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-cobalt bg-cobaltSoft border border-transparent hover:border-cobalt/30 transition cursor-pointer">
+                Order &amp; Status
+              </button>
+              <button type="button" data-filter="vo" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-amberTone bg-amberSoft border border-transparent hover:border-amberTone/30 transition cursor-pointer">
+                Value Objects
+              </button>
+              <button type="button" data-filter="stock" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sage bg-sageSoft border border-transparent hover:border-sage/30 transition cursor-pointer">
+                CimolStock
+              </button>
+              <button type="button" data-filter="service" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-plum bg-plumSoft border border-transparent hover:border-plum/30 transition cursor-pointer">
+                DomainService
+              </button>
+            </div>
+          </header>
+
+          <!-- Annotated Activity Diagram -->
+          <div class="bg-surface rounded-2xl border border-line p-2.5 my-auto shadow-[0_2px_12px_rgba(20,20,19,0.04)]">
+            <svg id="ddd-map-svg" viewBox="0 0 1168 440" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+              <defs>
+                <marker id="s-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#475569"/>
+                </marker>
+                <marker id="s-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#2563EB"/>
+                </marker>
+                <marker id="s-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#15803D"/>
+                </marker>
+                <marker id="s-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#D95D39"/>
+                </marker>
+              </defs>
+
+              <!-- Swimlane Frame -->
+              <rect x="0" y="0" width="1168" height="132" rx="10" fill="#FAFAF8"/>
+              <rect x="0" y="132" width="1168" height="178" fill="#FFFFFF"/>
+              <rect x="0" y="310" width="1168" height="130" rx="10" fill="#FAFAF8"/>
+              <rect x="1" y="1" width="1166" height="438" rx="10" fill="none" stroke="#E6E2D8" stroke-width="1.5"/>
+              <line x1="0" y1="132" x2="1168" y2="132" stroke="#E6E2D8" stroke-width="1.2"/>
+              <line x1="0" y1="310" x2="1168" y2="310" stroke="#E6E2D8" stroke-width="1.2"/>
+              <line x1="104" y1="0" x2="104" y2="440" stroke="#E6E2D8" stroke-width="1.2"/>
+
+              <text x="52" y="64" text-anchor="middle" fill="#141413" font-size="13.5" font-weight="700">Customer</text>
+              <text x="52" y="80" text-anchor="middle" fill="#8A867C" font-size="10.5">Pembeli</text>
+              <text x="52" y="218" text-anchor="middle" fill="#141413" font-size="13.5" font-weight="700">Kasir</text>
+              <text x="52" y="234" text-anchor="middle" fill="#8A867C" font-size="10.5">Pencatat</text>
+              <text x="52" y="372" text-anchor="middle" fill="#141413" font-size="13.5" font-weight="700">Koki</text>
+              <text x="52" y="388" text-anchor="middle" fill="#8A867C" font-size="10.5">Penggoreng</text>
+
+              <!-- 2 Cross-Aggregate Zones (OrderDomainService) -->
+              <g class="map-item" data-ddd="service">
+                <rect x="372" y="138" width="342" height="94" rx="12" fill="#F5F3FF" fill-opacity="0.7" stroke="#6D28D9" stroke-width="1.8" stroke-dasharray="6,4"/>
+                <rect x="684" y="233" width="164" height="71" rx="12" fill="#F5F3FF" fill-opacity="0.7" stroke="#6D28D9" stroke-width="1.8" stroke-dasharray="6,4"/>
+              </g>
+
+              <!-- Connectors -->
+              <g class="map-item" data-ddd="order vo">
+                <line x1="146" y1="74" x2="170" y2="74" stroke="#475569" stroke-width="1.8" marker-end="url(#s-ink)"/>
+                <line x1="255" y1="99" x2="255" y2="160" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s-blue)"/>
+              </g>
+              <g class="map-item" data-ddd="stock service">
+                <line x1="336" y1="189" x2="380" y2="189" stroke="#475569" stroke-width="1.8" marker-end="url(#s-ink)"/>
+                <polyline points="420,221 420,270 360,270" fill="none" stroke="#D95D39" stroke-width="1.8" marker-end="url(#s-red)"/>
+                <line x1="210" y1="270" x2="189" y2="270" stroke="#D95D39" stroke-width="1.8" marker-end="url(#s-red)"/>
+                <line x1="459" y1="189" x2="504" y2="189" stroke="#15803D" stroke-width="2" marker-end="url(#s-sage)"/>
+              </g>
+              <g class="map-item" data-ddd="order vo">
+                <line x1="579" y1="158" x2="579" y2="103" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s-blue)"/>
+              </g>
+              <g class="map-item" data-ddd="order stock service">
+                <line x1="660" y1="74" x2="692" y2="74" stroke="#D95D39" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#s-red)"/>
+                <line x1="766" y1="96" x2="766" y2="236" stroke="#D95D39" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#s-red)"/>
+                <line x1="840" y1="260" x2="862" y2="260" stroke="#D95D39" stroke-width="1.8" marker-end="url(#s-red)"/>
+              </g>
+              <g class="map-item" data-ddd="order">
+                <line x1="608" y1="219" x2="608" y2="332" stroke="#2563EB" stroke-width="1.8" marker-end="url(#s-blue)"/>
+                <line x1="696" y1="362" x2="742" y2="362" stroke="#475569" stroke-width="1.8" marker-end="url(#s-ink)"/>
+                <polyline points="928,362 982,362 982,221" fill="none" stroke="#15803D" stroke-width="1.8" marker-end="url(#s-sage)"/>
+                <line x1="982" y1="160" x2="982" y2="103" stroke="#15803D" stroke-width="1.8" marker-end="url(#s-sage)"/>
+                <line x1="1064" y1="74" x2="1095" y2="74" stroke="#141413" stroke-width="1.8" marker-end="url(#s-ink)"/>
+              </g>
+
+              <circle cx="136" cy="74" r="9" fill="#141413"/>
+
+              <!-- A1 -->
+              <g class="map-item" data-ddd="order vo">
+                <rect x="174" y="49" width="162" height="50" rx="10" fill="#FFFFFF" stroke="#141413" stroke-width="1.6"/>
+                <text x="255" y="70" text-anchor="middle" fill="#141413" font-size="12" font-weight="700">Pesan Cimol</text>
+                <text x="255" y="87" text-anchor="middle" fill="#5C5A54" font-size="10">Porsi / harga + bumbu</text>
+                <rect x="174" y="23" width="102" height="19" rx="5" fill="#FEF7E6" stroke="#B45309"/>
+                <text x="225" y="36" text-anchor="middle" fill="#B45309" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">Money+FlavorMix</text>
+                <rect x="280" y="23" width="76" height="19" rx="5" fill="#EFF4FF" stroke="#2563EB"/>
+                <text x="318" y="36" text-anchor="middle" fill="#2563EB" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">MenuVariant</text>
+              </g>
+
+              <!-- K1 -->
+              <g class="map-item" data-ddd="order stock">
+                <rect x="174" y="164" width="162" height="50" rx="10" fill="#FFFFFF" stroke="#141413" stroke-width="1.6"/>
+                <text x="255" y="185" text-anchor="middle" fill="#141413" font-size="12" font-weight="700">Catat &amp; Cek Stok</text>
+                <text x="255" y="202" text-anchor="middle" fill="#5C5A54" font-size="10">Hitung butuh adonan</text>
+                <rect x="174" y="140" width="76" height="19" rx="5" fill="#EFF4FF" stroke="#2563EB"/>
+                <text x="212" y="153" text-anchor="middle" fill="#2563EB" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">Order+Item</text>
+                <rect x="254" y="140" width="82" height="19" rx="5" fill="#ECFDF3" stroke="#15803D"/>
+                <text x="295" y="153" text-anchor="middle" fill="#15803D" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">CimolStock</text>
+              </g>
+
+              <!-- D1 -->
+              <g class="map-item" data-ddd="stock service">
+                <polygon points="420,157 459,189 420,221 381,189" fill="#FEF7E6" stroke="#B45309" stroke-width="1.8"/>
+                <text x="420" y="186" text-anchor="middle" fill="#141413" font-size="10" font-weight="700">Stok</text>
+                <text x="420" y="198" text-anchor="middle" fill="#141413" font-size="10" font-weight="700">Cukup?</text>
+              </g>
+
+              <!-- Reject -->
+              <g class="map-item" data-ddd="stock service">
+                <rect x="210" y="249" width="146" height="42" rx="9" fill="#FDF1ED" stroke="#D95D39" stroke-width="1.5"/>
+                <text x="283" y="268" text-anchor="middle" fill="#B54220" font-size="11" font-weight="700">Tolak Pesanan</text>
+                <text x="283" y="282" text-anchor="middle" fill="#8A4B38" font-size="9" font-family="JetBrains Mono, monospace">DomainException</text>
+                <circle cx="174" cy="270" r="9" fill="#FFFFFF" stroke="#D95D39" stroke-width="1.8"/>
+                <circle cx="174" cy="270" r="4.5" fill="#D95D39"/>
+              </g>
+
+              <!-- K2 -->
+              <g class="map-item" data-ddd="order vo stock service">
+                <rect x="508" y="160" width="198" height="58" rx="10" fill="#EFF4FF" stroke="#2563EB" stroke-width="1.8"/>
+                <text x="607" y="181" text-anchor="middle" fill="#141413" font-size="11.5" font-weight="700">Potong Stok &amp; Buat A-001</text>
+                <text x="607" y="197" text-anchor="middle" fill="#2563EB" font-size="10" font-weight="600">Status: Menunggu</text>
+                <text x="607" y="211" text-anchor="middle" fill="#15803D" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">+ StockMovement (-g)</text>
+                <rect x="498" y="140" width="132" height="18" rx="5" fill="#6D28D9"/>
+                <text x="564" y="152" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">OrderDomainService</text>
+                <rect x="634" y="140" width="72" height="18" rx="5" fill="#15803D"/>
+                <text x="670" y="152" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">CimolStock</text>
+              </g>
+
+              <!-- C2 -->
+              <g class="map-item" data-ddd="order vo">
+                <rect x="498" y="49" width="162" height="50" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+                <text x="579" y="70" text-anchor="middle" fill="#141413" font-size="12" font-weight="700">Terima No. A-001</text>
+                <text x="579" y="87" text-anchor="middle" fill="#5C5A54" font-size="10">Menunggu dipanggil</text>
+                <rect x="524" y="23" width="110" height="19" rx="5" fill="#FEF7E6" stroke="#B45309"/>
+                <text x="579" y="36" text-anchor="middle" fill="#B45309" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">QueueNumber (VO)</text>
+              </g>
+
+              <!-- Cancel Pill -->
+              <g class="map-item" data-ddd="order service">
+                <rect x="696" y="52" width="136" height="44" rx="9" fill="#FDF1ED" stroke="#D95D39" stroke-width="1.4" stroke-dasharray="4,3"/>
+                <text x="764" y="71" text-anchor="middle" fill="#B54220" font-size="11" font-weight="700">Minta Batal?</text>
+                <text x="764" y="85" text-anchor="middle" fill="#8A4B38" font-size="9.5">Saat Menunggu</text>
+              </g>
+
+              <!-- K_cancel -->
+              <g class="map-item" data-ddd="order stock service">
+                <rect x="692" y="238" width="148" height="44" rx="9" fill="#FDF1ED" stroke="#D95D39" stroke-width="1.5"/>
+                <text x="766" y="257" text-anchor="middle" fill="#B54220" font-size="11" font-weight="700">Batal &amp; Balikin Stok</text>
+                <text x="766" y="271" text-anchor="middle" fill="#15803D" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">+ StockMovement (+g)</text>
+                <rect x="698" y="285" width="136" height="17" rx="5" fill="#6D28D9"/>
+                <text x="766" y="297" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">OrderDomainService</text>
+                <circle cx="876" cy="260" r="9" fill="#FFFFFF" stroke="#D95D39" stroke-width="1.8"/>
+                <circle cx="876" cy="260" r="4.5" fill="#D95D39"/>
+              </g>
+
+              <!-- O1 -->
+              <g class="map-item" data-ddd="order">
+                <rect x="520" y="336" width="176" height="52" rx="10" fill="#FEF7E6" stroke="#B45309" stroke-width="1.8"/>
+                <text x="608" y="358" text-anchor="middle" fill="#141413" font-size="12" font-weight="700">Ambil Antrean Depan</text>
+                <text x="608" y="375" text-anchor="middle" fill="#B45309" font-size="10" font-weight="600">Status: Diproses</text>
+                <rect x="530" y="394" width="156" height="19" rx="5" fill="#EFF4FF" stroke="#2563EB"/>
+                <text x="608" y="407" text-anchor="middle" fill="#2563EB" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">Order.StartProcessing()</text>
+              </g>
+
+              <!-- O2 -->
+              <g class="map-item" data-ddd="vo">
+                <rect x="746" y="336" width="182" height="52" rx="10" fill="#FEF7E6" stroke="#B45309" stroke-width="1.8"/>
+                <text x="837" y="358" text-anchor="middle" fill="#141413" font-size="12" font-weight="700">Goreng &amp; Tabur Bumbu</text>
+                <text x="837" y="375" text-anchor="middle" fill="#5C5A54" font-size="10">Sesuai gram &amp; rasa</text>
+                <rect x="782" y="394" width="110" height="19" rx="5" fill="#FEF7E6" stroke="#B45309"/>
+                <text x="837" y="407" text-anchor="middle" fill="#B45309" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">FlavorMix (5 Rasa)</text>
+              </g>
+
+              <!-- K3 -->
+              <g class="map-item" data-ddd="order">
+                <rect x="900" y="164" width="164" height="52" rx="10" fill="#ECFDF3" stroke="#15803D" stroke-width="1.8"/>
+                <text x="982" y="186" text-anchor="middle" fill="#141413" font-size="12" font-weight="700">Serahkan Pesanan</text>
+                <text x="982" y="203" text-anchor="middle" fill="#15803D" font-size="10" font-weight="600">Status: Selesai</text>
+                <rect x="920" y="140" width="124" height="19" rx="5" fill="#EFF4FF" stroke="#2563EB"/>
+                <text x="982" y="153" text-anchor="middle" fill="#2563EB" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">Order.Complete()</text>
+              </g>
+
+              <!-- C3 -->
+              <g class="map-item" data-ddd="order">
+                <rect x="900" y="49" width="164" height="50" rx="10" fill="#ECFDF3" stroke="#15803D" stroke-width="1.6"/>
+                <text x="982" y="70" text-anchor="middle" fill="#141413" font-size="12" font-weight="700">Terima Cimol</text>
+                <text x="982" y="87" text-anchor="middle" fill="#15803D" font-size="10" font-weight="600">Selesai dilayani</text>
+              </g>
+
+              <circle cx="1114" cy="74" r="11" fill="#FFFFFF" stroke="#141413" stroke-width="2.2"/>
+              <circle cx="1114" cy="74" r="6" fill="#141413"/>
+            </svg>
+          </div>
+
+          <!-- Dynamic 1-line Spotlight Caption -->
+          <footer class="flex items-center justify-between pt-3 border-t border-line text-sm">
+            <span id="spot-caption" class="text-ink">
+              Klik filter di kanan atas untuk menyorot asal tiap komponen DDD.
+            </span>
+            <span class="font-mono text-xs text-subtle ml-4 shrink-0">07 / 11</span>
+          </footer>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 8 — 4-LAYER ARCHITECTURE (BiteFlow.sln)
+        ================================================================== -->
+        <section
+          class="slide paper-canvas flex flex-col justify-between p-16"
+          data-title="Empat lapisan memisahkan otak bisnis"
+          data-notes="Setelah inti BiteFlow.Domain selesai, kita membungkusnya ke dalam solusi BiteFlow.sln berisi empat lapisan. BiteFlow.Domain berdiri murni di pusat tanpa dependensi ORM atau framework. BiteFlow.Application mengatur empat use-case utama (AuthService, OrderService, InventoryService, OwnerDashboardService) beserta DTO. BiteFlow.Infrastructure mengimplementasikan kontrak repository memakai EF Core, memetakan Value Object lewat OwnsOne(), menyatukan transaksi atomik di BiteFlowDbContext (IUnitOfWork), dan menyediakan DbSeeder (akun internal, 3 porsi, stok 15 kg). Lapisan terluar adalah BiteFlow.API (dilengkapi ExceptionHandlingMiddleware) serta StaffWeb dan OwnerWeb."
+        >
+          <header>
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent font-semibold mb-3">
+              07 • Arsitektur 4 Lapisan
+            </div>
+            <h2 class="font-display text-[38px] font-bold tracking-[-0.025em] text-ink leading-[1.15]">
+              Empat lapisan memisahkan otak bisnis dari database dan tampilan.
+            </h2>
+          </header>
+
+          <!-- Asymmetric 55 / 45 Split -->
+          <div class="grid grid-cols-12 gap-12 items-center my-auto">
+            <!-- Left: Clean Layered Architectural Stack -->
+            <div class="col-span-7 space-y-3">
+              <div class="bg-surface rounded-xl border border-line px-6 py-4 flex items-center justify-between">
+                <div>
+                  <div class="font-mono text-xs text-subtle">LAYER 04</div>
+                  <div class="font-display text-lg font-bold text-ink">API &amp; Web Clients</div>
+                </div>
+                <span class="font-mono text-xs text-muted">API • StaffWeb • OwnerWeb</span>
+              </div>
+
+              <div class="bg-surface rounded-xl border border-line px-6 py-4 flex items-center justify-between">
+                <div>
+                  <div class="font-mono text-xs text-subtle">LAYER 03</div>
+                  <div class="font-display text-lg font-bold text-ink">Infrastructure</div>
+                </div>
+                <span class="font-mono text-xs text-muted">EF Core • SQLite / PostgreSQL</span>
+              </div>
+
+              <div class="bg-surface rounded-xl border border-line px-6 py-4 flex items-center justify-between">
+                <div>
+                  <div class="font-mono text-xs text-subtle">LAYER 02</div>
+                  <div class="font-display text-lg font-bold text-ink">Application</div>
+                </div>
+                <span class="font-mono text-xs text-muted">4 Use-Case Services • DTO</span>
+              </div>
+
+              <div class="bg-ink text-[#F8F7F4] rounded-xl px-6 py-5 flex items-center justify-between shadow-lg">
+                <div>
+                  <div class="font-mono text-xs text-[#F08D6E]">LAYER 01 • INTI</div>
+                  <div class="font-display text-xl font-bold">BiteFlow.Domain</div>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded bg-white/10 text-[#F8F7F4]">0 Dependencies</span>
+              </div>
+            </div>
+
+            <!-- Right: 3 Short Active Bullets -->
+            <div class="col-span-5 space-y-6">
+              <ul class="space-y-6 text-[18px] text-ink leading-snug">
+                <li class="border-l-2 border-accent pl-4">
+                  <code class="font-mono text-base font-bold">Domain</code> berdiri murni tanpa ketergantungan framework atau database.
+                </li>
+                <li class="border-l-2 border-cobalt pl-4">
+                  <code class="font-mono text-base font-bold">Application</code> mengatur alur login, pesanan, stok, dan laporan.
+                </li>
+                <li class="border-l-2 border-sage pl-4">
+                  <code class="font-mono text-base font-bold">Infrastructure</code> menghubungkan EF Core ke SQLite atau PostgreSQL.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-5 border-t border-line text-xs font-mono text-subtle">
+            <span>Arah dependensi selalu mengarah ke dalam menuju BiteFlow.Domain</span>
+            <span>08 / 11</span>
+          </footer>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 9 — PENGUJIAN OTOMATIS (xUnit 8/8)
+        ================================================================== -->
+        <section
+          class="slide paper-canvas flex flex-col justify-between p-16"
+          data-title="Seluruh aturan lulus uji dalam 247 ms"
+          data-notes="Keuntungan langsung dari memisahkan Domain dari database terlihat di sini. Sebelum membuat tampilan web, kita menjalankan dotnet test pada proyek BiteFlow.Domain.Tests. Delapan skenario di BusinessRulesTests.cs langsung memverifikasi semua aturan inti (BR-01 sampai BR-08 + Custom Price + FlavorMix) dalam 247 milidetik murni di memori! Contoh: saat stok tinggal 300g tapi pembeli butuh 400g, sistem menolak pesanan dan saldo tetap 300g. Saat ada percobaan membatalkan pesanan yang sama dua kali, percobaan kedua langsung gagal dan stok tidak bertambah dobel."
+        >
+          <header>
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-sage font-semibold mb-3">
+              08 • Pengujian Otomatis
+            </div>
+            <h2 class="font-display text-[38px] font-bold tracking-[-0.025em] text-ink leading-[1.15]">
+              Kita menguji seluruh aturan bisnis dalam 247 milidetik tanpa database.
+            </h2>
+          </header>
+
+          <!-- Hero Metric + 3 Active Takeaways -->
+          <div class="grid grid-cols-12 gap-12 items-center my-auto">
+            <!-- Left: Editorial Hero Stats -->
+            <div class="col-span-5 bg-surface rounded-2xl border border-line p-9 shadow-[0_2px_12px_rgba(20,20,19,0.04)]">
+              <div class="font-mono text-xs uppercase tracking-wider text-sage font-bold mb-2">Hasil xUnit</div>
+              <div class="font-display text-[76px] font-extrabold leading-none tracking-[-0.04em] text-ink">
+                8 / 8
+              </div>
+              <div class="text-base text-muted font-medium mt-2">Seluruh tes aturan bisnis lulus</div>
+
+              <div class="grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-line">
+                <div>
+                  <div class="font-mono text-2xl font-bold text-ink">247 ms</div>
+                  <div class="text-xs text-subtle mt-0.5">Waktu eksekusi</div>
+                </div>
+                <div>
+                  <div class="font-mono text-2xl font-bold text-ink">0 DB</div>
+                  <div class="text-xs text-subtle mt-0.5">Murni di memori</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: 3 Short Active Bullets -->
+            <div class="col-span-7 space-y-6">
+              <div class="pb-5 border-b border-line">
+                <div class="font-mono text-xs text-sage font-bold mb-1.5">✓ VALIDASI INPUT</div>
+                <p class="text-[20px] font-semibold text-ink leading-snug">
+                  Tes menolak pesanan kosong, jumlah nol, dan bumbu asing.
+                </p>
+              </div>
+
+              <div class="pb-5 border-b border-line">
+                <div class="font-mono text-xs text-sage font-bold mb-1.5">✓ KALKULASI &amp; STOK</div>
+                <p class="text-[20px] font-semibold text-ink leading-snug">
+                  Tes memastikan harga custom 7 ribu memotong 140 gram.
+                </p>
+              </div>
+
+              <div>
+                <div class="font-mono text-xs text-sage font-bold mb-1.5">✓ STATUS &amp; BATAL</div>
+                <p class="text-[20px] font-semibold text-ink leading-snug">
+                  Tes memvalidasi urutan status serta batas batal satu kali.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-5 border-t border-line text-xs font-mono text-subtle">
+            <span>tests/BiteFlow.Domain.Tests/BusinessRulesTests.cs</span>
+            <span>09 / 11</span>
+          </footer>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 10 — DUA APLIKASI WEB SESUAI PERAN
+        ================================================================== -->
+        <section
+          class="slide paper-canvas flex flex-col justify-between p-16"
+          data-title="Satu API melayani dua web"
+          data-notes="Dari sisi UX, kita memisahkan tampilan menjadi dua web terpisah supaya tiap peran bekerja maksimal. Karyawan di gerobak membuka StaffWeb dari HP — layar fokus pada input cepat porsi/custom + chip 5 bumbu, layar antrean satu sentuhan, dan update stok harian. Sementara Owner (Aa Arul) membuka OwnerWeb untuk memantau omzet hari ini, estimasi sisa porsi, laporan penjualan hingga 31 hari, dan catatan keluar-masuk adonan tanpa mengganggu kasir. Keduanya memakai Razor Pages + Precompiled Tailwind CSS dan terhubung ke satu BiteFlow.API."
+        >
+          <header>
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-accent font-semibold mb-3">
+              09 • Antarmuka Pengguna
+            </div>
+            <h2 class="font-display text-[38px] font-bold tracking-[-0.025em] text-ink leading-[1.15]">
+              Satu API melayani dua aplikasi web sesuai peran pengguna.
+            </h2>
+          </header>
+
+          <!-- Clean Dual Role Showcase -->
+          <div class="grid grid-cols-2 gap-8 my-auto">
+            <!-- StaffWeb -->
+            <div class="bg-surface rounded-2xl border border-line p-8 flex flex-col justify-between shadow-[0_2px_12px_rgba(20,20,19,0.04)]">
+              <div>
+                <div class="flex items-center justify-between mb-5">
+                  <span class="font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cobaltSoft text-cobalt">
+                    StaffWeb • Mobile-First
+                  </span>
+                  <span class="text-xs text-subtle font-medium">Kasir &amp; Koki</span>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-ink mb-5">Operasional cepat di gerobak</h3>
+                <ul class="space-y-3.5 text-[16px] text-muted">
+                  <li class="flex items-start gap-3">
+                    <span class="text-cobalt font-bold">→</span>
+                    <span>Mencatat porsi standar, harga bebas, dan lima bumbu.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-cobalt font-bold">→</span>
+                    <span>Menggeser status antrean cukup dengan satu sentuhan.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-cobalt font-bold">→</span>
+                    <span>Menginput stok awal harian dan koreksi fisik adonan.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-6 pt-4 border-t border-line font-mono text-xs text-cobalt">
+                biteflow-staff.vercel.app
+              </div>
+            </div>
+
+            <!-- OwnerWeb -->
+            <div class="bg-surface rounded-2xl border border-line p-8 flex flex-col justify-between shadow-[0_2px_12px_rgba(20,20,19,0.04)]">
+              <div>
+                <div class="flex items-center justify-between mb-5">
+                  <span class="font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-accentSoft text-accent">
+                    OwnerWeb • Dashboard
+                  </span>
+                  <span class="text-xs text-subtle font-medium">Pemilik (Aa Arul)</span>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-ink mb-5">Pantauan omzet &amp; stok real-time</h3>
+                <ul class="space-y-3.5 text-[16px] text-muted">
+                  <li class="flex items-start gap-3">
+                    <span class="text-accent font-bold">→</span>
+                    <span>Memantau omzet harian, status antrean, dan sisa porsi.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-accent font-bold">→</span>
+                    <span>Menarik laporan penjualan rentang hingga 31 hari.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="text-accent font-bold">→</span>
+                    <span>Memeriksa catatan keluar-masuk adonan secara transparan.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-6 pt-4 border-t border-line font-mono text-xs text-accent">
+                biteflow-owner.vercel.app
+              </div>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-5 border-t border-line text-xs font-mono text-subtle">
+            <span>Razor Pages • Precompiled Tailwind CSS • Atomic JS • sync-vercel.ps1</span>
+            <span>10 / 11</span>
+          </footer>
+        </section>
+
+        <!-- =================================================================
+             SLIDE 11 — LIVE PRODUCTION & PENUTUP
+        ================================================================== -->
+        <section
+          class="slide obsidian-canvas text-[#F8F7F4] flex flex-col justify-between p-16 relative"
+          data-title="Aplikasi aktif online & demo"
+          data-notes="Sebagai penutup: seluruh perjalanan dari satu Activity Diagram kini sudah menjadi aplikasi nyata yang aktif online. Backend REST API berjalan di MonsterASP.NET (.NET 10) lengkap dengan Swagger dan auto-seeder data awal (15 kg stok adonan, 3 porsi standar, dan 2 akun internal). Kedua frontend tayang di Vercel melalui skrip otomatis sync-vercel.ps1. Silakan coba langsung demo menggunakan akun karyawan/karyawan123 dan owner/owner123. Terima kasih, mari kita lanjut ke sesi demo atau tanya jawab!"
+        >
+          <div class="pointer-events-none absolute -top-20 -left-20 w-[400px] h-[400px] rounded-full bg-[#D95D39]/14 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 right-10 w-[380px] h-[380px] rounded-full bg-[#2563EB]/12 blur-3xl"></div>
+
+          <header class="relative z-10 flex items-center justify-between">
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F08D6E] font-semibold">
+              10 • Siap Demo
+            </div>
+            <span class="inline-flex items-center gap-2 font-mono text-xs text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Live Production
+            </span>
+          </header>
+
+          <div class="relative z-10 my-auto">
+            <h2 class="font-display text-[48px] font-extrabold tracking-[-0.03em] leading-[1.08] max-w-3xl mb-10">
+              BiteFlow sudah aktif online dan siap melayani demo langsung.
+            </h2>
+
+            <!-- 3 Clean Live Cards -->
+            <div class="grid grid-cols-3 gap-6">
+              <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-6">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-sky-300 mb-2">Web Karyawan • Vercel</div>
+                <div class="font-mono text-sm font-semibold text-white mb-4">biteflow-staff.vercel.app</div>
+                <div class="text-xs text-[#A8A49B] pt-3 border-t border-white/10">
+                  Akun: <code class="font-mono text-[#F8F7F4]">karyawan / karyawan123</code>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-6">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[#F08D6E] mb-2">Web Owner • Vercel</div>
+                <div class="font-mono text-sm font-semibold text-white mb-4">biteflow-owner.vercel.app</div>
+                <div class="text-xs text-[#A8A49B] pt-3 border-t border-white/10">
+                  Akun: <code class="font-mono text-[#F8F7F4]">owner / owner123</code>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-6">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-300 mb-2">REST API • MonsterASP.NET</div>
+                <div class="font-mono text-sm font-semibold text-white mb-4">biteflow.doasp.net/swagger</div>
+                <div class="text-xs text-[#A8A49B] pt-3 border-t border-white/10">
+                  .NET 10 + Auto-Seed 15 kg adonan
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="relative z-10 flex items-center justify-between pt-6 border-t border-white/10">
+            <span class="font-display text-lg font-bold text-[#F8F7F4]">Terima kasih — mari kita lanjut ke sesi demo &amp; tanya jawab.</span>
+            <span class="font-mono text-xs text-[#8A867C]">11 / 11</span>
+          </footer>
+        </section>
+
       </div>
-      <div id="notes-body"></div>
+    </main>
+
+    <!-- =====================================================================
+         DOCKED SPEAKER NOTES + PRESENTER CONTROLS (DIRECTLY BELOW SLIDE)
+    ====================================================================== -->
+    <aside id="presenter-dock">
+      <!-- Speaker Notes Drawer -->
+      <div id="notes-panel" class="px-8 py-3.5 border-b border-white/10 max-w-6xl mx-auto">
+        <div class="flex items-start gap-4">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] px-2 py-1 rounded bg-[#D95D39]/20 text-[#F08D6E] shrink-0 mt-0.5">
+            Speaker Notes
+          </span>
+          <p id="notes-text" class="text-[13.5px] leading-relaxed text-[#D8D5CD] m-0"></p>
+        </div>
+      </div>
+
+      <!-- Compact Control Bar -->
+      <nav class="px-6 py-2.5 flex items-center justify-between max-w-6xl mx-auto text-xs">
+        <!-- Left: Prev / Counter / Next / Slide Title -->
+        <div class="flex items-center gap-2.5">
+          <button id="btn-prev" title="Slide Sebelumnya (←)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center transition cursor-pointer disabled:opacity-30">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <span id="slide-counter" class="font-mono font-semibold text-[#F8F7F4] min-w-[58px] text-center select-none">01 / 11</span>
+          <button id="btn-next" title="Slide Berikutnya (→ / Space)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center transition cursor-pointer disabled:opacity-30">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <span class="w-px h-4 bg-white/15 mx-1"></span>
+          <span id="slide-label" class="text-[#A8A49B] truncate max-w-[260px]">Cover — BiteFlow DDD</span>
+        </div>
+
+        <!-- Right: Notes Toggle / Grid / Fullscreen / PDF -->
+        <div class="flex items-center gap-2">
+          <button id="btn-notes" title="Buka/Tutup Speaker Notes (N)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[#F8F7F4] font-medium transition cursor-pointer">
+            Notes (N)
+          </button>
+          <button id="btn-grid" title="Daftar Slide (G)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-[#D8D5CD] font-medium transition cursor-pointer">
+            Grid (G)
+          </button>
+          <button id="btn-fullscreen" title="Fullscreen (F)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-[#D8D5CD] font-medium transition cursor-pointer">
+            Full (F)
+          </button>
+          <button id="btn-print" title="Export ke PDF (P)" class="px-3.5 py-1.5 rounded-lg bg-[#D95D39] hover:bg-[#C24D2B] text-white font-semibold transition cursor-pointer">
+            Export PDF
+          </button>
+        </div>
+      </nav>
     </aside>
-  </main>
-
-  <div id="control-zone">
-    <nav id="controls" aria-label="Kontrol presentasi">
-      <button id="prev" type="button" aria-label="Slide sebelumnya" title="Sebelumnya (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
-      <span id="counter">01 / 12</span>
-      <button id="next" type="button" aria-label="Slide berikutnya" title="Berikutnya (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
-      <span class="control-divider" aria-hidden="true"></span>
-      <button id="notes-toggle" type="button" aria-label="Tampilkan Speaker Notes" aria-expanded="false" title="Speaker Notes (N)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></button>
-      <button id="fullscreen" type="button" aria-label="Layar penuh" aria-pressed="false" title="Full Slide (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button>
-      <button id="print" type="button" aria-label="Simpan PDF" title="Simpan PDF (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4M10 13h5M10 17h5"/></svg></button>
-    </nav>
   </div>
-  <script>
-    (() => {
-      const slides = [...document.querySelectorAll('.slide')];
-      const stage = document.getElementById('stage');
-      const counter = document.getElementById('counter');
-      const notesToggle = document.getElementById('notes-toggle');
-      const notesPanel = document.getElementById('notes-panel');
-      const notesTitle = document.getElementById('notes-title');
-      const notesBody = document.getElementById('notes-body');
-      const notesHandle = document.getElementById('notes-handle');
-      const fullscreenButton = document.getElementById('fullscreen');
-      let current = Math.min(slides.length - 1, Math.max(0, Number(location.hash.match(/^#slide-(\d+)$/)?.[1] || 1) - 1));
 
-      function fit() {
-        const viewport = document.getElementById('viewport');
-        const width = viewport.clientWidth;
-        const height = viewport.clientHeight;
-        const margin = document.fullscreenElement ? 0 : 24;
-        const scale = Math.max(0.01, Math.min((width - margin * 2) / 1280, (height - margin * 2) / 720));
-        stage.style.left = `${(width - 1280 * scale) / 2}px`;
-        stage.style.top = `${(height - 720 * scale) / 2}px`;
-        stage.style.transform = `scale(${scale})`;
+  <!-- Slide Grid Overview Modal -->
+  <div id="overview-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-8">
+    <div class="w-full max-w-4xl max-h-[85vh] bg-[#141413] border border-white/15 rounded-2xl p-6 flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <h3 class="font-display text-white font-bold text-lg">Daftar Slide (11 Slide)</h3>
+          <p class="text-[#8A867C] text-xs mt-0.5">Klik kartu untuk berpindah slide, atau tekan Esc untuk menutup</p>
+        </div>
+        <button id="btn-close-grid" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="overview-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 pt-4 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const stageRegion = document.getElementById('stage-region');
+      const stage = document.getElementById('deck-stage');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+
+      const counterEl = document.getElementById('slide-counter');
+      const labelEl = document.getElementById('slide-label');
+      const notesPanel = document.getElementById('notes-panel');
+      const notesText = document.getElementById('notes-text');
+      const progressEl = document.getElementById('progress-bar');
+
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnNotes = document.getElementById('btn-notes');
+      const btnGrid = document.getElementById('btn-grid');
+      const btnCloseGrid = document.getElementById('btn-close-grid');
+      const btnFullscreen = document.getElementById('btn-fullscreen');
+      const btnPrint = document.getElementById('btn-print');
+      const overviewModal = document.getElementById('overview-modal');
+      const overviewGrid = document.getElementById('overview-grid');
+
+      let current = 0;
+      const hashMatch = window.location.hash.match(/slide-(\d+)/);
+      if (hashMatch) {
+        const parsed = parseInt(hashMatch[1], 10) - 1;
+        if (parsed >= 0 && parsed < total) current = parsed;
       }
-      function show(index) {
-        current = Math.min(slides.length - 1, Math.max(0, index));
-        slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
-        counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-        updateNotes();
-        document.getElementById('prev').disabled = current === 0;
-        document.getElementById('next').disabled = current === slides.length - 1;
+
+      function scaleDeck() {
+        const rect = stageRegion.getBoundingClientRect();
+        const availW = Math.max(200, rect.width - 32);
+        const availH = Math.max(150, rect.height - 20);
+        const scale = Math.min(availW / 1280, availH / 720);
+        stage.style.transform = `scale(${Math.max(0.2, scale)})`;
+      }
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((s, i) => {
+          const title = s.dataset.title || `Slide ${i + 1}`;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = [
+            'text-left p-3.5 rounded-xl border transition cursor-pointer',
+            i === current
+              ? 'bg-[#D95D39]/20 border-[#D95D39] text-white'
+              : 'bg-white/5 border-white/10 text-[#C9C6BE] hover:bg-white/10 hover:text-white'
+          ].join(' ');
+          btn.innerHTML = `
+            <div class="font-mono text-[10px] font-bold ${i === current ? 'text-[#F08D6E]' : 'text-[#8A867C]'} mb-1">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+            <div class="text-xs font-semibold leading-snug">${title}</div>
+          `;
+          btn.addEventListener('click', () => { goTo(i); toggleGrid(false); });
+          overviewGrid.appendChild(btn);
+        });
+      }
+
+      function goTo(index) {
+        const nextIdx = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === nextIdx));
+        current = nextIdx;
+        counterEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+        labelEl.textContent = slides[current].dataset.title || `Slide ${current + 1}`;
+        notesText.textContent = slides[current].dataset.notes || '';
+        progressEl.style.width = `${((current + 1) / total) * 100}%`;
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
         history.replaceState(null, '', `#slide-${current + 1}`);
+        if (!overviewModal.classList.contains('hidden')) renderOverview();
       }
-      function updateNotes() {
-        notesTitle.textContent = `${current + 1} / ${slides.length} · ${slides[current].dataset.title}`;
-        notesBody.innerHTML = slides[current].querySelector('.speaker-notes').innerHTML;
+
+      function toggleNotes() {
+        notesPanel.classList.toggle('is-collapsed');
+        const collapsed = notesPanel.classList.contains('is-collapsed');
+        btnNotes.classList.toggle('bg-white/10', !collapsed);
+        btnNotes.classList.toggle('bg-white/5', collapsed);
+        setTimeout(scaleDeck, 260);
       }
-      function toggleNotes(force) {
-        const open = typeof force === 'boolean' ? force : notesPanel.hidden;
-        notesPanel.hidden = !open;
-        notesToggle.setAttribute('aria-expanded', String(open));
+
+      function toggleGrid(force) {
+        const show = typeof force === 'boolean' ? force : overviewModal.classList.contains('hidden');
+        overviewModal.classList.toggle('hidden', !show);
+        overviewModal.classList.toggle('flex', show);
+        if (show) renderOverview();
       }
-      let noteDrag = null;
-      notesHandle.addEventListener('pointerdown', event => {
-        if (event.target.closest('button')) return;
-        const rect = notesPanel.getBoundingClientRect();
-        notesPanel.style.left = `${rect.left}px`;
-        notesPanel.style.top = `${rect.top}px`;
-        notesPanel.style.right = 'auto';
-        noteDrag = { x: event.clientX, y: event.clientY, left: rect.left, top: rect.top };
-        notesHandle.setPointerCapture(event.pointerId);
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnNotes.addEventListener('click', toggleNotes);
+      btnGrid.addEventListener('click', () => toggleGrid());
+      btnCloseGrid.addEventListener('click', () => toggleGrid(false));
+      btnFullscreen.addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
       });
-      notesHandle.addEventListener('pointermove', event => {
-        if (!noteDrag) return;
-        const left = Math.max(0, Math.min(innerWidth - notesPanel.offsetWidth, noteDrag.left + event.clientX - noteDrag.x));
-        const top = Math.max(0, Math.min(innerHeight - notesPanel.offsetHeight, noteDrag.top + event.clientY - noteDrag.y));
-        notesPanel.style.left = `${left}px`;
-        notesPanel.style.top = `${top}px`;
+      btnPrint.addEventListener('click', () => window.print());
+      overviewModal.addEventListener('click', (e) => { if (e.target === overviewModal) toggleGrid(false); });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { toggleGrid(false); return; }
+        if (!overviewModal.classList.contains('hidden')) return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+        else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+        else if (e.key.toLowerCase() === 'n') { e.preventDefault(); toggleNotes(); }
+        else if (e.key.toLowerCase() === 'g') { e.preventDefault(); toggleGrid(); }
+        else if (e.key.toLowerCase() === 'f') { e.preventDefault(); btnFullscreen.click(); }
+        else if (e.key.toLowerCase() === 'p') { e.preventDefault(); window.print(); }
       });
-      notesHandle.addEventListener('pointerup', () => { noteDrag = null; });
-      notesHandle.addEventListener('pointercancel', () => { noteDrag = null; });
-      async function toggleFullscreen() {
-        if (document.fullscreenElement) await document.exitFullscreen();
-        else await document.documentElement.requestFullscreen();
-      }
-      document.getElementById('prev').addEventListener('click', () => show(current - 1));
-      document.getElementById('next').addEventListener('click', () => show(current + 1));
-      document.getElementById('print').addEventListener('click', () => window.print());
-      notesToggle.addEventListener('click', () => toggleNotes());
-      document.getElementById('notes-close').addEventListener('click', () => toggleNotes(false));
-      fullscreenButton.addEventListener('click', toggleFullscreen);
-      document.addEventListener('fullscreenchange', () => {
-        const active = Boolean(document.fullscreenElement);
-        fullscreenButton.setAttribute('aria-pressed', String(active));
-        fullscreenButton.setAttribute('aria-label', active ? 'Keluar layar penuh' : 'Layar penuh');
-        fullscreenButton.title = active ? 'Keluar Full (F)' : 'Full Slide (F)';
-        fit();
-      });
-      window.addEventListener('resize', fit);
-      window.addEventListener('hashchange', () => {
-        const index = Number(location.hash.match(/^#slide-(\d+)$/)?.[1]);
-        if (index) show(index - 1);
-      });
-      window.addEventListener('keydown', event => {
-        if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); show(current + 1); }
-        if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
-        if (event.key === 'Escape') toggleNotes(false);
-        if (event.key.toLowerCase() === 'n') toggleNotes();
-        if (event.key.toLowerCase() === 'f') toggleFullscreen();
-        if (event.key.toLowerCase() === 'p') window.print();
-      });
-      let touchX = 0;
-      stage.addEventListener('touchstart', event => { touchX = event.changedTouches[0].screenX; }, { passive: true });
-      stage.addEventListener('touchend', event => {
-        const delta = touchX - event.changedTouches[0].screenX;
-        if (Math.abs(delta) > 50) show(current + (delta > 0 ? 1 : -1));
+
+      // Touch swipe
+      let touchStartX = 0;
+      stageRegion.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      stageRegion.addEventListener('touchend', (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 50) goTo(diff > 0 ? current + 1 : current - 1);
       }, { passive: true });
-      show(current);
-      fit();
+
+      // Slide 7 Interactive Spotlight
+      const mapSvg = document.getElementById('ddd-map-svg');
+      const spotBtns = Array.from(document.querySelectorAll('.spot-btn'));
+      const spotCaption = document.getElementById('spot-caption');
+      const captions = {
+        all: 'Klik filter di kanan atas untuk menyorot asal tiap komponen DDD.',
+        order: 'Order & Status mengikuti seluruh perjalanan pesanan dari Customer sampai Selesai.',
+        vo: 'Value Objects menjaga 3 titik data ketat: harga & bumbu saat pesan, no. A-001, dan tabur bumbu.',
+        stock: 'CimolStock bekerja di area Kasir: mengecek adonan, menolak, memotong, dan mengembalikan stok.',
+        service: 'OrderDomainService menghubungkan 2 titik persimpangan saat Order dan CimolStock berubah bersamaan.'
+      };
+
+      spotBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          spotBtns.forEach((b) => b.classList.toggle('is-selected', b === btn));
+          const items = mapSvg.querySelectorAll('.map-item');
+          if (filter === 'all') {
+            mapSvg.classList.remove('is-filtering');
+            items.forEach((el) => el.classList.remove('is-spotlit'));
+          } else {
+            mapSvg.classList.add('is-filtering');
+            items.forEach((el) => {
+              const tags = (el.dataset.ddd || '').split(/\s+/);
+              el.classList.toggle('is-spotlit', tags.includes(filter));
+            });
+          }
+          if (spotCaption && captions[filter]) spotCaption.textContent = captions[filter];
+        });
+      });
+
+      const ro = new ResizeObserver(scaleDeck);
+      ro.observe(stageRegion);
+      window.addEventListener('resize', scaleDeck);
+      scaleDeck();
+      goTo(current);
     })();
   </script>
 </body>
