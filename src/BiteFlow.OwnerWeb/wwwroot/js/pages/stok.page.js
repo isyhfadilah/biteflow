@@ -1,4 +1,4 @@
-import { apiFetch, formatTime } from "/js/api.js";
+import { apiFetch, formatTime, getCachedJson } from "/js/api.js?v=2";
 import { showToast } from "/components/atoms/Toast.js";
 import { Button } from "/components/atoms/Button.js";
 import { mountTopBar } from "/components/organisms/TopBar.js";
@@ -47,29 +47,23 @@ const modal = createStockModal(document.getElementById("modal-root"), {
   }
 });
 
-async function loadInventory() {
-  try {
-    const [overview, movementData] = await Promise.all([
-      apiFetch("/api/inventory"),
-      apiFetch("/api/inventory/movements?limit=15")
-    ]);
+function renderOwnerInventory(overview, movementData) {
+  currentStock = overview.stock;
+  const lowStock = currentStock.availableGrams <= 2000;
+  const initialOrHighestStock = movementData.reduce(
+    (highest, movement) => Math.max(highest, movement.gramsAfter - movement.gramsDelta),
+    currentStock.availableGrams
+  );
+  const usedGrams = Math.max(0, initialOrHighestStock - currentStock.availableGrams);
+  const usedPercent = initialOrHighestStock > 0
+    ? Math.min(100, Math.round((usedGrams / initialOrHighestStock) * 100))
+    : 0;
 
-    currentStock = overview.stock;
-    const lowStock = currentStock.availableGrams <= 2000;
-    const initialOrHighestStock = movementData.reduce(
-      (highest, movement) => Math.max(highest, movement.gramsAfter - movement.gramsDelta),
-      currentStock.availableGrams
-    );
-    const usedGrams = Math.max(0, initialOrHighestStock - currentStock.availableGrams);
-    const usedPercent = initialOrHighestStock > 0
-      ? Math.min(100, Math.round((usedGrams / initialOrHighestStock) * 100))
-      : 0;
+  document.getElementById("stock-used-value").textContent =
+    `${usedGrams.toLocaleString("id-ID")} g`;
+  document.getElementById("stock-used-percent").textContent = `${usedPercent}%`;
 
-    document.getElementById("stock-used-value").textContent =
-      `${usedGrams.toLocaleString("id-ID")} g`;
-    document.getElementById("stock-used-percent").textContent = `${usedPercent}%`;
-
-    stockCardEl.innerHTML = `
+  stockCardEl.innerHTML = `
       <div class="space-y-2.5">
         <div class="hero-cup-card bg-gradient-to-r from-sky-500 to-sky-400 rounded-2xl p-4 text-white flex items-center justify-between gap-3">
           <div class="relative z-10">
@@ -96,24 +90,24 @@ async function loadInventory() {
       </div>
     `;
 
-    estimatesEl.innerHTML = overview.portions
-      .map(
-        (p) => `
+  estimatesEl.innerHTML = overview.portions
+    .map(
+      (p) => `
           <div class="surface-card rounded-xl p-3 text-center">
             <div class="text-[11px] font-medium text-slate-500">${p.name.replace("Cimol ", "")}</div>
             <div class="font-display text-lg font-semibold text-amber-600 tabular-nums mt-0.5">${p.estimatedMaxPortions}</div>
             <div class="text-[11px] text-slate-400">porsi · ${p.doughGramsPerPortion}g</div>
           </div>
         `
-      )
-      .join("");
+    )
+    .join("");
 
-    movementsEl.innerHTML =
-      movementData.length === 0
-        ? `<p class="text-slate-400 text-center py-3">Belum ada riwayat pergerakan stok.</p>`
-        : movementData
-            .map(
-              (m) => `
+  movementsEl.innerHTML =
+    movementData.length === 0
+      ? `<p class="text-slate-400 text-center py-3">Belum ada riwayat pergerakan stok.</p>`
+      : movementData
+          .map(
+            (m) => `
                 <div class="flex items-center justify-between gap-3 py-2 border-b border-slate-100 last:border-0">
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
@@ -130,8 +124,23 @@ async function loadInventory() {
                   </div>
                 </div>
               `
-            )
-            .join("");
+          )
+          .join("");
+}
+
+async function loadInventory() {
+  const cachedOverview = getCachedJson("/api/inventory");
+  const cachedMovements = getCachedJson("/api/inventory/movements?limit=15");
+  if (cachedOverview && cachedMovements) {
+    renderOwnerInventory(cachedOverview, cachedMovements);
+  }
+
+  try {
+    const [overview, movementData] = await Promise.all([
+      apiFetch("/api/inventory"),
+      apiFetch("/api/inventory/movements?limit=15")
+    ]);
+    renderOwnerInventory(overview, movementData);
   } catch (err) {
     showToast(err.message, "error");
   }
