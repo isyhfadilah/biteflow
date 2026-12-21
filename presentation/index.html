@@ -34,6 +34,7 @@
     .card strong { font-size: 29px; line-height: 1.23; letter-spacing: -.035em; }
     .card code, .chip code { font: 700 .84em 'JetBrains Mono', monospace; }
     .diagram { width: 100%; display: flex; align-items: stretch; justify-content: center; gap: 14px; }
+    .activity-diagram { display: block; width: 100%; max-height: 460px; background: white; border: 1px solid #d9e5ef; border-radius: 18px; box-shadow: 0 12px 30px #12324a0b; }
     .node { flex: 1; min-height: 195px; max-width: 330px; display: grid; place-items: center; text-align: center; padding: 30px; background: white; border: 2px solid #bad8ea; border-radius: 26px; font-size: 28px; font-weight: 800; line-height: 1.25; }
     .node.gold { border-color: #edbd67; background: #fff8eb; }
     .node.green { border-color: #86cbb4; background: #effbf6; }
@@ -78,7 +79,7 @@
     <section class="slide" data-title="Diagram memperlihatkan keputusan usaha">
       <p class="eyebrow">01 · Baca alur</p>
       <h2>Diagram memperlihatkan <span class="accent">keputusan usaha.</span></h2>
-      <div class="content"><div class="diagram"><div class="node">Pelanggan pilih pesanan</div><div class="arrow">→</div><div class="node gold">Kasir cek stok</div><div class="arrow">→</div><div class="node green">Koki proses antrean</div></div></div>
+      <div class="content"><img class="activity-diagram" src="activity-diagram.svg" alt="Activity diagram Cimol Aa Arul: pelanggan memilih pesanan, kasir mencatat dan mengecek stok, lalu koki memproses antrean; cabang stok kurang menolak pesanan dan pembatalan mengembalikan stok."></div>
       <aside class="speaker-notes"><p>Activity diagram menggambarkan pelanggan memilih porsi atau harga custom dan bumbu. Kasir mencatat pesanan, mengecek adonan, menghitung total, lalu memberi nomor antrean. Koki mengambil antrean dan menyelesaikan pesanan. Cabang “stok cukup?” dan “minta batal?” membantu kita menemukan aturan yang harus aplikasi jaga. Diagram menjelaskan alur kerja; ia belum menentukan bentuk class atau batas aggregate.</p></aside>
     </section>
 
