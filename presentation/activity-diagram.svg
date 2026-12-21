@@ -1,0 +1,129 @@
+<svg viewBox="0 0 1184 468" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, system-ui, sans-serif">
+            <defs>
+              <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b90e8"/>
+              </marker>
+              <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+              </marker>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+              </marker>
+              <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+              </marker>
+            </defs>
+
+            <!-- Swimlanes -->
+            <rect x="0" y="0" width="1184" height="144" rx="10" fill="#f8fbff"/>
+            <rect x="0" y="144" width="1184" height="182" fill="#ffffff"/>
+            <rect x="0" y="326" width="1184" height="142" rx="10" fill="#fffdf7"/>
+            <rect x="1" y="1" width="1182" height="466" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="0" y1="144" x2="1184" y2="144" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="0" y1="326" x2="1184" y2="326" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="112" y1="0" x2="112" y2="468" stroke="#cbd5e1" stroke-width="1.5"/>
+
+            <!-- Lane Labels -->
+            <rect x="1" y="1" width="111" height="143" fill="#ecf6ff"/>
+            <text x="56" y="72" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="800">Customer</text>
+            <text x="56" y="90" text-anchor="middle" fill="#2b90e8" font-size="11" font-weight="700">Pembeli</text>
+
+            <rect x="1" y="145" width="111" height="181" fill="#f1f5f9"/>
+            <text x="56" y="232" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="800">Kasir</text>
+            <text x="56" y="250" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">Pencatat</text>
+
+            <rect x="1" y="327" width="111" height="140" fill="#fff7e6"/>
+            <text x="56" y="394" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="800">Koki</text>
+            <text x="56" y="412" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">Penggoreng</text>
+
+            <!-- Arrows -->
+            <line x1="156" y1="68" x2="178" y2="68" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <line x1="264" y1="96" x2="264" y2="165" stroke="#2b90e8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+            <line x1="347" y1="196" x2="391" y2="196" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <polyline points="432,231 432,286 372,286" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#arr-red)"/>
+            <rect x="383" y="265" width="42" height="18" rx="4" fill="#ffe4e6"/>
+            <text x="404" y="278" text-anchor="middle" fill="#be123c" font-size="10.5" font-weight="800">Tidak</text>
+            <line x1="220" y1="286" x2="199" y2="286" stroke="#e11d48" stroke-width="2" marker-end="url(#arr-red)"/>
+            <line x1="471" y1="196" x2="514" y2="196" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-green)"/>
+            <rect x="477" y="173" width="26" height="18" rx="4" fill="#dcfce7"/>
+            <text x="490" y="186" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="800">Ya</text>
+            <line x1="588" y1="163" x2="588" y2="99" stroke="#2b90e8" stroke-width="2" marker-end="url(#arr-blue)"/>
+            <polyline points="588,40 588,18 995,18 995,38" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-muted)"/>
+            <rect x="742" y="8" width="110" height="19" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+            <text x="797" y="21" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Tunggu dipanggil</text>
+            <line x1="673" y1="68" x2="704" y2="68" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+            <line x1="776" y1="91" x2="776" y2="257" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+            <rect x="734" y="188" width="84" height="18" rx="4" fill="#ffe4e6"/>
+            <text x="776" y="201" text-anchor="middle" fill="#be123c" font-size="10" font-weight="700">Jika batal</text>
+            <line x1="854" y1="284" x2="875" y2="284" stroke="#e11d48" stroke-width="2" marker-end="url(#arr-red)"/>
+            <line x1="618" y1="229" x2="618" y2="358" stroke="#2b90e8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+            <rect x="570" y="287" width="96" height="20" rx="5" fill="#ecf6ff" stroke="#bae0fd"/>
+            <text x="618" y="301" text-anchor="middle" fill="#1d7bd0" font-size="10.5" font-weight="700">Masuk antrean</text>
+            <line x1="708" y1="391" x2="752" y2="391" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+            <polyline points="942,391 995,391 995,228" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-green)"/>
+            <rect x="949" y="287" width="92" height="20" rx="5" fill="#dcfce7" stroke="#86efac"/>
+            <text x="995" y="301" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="700">Cimol matang</text>
+            <line x1="995" y1="166" x2="995" y2="99" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-green)"/>
+            <line x1="1078" y1="68" x2="1107" y2="68" stroke="#0f172a" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+            <!-- Nodes -->
+            <circle cx="145" cy="68" r="11" fill="#0f172a"/>
+            <rect x="182" y="41" width="165" height="54" rx="12" fill="#ffffff" stroke="#2b90e8" stroke-width="2"/>
+            <text x="264.5" y="63" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Pesan Cimol</text>
+            <text x="264.5" y="80" text-anchor="middle" fill="#475569" font-size="10.5">Pilih porsi/harga + bumbu</text>
+
+            <rect x="182" y="169" width="165" height="54" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+            <text x="264.5" y="191" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Catat Pesanan</text>
+            <text x="264.5" y="208" text-anchor="middle" fill="#475569" font-size="10.5">&amp; cek stok adonan</text>
+
+            <polygon points="432,161 471,196 432,231 393,196" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.2"/>
+            <text x="432" y="193" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">Stok</text>
+            <text x="432" y="206" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">Cukup?</text>
+
+            <rect x="220" y="264" width="148" height="44" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+            <text x="294" y="283" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="800">Tolak Pesanan</text>
+            <text x="294" y="298" text-anchor="middle" fill="#9f1239" font-size="10">Adonan tidak cukup</text>
+            <circle cx="184" cy="286" r="11" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+            <circle cx="184" cy="286" r="6" fill="#e11d48"/>
+
+            <rect x="518" y="163" width="200" height="66" rx="12" fill="#ecf6ff" stroke="#2b90e8" stroke-width="2.2"/>
+            <text x="618" y="186" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Potong Stok &amp; Hitung Total</text>
+            <text x="618" y="203" text-anchor="middle" fill="#1d7bd0" font-size="11" font-weight="700">Kasih No. Antrean A-001</text>
+            <text x="618" y="219" text-anchor="middle" fill="#475569" font-size="10">Status: Menunggu</text>
+
+            <rect x="505" y="41" width="168" height="54" rx="12" fill="#ffffff" stroke="#2b90e8" stroke-width="2"/>
+            <text x="589" y="63" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Terima No. A-001</text>
+            <text x="589" y="80" text-anchor="middle" fill="#475569" font-size="10.5">Bayar &amp; tunggu antrean</text>
+
+            <rect x="708" y="45" width="136" height="46" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6" stroke-dasharray="4,3"/>
+            <text x="776" y="65" text-anchor="middle" fill="#be123c" font-size="11" font-weight="800">Minta Batal?</text>
+            <text x="776" y="80" text-anchor="middle" fill="#9f1239" font-size="9.5">(Asal belum digoreng)</text>
+
+            <rect x="706" y="260" width="148" height="48" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+            <text x="780" y="280" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="800">Batalkan Pesanan</text>
+            <text x="780" y="296" text-anchor="middle" fill="#9f1239" font-size="10">Balikin stok adonan</text>
+            <circle cx="890" cy="284" r="11" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+            <circle cx="890" cy="284" r="6" fill="#e11d48"/>
+
+            <rect x="528" y="362" width="180" height="58" rx="12" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.2"/>
+            <text x="618" y="385" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Ambil Antrean Depan</text>
+            <text x="618" y="404" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">Status: Diproses</text>
+
+            <rect x="756" y="362" width="186" height="58" rx="12" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.2"/>
+            <text x="849" y="385" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Goreng &amp; Tabur Bumbu</text>
+            <text x="849" y="403" text-anchor="middle" fill="#92400e" font-size="10.5">Sesuai pesanan &amp; rasa</text>
+
+            <rect x="912" y="167" width="166" height="58" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+            <text x="995" y="190" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Serahkan Pesanan</text>
+            <text x="995" y="209" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700">Status: Selesai</text>
+
+            <rect x="912" y="41" width="166" height="54" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="995" y="63" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Terima Cimol</text>
+            <text x="995" y="80" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="600">Pelanggan dilayani ✓</text>
+
+            <circle cx="1126" cy="68" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+            <circle cx="1126" cy="68" r="7.5" fill="#0f172a"/>
+          </svg>
