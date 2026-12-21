@@ -261,6 +261,38 @@
       <div class="content"><div class="closing-line">Activity diagram memberi kita alurnya. <em>Aturan usaha</em> membantu kita memutuskan model DDD yang tepat.</div></div>
       <aside class="speaker-notes"><p>Tutup dengan menegaskan proses penalarannya. Activity diagram membuat alur dan percabangan terlihat. Kita bertanya: benda mana yang punya identitas dan riwayat, nilai mana yang punya validasi, aksi mana yang mengubah benda itu, dan aksi mana yang menyentuh beberapa aggregate. Jawabannya kita cocokkan dengan kebutuhan nyata, lalu wujudkan sebagai domain model dan tes. Repo menunjukkan hubungan diagram, presentasi, dan kode saat ini; repo tidak membuktikan urutan historis apakah diagram dibuat sebelum implementasi.</p></aside>
     </section>
+
+    <section class="slide showcase-slide" data-title="Hasilnya dua aplikasi untuk kerja harian">
+      <p class="eyebrow">11 · Hasil aplikasi</p>
+      <h2>Hasilnya: dua aplikasi untuk <span class="accent">kerja harian.</span></h2>
+      <div class="showcase-content">
+        <div class="phone-group"><div class="phone-label"><span></span>Web karyawan</div>
+          <div class="phone">
+            <div class="phone-top"><img src="assets/biteflow-horizontal.svg" alt="BiteFlow"><span>Catat Pesanan</span></div>
+            <div class="phone-body">
+              <div class="phone-hero"><small>Sisa Adonan · Antrean Aktif</small><strong>14,5 kg &nbsp; 3 aktif</strong></div>
+              <div class="phone-card"><div class="phone-card-title"><span>Porsi Cimol</span><span>1 antrean</span></div><div class="choice-row"><span>Kecil</span><span class="selected">Sedang</span><span>Jumbo</span></div><p>Bumbu: Pedas, Bawang · Jumlah: 2</p></div>
+              <div class="phone-card"><div class="phone-card-title"><span>Total Pesanan</span><span>Rp 20.000</span></div><p>Adonan yang dipakai: 400 gram</p></div>
+              <div class="phone-button">Simpan &amp; Buat Antrean</div>
+              <div class="phone-nav"><b>Pesanan</b><span>Antrean</span><span>Persediaan</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-group"><div class="phone-label"><span></span>Web owner</div>
+          <div class="phone">
+            <div class="phone-top"><img src="assets/biteflow-horizontal.svg" alt="BiteFlow"><span>Dashboard</span></div>
+            <div class="phone-body">
+              <div class="phone-hero"><small>Total Omzet Hari Ini</small><strong>Rp 325.000</strong><div class="mini-metrics"><span>Selesai<b>12</b></span><span>Aktif<b>3</b></span><span>Batal<b>1</b></span></div></div>
+              <div class="phone-card"><div class="phone-card-title"><span>Ringkasan Stok Adonan</span><span>Aman</span></div><p>14,5 kg tersisa · 3.500 gram terpakai</p></div>
+              <div class="phone-card"><div class="phone-card-title"><span>Estimasi Sisa per Porsi</span><span>Stok →</span></div><div class="choice-row"><span>Kecil<br>145</span><span>Sedang<br>72</span><span>Jumbo<br>48</span></div></div>
+              <div class="phone-nav"><b>Dashboard</b><span>Stok</span><span>Laporan</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="showcase-caption">Cuplikan UI berdasarkan halaman aplikasi. Angka di layar ini adalah data contoh.</p>
+      </div>
+      <aside class="speaker-notes"><p>Inilah wujud akhir dari model yang tadi kita bahas. Web karyawan memakai alur CreateOrder untuk mencatat porsi, bumbu, jumlah, total, kebutuhan adonan, dan antrean. Web owner menampilkan omzet, status pesanan, dan ringkasan stok. Cuplikan di slide ini mengikuti struktur serta warna halaman StaffWeb dan OwnerWeb yang ada di project, dengan angka contoh agar tampilannya mudah dibaca. Saat demo langsung, buka aplikasi karyawan dan dashboard owner dari tautan deployment di README project.</p></aside>
+    </section>
   </div>
     <aside id="notes-panel" aria-label="Speaker Notes" hidden>
       <div class="notes-head" id="notes-handle">
@@ -274,7 +306,7 @@
   <div id="control-zone">
     <nav id="controls" aria-label="Kontrol presentasi">
       <button id="prev" type="button" aria-label="Slide sebelumnya" title="Sebelumnya (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
-      <span id="counter">01 / 11</span>
+      <span id="counter">01 / 12</span>
       <button id="next" type="button" aria-label="Slide berikutnya" title="Berikutnya (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
       <span class="control-divider" aria-hidden="true"></span>
       <button id="notes-toggle" type="button" aria-label="Tampilkan Speaker Notes" aria-expanded="false" title="Speaker Notes (N)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></button>
