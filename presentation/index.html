@@ -236,7 +236,7 @@
           </div>
 
           <div class="pt-6 border-t border-bf-border text-xs text-bf-muted font-medium">
-            ASP.NET Core .NET 10 • EF Core • xUnit • Tailwind CSS
+            ASP.NET Core .NET 10 • EF Core • Razor Pages • Tailwind CSS
           </div>
         </div>
 
@@ -258,7 +258,7 @@
             </div>
             <div class="flex items-baseline gap-4 pb-4 border-b border-white/20">
               <span class="text-xs font-extrabold text-[#fde68a]">03</span>
-              <span class="text-[16px] font-semibold">Isi final, aturan, &amp; tes Domain</span>
+              <span class="text-[16px] font-semibold">Wujud final &amp; aturan Domain</span>
             </div>
             <div class="flex items-baseline gap-4 pb-4 border-b border-white/20">
               <span class="text-xs font-extrabold text-[#fde68a]">04</span>
@@ -647,7 +647,7 @@
       <section
         class="slide bg-white flex flex-col justify-between p-14"
         data-title="3. Isi final & aturan BiteFlow.Domain"
-        data-notes="Hasil bedah diagram tadi menjadi proyek BiteFlow.Domain — murni C# tanpa ketergantungan database. Di sebelah kanan kita lihat wujud finalnya: 4 Entity (Order+OrderItem, CimolStock+StockMovement, MenuVariant, UserAccount), 3 Value Object (Money anti minus, QueueNumber A-001, FlavorMix 5 bumbu), dan 1 OrderDomainService yang menyatukan aksi Pesanan dan Stok. Di sebelah kiri, Domain mengunci tiga aturan main: mengecek kecukupan adonan sebelum memotong stok (termasuk harga custom 20g/Rp 1.000 — beli 7 ribu memotong 140g), menjaga urutan status Menunggu sampai Selesai, dan membatasi batal hanya saat Menunggu dengan pengembalian stok tepat 1 kali. Semuanya sudah kita buktikan lewat 8 unit test xUnit yang lulus dalam 247 ms tanpa menyalakan database!"
+        data-notes="Hasil bedah diagram tadi menjadi proyek BiteFlow.Domain — murni C# tanpa ketergantungan database atau UI. Di sebelah kanan kita lihat wujud finalnya: 4 Entity (Order+OrderItem, CimolStock+StockMovement, MenuVariant, UserAccount), 3 Value Object (Money anti minus, QueueNumber A-001, FlavorMix 5 bumbu), dan 1 OrderDomainService yang menyatukan aksi Pesanan dan Stok. Di sebelah kiri, Domain mengunci tiga aturan main: mengecek kecukupan adonan sebelum memotong stok (termasuk harga custom 20g/Rp 1.000 — beli 7 ribu memotong 140g), menjaga urutan status Menunggu sampai Selesai, dan membatasi batal hanya saat Menunggu dengan pengembalian stok tepat 1 kali."
       >
         <div class="flex items-start justify-between">
           <div>
@@ -718,12 +718,9 @@
           </div>
         </div>
 
-        <!-- Clean Proof Strip (8/8 xUnit Passed) -->
-        <div class="bg-bf-successSoft border border-emerald-200 text-bf-success rounded-xl px-6 py-3 flex items-center justify-between text-xs">
-          <div class="flex items-center gap-3">
-            <span class="px-2.5 py-0.5 rounded bg-bf-success text-white font-bold">8 / 8 Lulus</span>
-            <span class="font-semibold text-bf-ink">Seluruh aturan bisnis lulus uji otomatis xUnit dalam <strong>247 ms</strong> tanpa database.</span>
-          </div>
+        <!-- Clean Footer Strip -->
+        <div class="flex items-center justify-between text-xs text-bf-muted pt-3 border-t border-bf-border">
+          <span>Seluruh aturan bisnis tinggal di <strong class="text-bf-ink">BiteFlow.Domain</strong> — bukan di UI atau controller.</span>
           <span class="font-bold text-bf-muted shrink-0">04 / 07</span>
         </div>
       </section>
@@ -734,7 +731,7 @@
       <section
         class="slide bg-bf-bg flex flex-col justify-between p-14"
         data-title="4. Empat lapisan sistem BiteFlow"
-        data-notes="Setelah inti BiteFlow.Domain terbukti lulus tes, kita menyusun seluruh proyek ke dalam struktur folder BiteFlow.sln berisi 4 lapisan di bawah src/ dan satu proyek tes di tests/. Layer 01 BiteFlow.Domain tetap murni di pusat (Entities, ValueObjects, Services, Events) tanpa dependensi database. Layer 02 BiteFlow.Application mengatur alur fitur lewat 4 Service dan DTO. Layer 03 BiteFlow.Infrastructure mengimplementasikan Persistence EF Core (SQLite/PostgreSQL), mapping OwnsOne(), dan DbSeeder. Layer 04 menyajikan BiteFlow.API (Controllers & Middleware) bersama StaffWeb dan OwnerWeb. Di bawahnya, tests/BiteFlow.Domain.Tests menguji inti Domain secara terpisah."
+        data-notes="Setelah inti BiteFlow.Domain terbentuk utuh, kita menyusun seluruh proyek ke dalam struktur folder BiteFlow.sln berisi 4 lapisan di bawah src/. Layer 01 BiteFlow.Domain tetap murni di pusat (Entities, ValueObjects, Services, Events) tanpa dependensi database. Layer 02 BiteFlow.Application mengatur alur fitur lewat 4 Service dan DTO. Layer 03 BiteFlow.Infrastructure mengimplementasikan Persistence EF Core (SQLite/PostgreSQL), mapping OwnsOne(), dan DbSeeder. Layer 04 menyajikan BiteFlow.API (Controllers & Middleware) bersama StaffWeb dan OwnerWeb."
       >
         <div class="flex items-start justify-between">
           <div>
@@ -757,69 +754,53 @@
               <span class="text-[11px] font-semibold text-bf-muted">Struktur Folder Proyek</span>
             </div>
 
-            <div class="px-5 py-3.5 space-y-2.5">
+            <div class="px-5 py-4">
               <!-- src/ -->
-              <div>
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-bf-muted mb-1.5">src/</div>
-                <div class="border-l-2 border-bf-border pl-3.5 space-y-1.5">
-                  <!-- Layer 01 -->
-                  <div class="rounded-xl bg-bf-primary text-white px-3.5 py-2.5 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                      <div class="text-sm font-extrabold leading-tight">BiteFlow.Domain/</div>
-                      <div class="text-[11px] text-sky-100 font-medium truncate">Entities • ValueObjects • Services • Events</div>
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-md bg-white text-bf-primary text-[11px] font-extrabold shrink-0">Layer 01 • Inti</span>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-bf-muted mb-2">src/</div>
+              <div class="border-l-2 border-bf-border pl-4 space-y-2.5">
+                <!-- Layer 01 -->
+                <div class="rounded-xl bg-bf-primary text-white px-4 py-3 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold leading-tight">BiteFlow.Domain/</div>
+                    <div class="text-[11px] text-sky-100 font-medium truncate mt-0.5">Entities • ValueObjects • Services • Events</div>
                   </div>
-
-                  <!-- Layer 02 -->
-                  <div class="rounded-xl bg-bf-primarySoft border border-bf-primaryBorder px-3.5 py-2 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                      <div class="text-sm font-bold text-bf-ink leading-tight">BiteFlow.Application/</div>
-                      <div class="text-[11px] text-bf-primaryDark font-medium truncate">Services • DTOs • Mappings</div>
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-md bg-white text-bf-primaryDark text-[11px] font-bold shrink-0">Layer 02</span>
-                  </div>
-
-                  <!-- Layer 03 -->
-                  <div class="rounded-xl bg-bf-bg border border-bf-border px-3.5 py-2 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                      <div class="text-sm font-bold text-bf-ink leading-tight">BiteFlow.Infrastructure/</div>
-                      <div class="text-[11px] text-bf-secondary font-medium truncate">Persistence • Repositories</div>
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-md bg-bf-goldSoft text-bf-goldDark text-[11px] font-bold shrink-0">Layer 03</span>
-                  </div>
-
-                  <!-- Layer 04: API -->
-                  <div class="rounded-xl bg-white border border-bf-border px-3.5 py-2 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                      <div class="text-sm font-bold text-bf-ink leading-tight">BiteFlow.API/</div>
-                      <div class="text-[11px] text-bf-secondary font-medium truncate">Controllers • Middleware</div>
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-bf-secondary text-[11px] font-bold shrink-0">Layer 04</span>
-                  </div>
-
-                  <!-- Layer 04: Web Apps -->
-                  <div class="rounded-xl bg-white border border-bf-border px-3.5 py-2 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                      <div class="text-sm font-bold text-bf-ink leading-tight">BiteFlow.StaffWeb/ &amp; OwnerWeb/</div>
-                      <div class="text-[11px] text-bf-secondary font-medium truncate">Pages (Razor Pages • Tailwind CSS)</div>
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-bf-secondary text-[11px] font-bold shrink-0">Layer 04</span>
-                  </div>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white text-bf-primary text-[11px] font-extrabold shrink-0">Layer 01 • Inti</span>
                 </div>
-              </div>
 
-              <!-- tests/ -->
-              <div>
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-bf-muted mb-1.5">tests/</div>
-                <div class="border-l-2 border-emerald-200 pl-3.5">
-                  <div class="rounded-xl bg-bf-successSoft border border-emerald-200 px-3.5 py-2 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                      <div class="text-sm font-bold text-bf-ink leading-tight">BiteFlow.Domain.Tests/</div>
-                      <div class="text-[11px] text-bf-success font-semibold truncate">BusinessRulesTests (8 / 8 lulus)</div>
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-md bg-bf-success text-white text-[11px] font-bold shrink-0">Uji Inti</span>
+                <!-- Layer 02 -->
+                <div class="rounded-xl bg-bf-primarySoft border border-bf-primaryBorder px-4 py-2.5 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-bf-ink leading-tight">BiteFlow.Application/</div>
+                    <div class="text-[11px] text-bf-primaryDark font-medium truncate mt-0.5">Services • DTOs • Mappings</div>
                   </div>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white text-bf-primaryDark text-[11px] font-bold shrink-0">Layer 02</span>
+                </div>
+
+                <!-- Layer 03 -->
+                <div class="rounded-xl bg-bf-bg border border-bf-border px-4 py-2.5 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-bf-ink leading-tight">BiteFlow.Infrastructure/</div>
+                    <div class="text-[11px] text-bf-secondary font-medium truncate mt-0.5">Persistence • Repositories</div>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-md bg-bf-goldSoft text-bf-goldDark text-[11px] font-bold shrink-0">Layer 03</span>
+                </div>
+
+                <!-- Layer 04: API -->
+                <div class="rounded-xl bg-white border border-bf-border px-4 py-2.5 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-bf-ink leading-tight">BiteFlow.API/</div>
+                    <div class="text-[11px] text-bf-secondary font-medium truncate mt-0.5">Controllers • Middleware</div>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-bf-secondary text-[11px] font-bold shrink-0">Layer 04</span>
+                </div>
+
+                <!-- Layer 04: Web Apps -->
+                <div class="rounded-xl bg-white border border-bf-border px-4 py-2.5 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-bf-ink leading-tight">BiteFlow.StaffWeb/ &amp; OwnerWeb/</div>
+                    <div class="text-[11px] text-bf-secondary font-medium truncate mt-0.5">Pages (Razor Pages • Tailwind CSS)</div>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-bf-secondary text-[11px] font-bold shrink-0">Layer 04</span>
                 </div>
               </div>
             </div>
