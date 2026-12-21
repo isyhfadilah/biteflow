@@ -30,11 +30,11 @@ body {
   background-color: var(--bf-bg-canvas);
 }
 
-/* Crisp smartphone app frame (412px — standard modern phone width) */
+/* Crisp smartphone app frame (375px — compact iPhone standard width) */
 .mobile-shell,
 .max-w-lg {
   width: 100%;
-  max-width: 412px !important;
+  max-width: 375px !important;
   margin-left: auto;
   margin-right: auto;
 }
