@@ -183,16 +183,16 @@
       <aside class="speaker-notes"><p>Buka dengan pertanyaan: kenapa project ini punya Order, CimolStock, dan OrderDomainService? Jawabannya berasal dari cara usaha mencatat pesanan, menjaga stok, dan melayani antrean. Activity diagram membantu kita melihat proses itu, tetapi tidak otomatis menghasilkan class. Kita tetap perlu menguji tiap keputusan terhadap aturan usaha dan implementasi.</p></aside>
     </section>
 
-    <section class="slide diagram-slide" data-title="Diagram memperlihatkan keputusan usaha">
+    <section class="slide diagram-slide" data-title="Diagram jualan memperlihatkan titik keputusan">
       <p class="eyebrow">01 · Baca alur</p>
-      <h2>Diagram memperlihatkan <span class="accent">keputusan usaha.</span></h2>
+      <h2>Diagram jualan memperlihatkan <span class="accent">titik keputusan.</span></h2>
       <div class="content"><img class="activity-diagram" src="activity-diagram.svg" alt="Activity diagram Cimol Aa Arul: pelanggan memilih pesanan, kasir mencatat dan mengecek stok, lalu koki memproses antrean; cabang stok kurang menolak pesanan dan pembatalan mengembalikan stok."></div>
       <aside class="speaker-notes"><p>Activity diagram menggambarkan pelanggan memilih porsi atau harga custom dan bumbu. Kasir mencatat pesanan, mengecek adonan, menghitung total, lalu memberi nomor antrean. Koki mengambil antrean dan menyelesaikan pesanan. Cabang “stok cukup?” dan “minta batal?” membantu kita menemukan aturan yang harus aplikasi jaga. Diagram menjelaskan alur kerja; ia belum menentukan bentuk class atau batas aggregate.</p></aside>
     </section>
 
-    <section class="slide" data-title="Identitas dan riwayat menentukan entity">
+    <section class="slide" data-title="Setiap pesanan perlu identitas sendiri">
       <p class="eyebrow">02 · Pilih entity</p>
-      <h2>Identitas dan riwayat menentukan <span class="accent">entity.</span></h2>
+      <h2>Setiap pesanan perlu <span class="accent">identitas sendiri.</span></h2>
       <div class="content"><div class="entity-map">
         <div class="entity-primary"><div><span class="micro-label">Pusat pemesanan</span><h3>Order</h3><p>Satu pesanan punya identitas, item, total, dan status yang terus berubah.</p></div><div class="entity-tags"><span>OrderItem</span><span>Menunggu</span><span>A-001</span></div></div>
         <div><div class="entity-secondary"><span class="micro-label">Persediaan</span><h3>CimolStock</h3><p>Jumlah adonan dan riwayatnya perlu kita lacak.</p></div><div class="entity-secondary"><span class="micro-label">Pilihan jualan</span><h3>MenuVariant</h3><p>Porsi punya harga serta takaran adonan sendiri.</p></div></div>
@@ -200,9 +200,9 @@
       <aside class="speaker-notes"><p>Order menjadi entity karena setiap pesanan punya identitas, kumpulan item, nomor antrean, dan status yang berubah. Order adalah aggregate root; Order menjaga jumlah dan total dari seluruh OrderItem di dalamnya. CimolStock juga punya identitas dan jumlah gram yang berubah; StockMovement mencatat riwayat perubahan itu. MenuVariant menyimpan pilihan porsi, harga, dan takaran. UserAccount adalah entity lain untuk akun internal. Pelanggan dan koki dalam diagram adalah pelaku proses; mereka tidak otomatis perlu menjadi entity di aplikasi.</p></aside>
     </section>
 
-    <section class="slide" data-title="Nilai beraturan menjadi value object">
+    <section class="slide" data-title="Nomor harga dan bumbu punya aturan sendiri">
       <p class="eyebrow">03 · Pilih value object</p>
-      <h2>Nilai beraturan menjadi <span class="accent">value object.</span></h2>
+      <h2>Nomor, harga, dan bumbu punya <span class="accent">aturan sendiri.</span></h2>
       <div class="content"><div class="receipt" aria-label="Contoh nilai dalam satu pesanan">
         <div class="receipt-head"><strong>Isi satu tiket pesanan</strong><span>Contoh nilai</span></div>
         <div class="receipt-row"><span>QueueNumber</span><strong>A-001</strong></div>
@@ -212,9 +212,9 @@
       <aside class="speaker-notes"><p>Diagram menyebut harga, nomor antrean, dan bumbu. Ketiganya memiliki aturan, tetapi kita tidak perlu melacak identitas masing-masing seperti pesanan. Money menolak nilai negatif dan menjaga mata uang. QueueNumber membentuk kode seperti A-001 berdasarkan tanggal dan urutan. FlavorMix hanya menerima Asin, Pedas, Keju, Balado, atau Bawang, dan bisa menggabungkan beberapa rasa. Aturan ini tinggal dekat dengan nilainya agar seluruh aplikasi memakainya secara konsisten.</p></aside>
     </section>
 
-    <section class="slide" data-title="Aksi usaha menjadi perilaku domain">
+    <section class="slide" data-title="Aturan kerja ada di Order dan CimolStock">
       <p class="eyebrow">04 · Tempatkan perilaku</p>
-      <h2>Aksi usaha menjadi <span class="accent">perilaku domain.</span></h2>
+      <h2>Aturan kerja ada di <span class="accent">Order dan CimolStock.</span></h2>
       <div class="content"><div class="behavior-layout">
         <div class="method-sheet"><span class="micro-label">Perilaku pesanan</span><h3>Order</h3><p>Pesanan menghitung total dan menjaga urutan statusnya.</p><ul><li>AddItem()</li><li>StartProcessing()</li><li>Complete() / Cancel()</li></ul></div>
         <div class="method-sheet stock"><span class="micro-label">Perilaku persediaan</span><h3>CimolStock</h3><p>Stok hanya berubah lewat aksi yang mencatat pergerakan.</p><ul><li>ReduceGrams()</li><li>RestoreGrams()</li><li>CorrectStock()</li></ul></div>
@@ -222,16 +222,16 @@
       <aside class="speaker-notes"><p>“Catat pesanan” menjadi AddItem atau AddCustomItem di Order. Setiap item menambah subtotal dan kebutuhan adonan; Order menghitung TotalAmount dan TotalDoughGrams. “Mulai goreng” menjadi StartProcessing, “selesai” menjadi Complete, dan “batal” menjadi Cancel. CimolStock memiliki ReduceGrams, RestoreGrams, SetInitialStock, serta CorrectStock. Misalnya, ReduceGrams menolak pengurangan yang melebihi stok dan menghasilkan StockMovement. Dengan begitu, validasi tidak hanya hidup di tombol atau controller.</p></aside>
     </section>
 
-    <section class="slide" data-title="Satu pesanan mengubah pesanan dan stok">
+    <section class="slide" data-title="OrderDomainService menjaga pesanan dan stok sejalan">
       <p class="eyebrow">05 · Koordinasi domain</p>
-      <h2>Satu pesanan mengubah <span class="accent">pesanan dan stok.</span></h2>
+      <h2>OrderDomainService menjaga <span class="accent">pesanan dan stok sejalan.</span></h2>
       <div class="content"><div class="diagram"><div class="node"><code>Order</code></div><div class="arrow">←</div><div class="node gold"><code>OrderDomainService</code></div><div class="arrow">→</div><div class="node green"><code>CimolStock</code></div></div></div>
       <aside class="speaker-notes"><p>Saat kasir menerima pesanan, dua aggregate harus berubah bersama: Order terbentuk dan adonan berkurang. OrderDomainService menyusun item, mengecek kecukupan stok, memanggil ReduceGrams, lalu menyiapkan pesanan untuk penyimpanan. Saat pembatalan, service memanggil Cancel, RestoreGrams, dan MarkStockRestored. Tanda terakhir mencegah stok kembali dua kali. OrderService di lapisan Application kemudian menyimpan Order, CimolStock, dan StockMovement lewat satu unit of work. Inilah alasan service tersebut muncul dari aturan lintas objek, bukan sekadar karena diagram memiliki dua kotak.</p></aside>
     </section>
 
-    <section class="slide" data-title="Aturan status mencegah langkah keliru">
+    <section class="slide" data-title="Pesanan harus diproses sebelum selesai">
       <p class="eyebrow">06 · Jaga transisi</p>
-      <h2>Aturan status mencegah <span class="accent">langkah keliru.</span></h2>
+      <h2>Pesanan harus diproses <span class="accent">sebelum selesai.</span></h2>
       <div class="content"><div class="status-layout"><div class="status-track">
         <div class="status-step"><div class="status-dot">1</div><strong>Menunggu</strong><p>Kasir mencatat pesanan.</p></div>
         <div class="status-step"><div class="status-dot">2</div><strong>Diproses</strong><p>Koki mengambil antrean.</p></div>
@@ -240,9 +240,9 @@
       <aside class="speaker-notes"><p>Diagram menunjukkan koki mengambil pesanan dari antrean sebelum pesanan selesai. Karena itu Order.StartProcessing hanya menerima status Menunggu, dan Order.Complete hanya menerima Diproses. Order.Cancel juga hanya boleh saat Menunggu, yaitu sebelum proses dimulai. Jika ada permintaan Complete langsung dari Menunggu atau Cancel setelah Diproses, domain melempar DomainException. Urutan ini menjaga aturan yang sama walaupun nanti tampilan web berubah.</p></aside>
     </section>
 
-    <section class="slide" data-title="Lapisan aplikasi menjalankan model domain">
+    <section class="slide" data-title="Empat lapisan membawa aturan ke dua web">
       <p class="eyebrow">07 · Hubungkan ke aplikasi</p>
-      <h2>Lapisan aplikasi menjalankan <span class="accent">model domain.</span></h2>
+      <h2>Empat lapisan membawa aturan <span class="accent">ke dua web.</span></h2>
       <div class="content"><div class="layer-list">
         <div class="layer-row"><span class="num">01</span><b>API</b><span>Menerima permintaan dari web karyawan dan owner.</span></div>
         <div class="layer-row"><span class="num">02</span><b>Application</b><span>Menjalankan use case seperti buat atau batalkan pesanan.</span></div>
@@ -252,9 +252,9 @@
       <aside class="speaker-notes"><p>Project membagi kode menjadi Domain, Application, Infrastructure, dan API. Domain berisi entity, value object, aturan, serta interface repository. Application menyediakan use case seperti CreateOrderAsync dan CancelOrderAsync, mengambil data yang dibutuhkan, memanggil domain, dan menyimpan hasilnya. Infrastructure menjalankan repository lewat Entity Framework Core. API menerima permintaan dari web dan mengembalikan respons. Empat lapisan adalah cara menyusun implementasi; keputusan tentang model tetap berasal dari aturan usaha.</p></aside>
     </section>
 
-    <section class="slide" data-title="Tes menjaga aturan saat kode berubah">
+    <section class="slide" data-title="Tes menjaga stok dan antrean tetap benar">
       <p class="eyebrow">08 · Buktikan aturan</p>
-      <h2>Tes menjaga aturan saat <span class="accent">kode berubah.</span></h2>
+      <h2>Tes menjaga stok dan antrean <span class="accent">tetap benar.</span></h2>
       <div class="content"><div class="test-board"><div class="test-board-head">Contoh aturan yang dites langsung di Domain</div>
         <div class="test-case"><span class="check">✓</span><span>Stok kurang menolak pesanan.</span><small>Lolos</small></div>
         <div class="test-case"><span class="check">✓</span><span>Status tak boleh melompati proses.</span><small>Lolos</small></div>
@@ -263,23 +263,23 @@
       <aside class="speaker-notes"><p>BusinessRulesTests menguji Order tanpa item, jumlah item tidak valid, bumbu di luar pilihan, total harga, harga custom, serta kebutuhan adonan. Tes juga membuktikan stok kurang tidak berubah saat pesanan ditolak. Untuk status, tes mencoba Complete sebelum StartProcessing dan memastikan domain menolak. Untuk pembatalan, tes memastikan stok pulih sekali dan percobaan kedua gagal. Ini memberi bukti bahwa aturan tidak hanya tertulis di slide.</p></aside>
     </section>
 
-    <section class="slide" data-title="Dua web memakai aturan yang sama">
+    <section class="slide" data-title="Dua web berbagi aturan dari API yang sama">
       <p class="eyebrow">09 · Pakai di produk</p>
-      <h2>Dua web memakai <span class="accent">aturan yang sama.</span></h2>
+      <h2>Dua web berbagi aturan dari <span class="accent">API yang sama.</span></h2>
       <div class="content"><div class="diagram"><div class="node">Web karyawan</div><div class="arrow">→</div><div class="node gold">API BiteFlow</div><div class="arrow">←</div><div class="node green">Web owner</div></div></div>
       <aside class="speaker-notes"><p>Karyawan memakai StaffWeb untuk mencatat pesanan, melihat antrean, dan mengelola stok. Owner memakai OwnerWeb untuk melihat dashboard, laporan, dan persediaan. Keduanya mengakses API yang menjalankan use case pada Application dan aturan pada Domain. Dashboard owner terutama membaca serta merangkum data; ia tidak otomatis membutuhkan aggregate baru. Pembagian dua web mengikuti kebutuhan pengguna, bukan berarti kita punya dua model aturan bisnis yang terpisah.</p></aside>
     </section>
 
-    <section class="slide" data-title="Mulai dari alur, lalu uji tiap keputusan">
+    <section class="slide" data-title="Dari diagram kita cek aturan sebelum menulis model">
       <p class="eyebrow">10 · Kesimpulan</p>
-      <h2>Mulai dari alur, lalu <span class="accent">uji tiap keputusan.</span></h2>
+      <h2>Dari diagram, kita cek aturan <span class="accent">sebelum menulis model.</span></h2>
       <div class="content"><div class="closing-line">Activity diagram memberi kita alurnya. <em>Aturan usaha</em> membantu kita memutuskan model DDD yang tepat.</div></div>
       <aside class="speaker-notes"><p>Tutup dengan menegaskan proses penalarannya. Activity diagram membuat alur dan percabangan terlihat. Kita bertanya: benda mana yang punya identitas dan riwayat, nilai mana yang punya validasi, aksi mana yang mengubah benda itu, dan aksi mana yang menyentuh beberapa aggregate. Jawabannya kita cocokkan dengan kebutuhan nyata, lalu wujudkan sebagai domain model dan tes. Repo menunjukkan hubungan diagram, presentasi, dan kode saat ini; repo tidak membuktikan urutan historis apakah diagram dibuat sebelum implementasi.</p></aside>
     </section>
 
-    <section class="slide showcase-slide" data-title="Hasilnya dua aplikasi untuk kerja harian">
+    <section class="slide showcase-slide" data-title="Dua tampilan BiteFlow untuk kerja harian">
       <p class="eyebrow">11 · Hasil aplikasi</p>
-      <h2>Hasilnya: <span class="accent">dua aplikasi siap dipakai.</span></h2>
+      <h2>Dua tampilan BiteFlow untuk <span class="accent">kerja harian.</span></h2>
       <div class="showcase-content">
         <div class="phone-group"><div class="phone-label"><span></span>Web karyawan</div>
           <div class="phone">
