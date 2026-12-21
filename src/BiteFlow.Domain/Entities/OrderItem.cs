@@ -31,8 +31,13 @@ public class OrderItem : Entity
 
         MenuVariantId = menuVariantId;
         VariantName = variantName;
-        Flavors = flavors ?? throw new DomainException("Pilihan rasa bumbu wajib diisi.");
-        UnitPrice = unitPrice;
+        // Buat salinan Value Object baru agar tiap OrderItem memiliki instance owned-entity sendiri (EF Core safe)
+        Flavors = flavors is null
+            ? throw new DomainException("Pilihan rasa bumbu wajib diisi.")
+            : new FlavorMix(flavors.Flavors);
+        UnitPrice = unitPrice is null
+            ? throw new DomainException("Harga satuan tidak boleh kosong.")
+            : new Money(unitPrice.Amount, unitPrice.Currency);
         DoughGramsPerPortion = doughGramsPerPortion;
         Quantity = quantity;
     }
