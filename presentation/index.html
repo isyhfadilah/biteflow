@@ -830,98 +830,189 @@
       </section>
 
       <!-- ===================================================================
-           SLIDE ISI 5 (6 / 7): APLIKASI JADI — STAFFWEB & OWNERWEB
+           SLIDE ISI 5 (6 / 7): APLIKASI JADI — STAFFWEB, OWNERWEB & TECH STACK
       ==================================================================== -->
       <section
-        class="slide bg-white flex flex-col justify-between p-14"
-        data-title="5. Dua aplikasi web sesuai peran"
-        data-notes="Dari satu backend BiteFlow.API, kita menyajikan dua aplikasi web terpisah agar setiap peran bekerja nyaman. Karyawan di gerobak memakai StaffWeb di HP — tampilannya fokus pada input cepat porsi/custom + chip 5 bumbu, layar antrean satu sentuhan, dan update stok harian. Owner (Aa Arul) memakai OwnerWeb untuk memantau omzet harian, estimasi sisa porsi, laporan penjualan hingga 31 hari, dan riwayat keluar-masuk adonan tanpa mengganggu kasir. Keduanya memakai Razor Pages + Tailwind CSS dan tayang otomatis di Vercel lewat sync-vercel.ps1."
+        class="slide bg-white flex flex-col justify-between px-14 py-10"
+        data-title="5. Dua aplikasi web & stack teknologi"
+        data-notes="Dari satu backend BiteFlow.API, kita menyajikan dua aplikasi web terpisah agar setiap peran bekerja nyaman. Karyawan di gerobak memakai StaffWeb di HP — fokus pada catat pesanan cepat, geser antrean satu sentuhan, dan atur stok harian. Owner (Aa Arul) memakai OwnerWeb untuk memantau omzet harian, laporan hingga 31 hari, dan riwayat keluar-masuk adonan. Di bawah bisa kita lihat teknologinya: sisi Backend memakai ASP.NET Core .NET 10, Entity Framework Core, SQLite atau PostgreSQL, serta Swagger yang tayang di MonsterASP.NET. Sisi Frontend memakai Razor Pages, Tailwind CSS, dan JavaScript yang tayang di Vercel."
       >
         <div class="flex items-start justify-between">
           <div>
-            <div class="text-xs font-bold uppercase tracking-[0.14em] text-bf-primary mb-2">05 • Aplikasi Jadi</div>
-            <h2 class="text-[35px] font-extrabold text-bf-ink tracking-[-0.02em] leading-tight">
+            <div class="text-xs font-bold uppercase tracking-[0.14em] text-bf-primary mb-1.5">05 • Aplikasi Jadi &amp; Teknologi</div>
+            <h2 class="text-[33px] font-extrabold text-bf-ink tracking-[-0.02em] leading-tight">
               Satu API melayani dua aplikasi web sesuai peran pengguna.
             </h2>
           </div>
           <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
         </div>
 
-        <div class="grid grid-cols-2 gap-8 my-auto items-stretch">
+        <!-- Middle: 2 Clean App Cards -->
+        <div class="grid grid-cols-2 gap-7 my-auto items-stretch">
           <!-- StaffWeb Clean Card -->
           <div class="bg-bf-bg rounded-2xl border border-bf-border overflow-hidden flex flex-col justify-between">
-            <div class="bg-bf-primary text-white px-7 py-5 flex items-center justify-between">
-              <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center">
-                  <svg class="w-9 h-9" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
+            <div class="bg-bf-primary text-white px-6 py-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
+                  <svg class="w-8 h-8" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
                 </div>
                 <div>
-                  <div class="text-lg font-extrabold leading-tight">StaffWeb</div>
+                  <div class="text-base font-extrabold leading-tight">StaffWeb</div>
                   <div class="text-xs text-sky-100">Layar HP • Kasir &amp; Koki</div>
                 </div>
               </div>
               <span class="px-3 py-1 rounded-full bg-[#1d7bd0] text-xs font-bold">Mobile</span>
             </div>
 
-            <ul class="p-7 space-y-4 my-auto text-[16px] text-bf-ink font-medium">
+            <ul class="px-6 py-5 space-y-3 my-auto text-[15px] text-bf-ink font-medium">
               <li class="flex items-start gap-3">
-                <span class="w-2 h-2 rounded-full bg-bf-primary mt-2.5 shrink-0"></span>
+                <span class="w-2 h-2 rounded-full bg-bf-primary mt-2 shrink-0"></span>
                 <span>Mencatat porsi standar, harga bebas, dan lima bumbu.</span>
               </li>
               <li class="flex items-start gap-3">
-                <span class="w-2 h-2 rounded-full bg-bf-primary mt-2.5 shrink-0"></span>
+                <span class="w-2 h-2 rounded-full bg-bf-primary mt-2 shrink-0"></span>
                 <span>Menggeser status antrean cukup dengan satu sentuhan.</span>
               </li>
               <li class="flex items-start gap-3">
-                <span class="w-2 h-2 rounded-full bg-bf-primary mt-2.5 shrink-0"></span>
+                <span class="w-2 h-2 rounded-full bg-bf-primary mt-2 shrink-0"></span>
                 <span>Mengatur stok awal harian dan koreksi fisik adonan.</span>
               </li>
             </ul>
 
-            <div class="px-7 py-3.5 bg-white border-t border-bf-border text-xs font-bold text-bf-primaryDark">
+            <div class="px-6 py-2.5 bg-white border-t border-bf-border text-xs font-bold text-bf-primaryDark">
               biteflow-staff.vercel.app
             </div>
           </div>
 
           <!-- OwnerWeb Clean Card -->
           <div class="bg-bf-bg rounded-2xl border border-bf-border overflow-hidden flex flex-col justify-between">
-            <div class="bg-[#d97706] text-white px-7 py-5 flex items-center justify-between">
-              <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center">
-                  <svg class="w-9 h-9" viewBox="0 0 64 64"><use href="#mascot-cup"/></svg>
+            <div class="bg-[#d97706] text-white px-6 py-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
+                  <svg class="w-8 h-8" viewBox="0 0 64 64"><use href="#mascot-cup"/></svg>
                 </div>
                 <div>
-                  <div class="text-lg font-extrabold leading-tight">OwnerWeb</div>
+                  <div class="text-base font-extrabold leading-tight">OwnerWeb</div>
                   <div class="text-xs text-amber-100 font-medium">Dashboard • Pemilik (Aa Arul)</div>
                 </div>
               </div>
               <span class="px-3 py-1 rounded-full bg-[#b45309] text-white text-xs font-bold">Desktop</span>
             </div>
 
-            <ul class="p-7 space-y-4 my-auto text-[16px] text-bf-ink font-medium">
+            <ul class="px-6 py-5 space-y-3 my-auto text-[15px] text-bf-ink font-medium">
               <li class="flex items-start gap-3">
-                <span class="w-2 h-2 rounded-full bg-bf-gold mt-2.5 shrink-0"></span>
+                <span class="w-2 h-2 rounded-full bg-bf-gold mt-2 shrink-0"></span>
                 <span>Memantau omzet harian, status antrean, dan sisa porsi.</span>
               </li>
               <li class="flex items-start gap-3">
-                <span class="w-2 h-2 rounded-full bg-bf-gold mt-2.5 shrink-0"></span>
+                <span class="w-2 h-2 rounded-full bg-bf-gold mt-2 shrink-0"></span>
                 <span>Melihat laporan penjualan hingga 31 hari.</span>
               </li>
               <li class="flex items-start gap-3">
-                <span class="w-2 h-2 rounded-full bg-bf-gold mt-2.5 shrink-0"></span>
+                <span class="w-2 h-2 rounded-full bg-bf-gold mt-2 shrink-0"></span>
                 <span>Memeriksa seluruh riwayat keluar-masuk adonan.</span>
               </li>
             </ul>
 
-            <div class="px-7 py-3.5 bg-white border-t border-bf-border text-xs font-bold text-bf-goldDark">
+            <div class="px-6 py-2.5 bg-white border-t border-bf-border text-xs font-bold text-bf-goldDark">
               biteflow-owner.vercel.app
             </div>
           </div>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-bf-muted pt-3 border-t border-bf-border">
-          <span>Razor Pages • Tailwind CSS • Vercel</span>
-          <span class="font-bold text-bf-muted">06 / 07</span>
+        <!-- Bottom: Clean 2-Column Backend & Frontend Tech Stack with Logos -->
+        <div class="space-y-3">
+          <div class="grid grid-cols-12 gap-5">
+            <!-- Backend Stack (7 cols) -->
+            <div class="col-span-7 bg-bf-bg rounded-xl border border-bf-border px-4 py-3">
+              <div class="text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-bf-primary mb-2">Backend &amp; Database</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- ASP.NET Core .NET 10 -->
+                <span class="inline-flex items-center gap-1.5 bg-white border border-bf-border rounded-lg px-2.5 py-1 text-xs font-bold text-bf-ink">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect width="24" height="24" rx="5" fill="#512BD4"/>
+                    <text x="12" y="15.2" text-anchor="middle" fill="#FFFFFF" font-size="8.2" font-weight="800">.NET</text>
+                  </svg>
+                  ASP.NET Core 10
+                </span>
+                <!-- EF Core -->
+                <span class="inline-flex items-center gap-1.5 bg-white border border-bf-border rounded-lg px-2.5 py-1 text-xs font-bold text-bf-ink">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <ellipse cx="12" cy="6" rx="8" ry="3.2" fill="#512BD4"/>
+                    <path d="M4 6v5c0 1.77 3.58 3.2 8 3.2s8-1.43 8-3.2V6" fill="none" stroke="#512BD4" stroke-width="2"/>
+                    <path d="M4 11v6c0 1.77 3.58 3.2 8 3.2s8-1.43 8-3.2v-6" fill="none" stroke="#512BD4" stroke-width="2"/>
+                  </svg>
+                  EF Core
+                </span>
+                <!-- SQLite / PostgreSQL -->
+                <span class="inline-flex items-center gap-1.5 bg-white border border-bf-border rounded-lg px-2.5 py-1 text-xs font-bold text-bf-ink">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect width="24" height="24" rx="5" fill="#003B57"/>
+                    <path d="M17.8 5.2c-3.8 1.2-7.5 5.4-8.8 10.6-.4 1.6-.6 3-.6 3h1.6c.4-1.8 1.2-3.5 2.4-4.8 1.2.4 2.7-.2 3.7-1.6-1.1.2-2.1 0-2.6-.4 1.9-1.5 3.6-3.7 4.3-6.8z" fill="#63B3ED"/>
+                  </svg>
+                  SQLite / PostgreSQL
+                </span>
+                <!-- Swagger -->
+                <span class="inline-flex items-center gap-1.5 bg-white border border-bf-border rounded-lg px-2.5 py-1 text-xs font-bold text-bf-ink">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="11" fill="#85EA2D"/>
+                    <text x="12" y="15.3" text-anchor="middle" fill="#173647" font-size="9.5" font-weight="800">{...}</text>
+                  </svg>
+                  Swagger
+                </span>
+                <!-- MonsterASP.NET -->
+                <span class="inline-flex items-center gap-1.5 bg-white border border-bf-border rounded-lg px-2.5 py-1 text-xs font-bold text-bf-ink">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect width="24" height="24" rx="5" fill="#1D7BD0"/>
+                    <path d="M7.5 16.5h9.2a3.3 3.3 0 00.5-6.56A4.8 4.8 0 007.9 8.7 3.8 3.8 0 007.5 16.5z" fill="#FFFFFF"/>
+                  </svg>
+                  MonsterASP.NET
+                </span>
+              </div>
+            </div>
+
+            <!-- Frontend Stack (5 cols) -->
+            <div class="col-span-5 bg-bf-bg rounded-xl border border-bf-border px-4 py-3">
+              <div class="text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-bf-goldDark mb-2">Frontend &amp; Hosting</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- Razor Pages -->
+                <span class="inline-flex items-center gap-1.5 bg-white border border-bf-border rounded-lg px-2.5 py-1 text-xs font-bold text-bf-ink">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect width="24" height="24" rx="5" fill="#512BD4"/>
+                    <text x="12" y="16" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">@</text>
+                  </svg>
+                  Razor Pages
+                </span>
+                <!-- Tailwind CSS -->
+                <span class="inline-flex items-center gap-1.5 bg-white border border-bf-border rounded-lg px-2.5 py-1 text-xs font-bold text-bf-ink">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#06B6D4" d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.15 14.5 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 13.15 9.5 12 7 12z"/>
+                  </svg>
+                  Tailwind CSS
+                </span>
+                <!-- JavaScript -->
+                <span class="inline-flex items-center gap-1.5 bg-white border border-bf-border rounded-lg px-2.5 py-1 text-xs font-bold text-bf-ink">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect width="24" height="24" rx="4" fill="#F7DF1E"/>
+                    <text x="19.5" y="19.5" text-anchor="end" fill="#0F172A" font-size="11.5" font-weight="800">JS</text>
+                  </svg>
+                  JavaScript
+                </span>
+                <!-- Vercel -->
+                <span class="inline-flex items-center gap-1.5 bg-white border border-bf-border rounded-lg px-2.5 py-1 text-xs font-bold text-bf-ink">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <polygon points="12,3.5 22,20.5 2,20.5" fill="#0F172A"/>
+                  </svg>
+                  Vercel
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-bf-muted pt-1">
+            <span>Arsitektur terpisah: REST API backend dan dua web frontend independen.</span>
+            <span class="font-bold text-bf-muted">06 / 07</span>
+          </div>
         </div>
       </section>
 
