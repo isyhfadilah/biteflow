@@ -8,7 +8,7 @@
   <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,11 +22,13 @@
           },
           colors: {
             bf: {
+              outer: '#edf3f9',
               bg: '#f6f8fb',
+              surface: '#ffffff',
+              border: '#dce5f0',
               ink: '#0f172a',
               secondary: '#475569',
               muted: '#64748b',
-              border: '#e4ebf2',
               primary: '#2b90e8',
               primaryDark: '#1d7bd0',
               primarySoft: '#ecf6ff',
@@ -35,6 +37,10 @@
               goldDark: '#b45309',
               goldSoft: '#fff7e6',
               goldBorder: '#fde68a',
+              success: '#15803d',
+              successSoft: '#dcfce7',
+              danger: '#be123c',
+              dangerSoft: '#ffe4e6',
             }
           }
         }
@@ -47,77 +53,54 @@
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%;
-      background-color: #0b1220; color: #0f172a;
+      background-color: #dce6f2; /* Solid light projector-friendly surround */
+      color: #0f172a;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       overflow: hidden; -webkit-font-smoothing: antialiased;
     }
 
     #deck-viewport {
-      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-      background:
-        radial-gradient(circle at 18% 15%, rgba(43, 144, 232, 0.16), transparent 42%),
-        radial-gradient(circle at 82% 85%, rgba(245, 158, 11, 0.12), transparent 40%),
-        #0b1220;
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background-color: #dce6f2;
     }
 
     #deck-stage {
       position: relative; width: var(--slide-w); height: var(--slide-h);
       transform-origin: center center; border-radius: 16px; overflow: hidden;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      background-color: #ffffff;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14), 0 0 0 1px #cbd5e1;
     }
 
     .slide {
       position: absolute; inset: 0; width: var(--slide-w); height: var(--slide-h);
       opacity: 0; visibility: hidden; pointer-events: none;
-      transform: translateX(24px) scale(0.99);
-      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  visibility 0.28s;
+      transform: translateX(22px);
+      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s;
       overflow: hidden;
     }
 
-    .slide.is-active { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0) scale(1); z-index: 2; }
-    .slide.is-prev { transform: translateX(-24px) scale(0.99); }
-
-    .bg-grid-light {
-      background-color: #f6f8fb;
-      background-image: radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
-      background-size: 22px 22px;
-    }
-
-    .bg-grid-dark {
-      background-color: #0f172a;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 36px 36px;
-    }
+    .slide.is-active { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); z-index: 2; }
+    .slide.is-prev { transform: translateX(-22px); }
 
     /* Interactive DDD Spotlight on Slide 7 */
-    #ddd-map-svg .map-item { transition: opacity 0.25s ease, filter 0.25s ease; }
+    #ddd-map-svg .map-item { transition: opacity 0.22s ease; }
     #ddd-map-svg.is-filtering .map-item { opacity: 0.16; }
-    #ddd-map-svg.is-filtering .map-item.is-spotlit {
-      opacity: 1;
-      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
-    }
+    #ddd-map-svg.is-filtering .map-item.is-spotlit { opacity: 1; }
     .spot-btn.is-selected {
       background-color: #0f172a !important;
       color: #ffffff !important;
       border-color: #0f172a !important;
     }
 
-    /* Floating Speaker Notes Popover (does not squish slide stage) */
+    /* Floating Speaker Notes Popover */
     #notes-popover {
-      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s;
+      transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s;
     }
     #notes-popover.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translate(-50%, 14px);
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translate(-50%, 12px);
     }
-
-    #overview-modal { backdrop-filter: blur(12px); }
 
     @page { size: 1280px 720px; margin: 0; }
     @media print {
@@ -141,119 +124,254 @@
 </head>
 <body>
 
-  <!-- Progress Bar -->
-  <div id="progress-bar-wrap" class="fixed top-0 left-0 right-0 h-1 bg-slate-900/60 z-50">
-    <div id="progress-bar" class="h-full bg-gradient-to-r from-[#2b90e8] via-sky-400 to-[#f59e0b] transition-all duration-300" style="width: 9.09%"></div>
+  <!-- Solid Brand Top Progress Bar (No Gradient) -->
+  <div id="progress-bar-wrap" class="fixed top-0 left-0 right-0 h-1.5 bg-[#cbd5e1] z-50">
+    <div id="progress-bar" class="h-full bg-[#2b90e8] transition-all duration-300" style="width: 9.09%"></div>
   </div>
+
+  <!-- Reusable Solid-Color BiteFlow Mascot & Logo SVG Symbols (Zero Gradients) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <defs>
+      <!-- BiteFlow 1-Stroke Monogram Mark (Blue) -->
+      <g id="bf-mark-blue">
+        <path d="M44 13 C 33 10, 22 14, 22 25 L 22 40 C 22 48.5, 28.5 54, 36 54 C 44 54, 50 48, 50 40.5 C 50 33, 44 27.5, 36 27.5 L 14 27.5"
+              stroke="#2B90E8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </g>
+      <!-- BiteFlow 1-Stroke Monogram Mark (White) -->
+      <g id="bf-mark-white">
+        <path d="M44 13 C 33 10, 22 14, 22 25 L 22 40 C 22 48.5, 28.5 54, 36 54 C 44 54, 50 48, 50 40.5 C 50 33, 44 27.5, 36 27.5 L 14 27.5"
+              stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </g>
+
+      <!-- Mascot 1: Happy Cimol (Solid Flat Brand Colors) -->
+      <g id="mascot-happy">
+        <circle cx="32" cy="32" r="22" fill="#F59E0B"/>
+        <circle cx="30" cy="30" r="19" fill="#FBBF24"/>
+        <ellipse cx="22" cy="20" rx="4.8" ry="2.4" transform="rotate(-30 22 20)" fill="#FEF3C7"/>
+        <ellipse cx="34" cy="14.5" rx="2.2" ry="1.2" transform="rotate(-10 34 14.5)" fill="#4D7C0F"/>
+        <circle cx="44" cy="22" r="1.5" fill="#DC2626"/>
+        <ellipse cx="20" cy="44" rx="2.1" ry="1.2" transform="rotate(28 20 44)" fill="#4D7C0F"/>
+        <circle cx="24.5" cy="32.5" r="2.6" fill="#0F172A"/>
+        <circle cx="39.5" cy="32.5" r="2.6" fill="#0F172A"/>
+        <circle cx="23.6" cy="31.5" r="0.9" fill="#FFFFFF"/>
+        <circle cx="38.6" cy="31.5" r="0.9" fill="#FFFFFF"/>
+        <ellipse cx="19.5" cy="37" rx="3.5" ry="2" fill="#FB7185"/>
+        <ellipse cx="44.5" cy="37" rx="3.5" ry="2" fill="#FB7185"/>
+        <path d="M27.8 35.5C28.8 40 35.2 40 36.2 35.5Z" fill="#0F172A"/>
+        <path d="M29.8 37.8C31 39.2 33 39.2 34.2 37.8" fill="#FB7185"/>
+      </g>
+
+      <!-- Mascot 2: Staff Cimol (Kasir / Apron Biru BiteFlow) -->
+      <g id="mascot-staff">
+        <path d="M13 62C13 50 21 44 32 44C43 44 51 50 51 62H13Z" fill="#2B90E8"/>
+        <path d="M22 46.5L23.5 62H40.5L42 46.5C39 45.2 35.6 44.5 32 44.5C28.4 44.5 25 45.2 22 46.5Z" fill="#1D7BD0"/>
+        <rect x="26.5" y="52" width="11" height="6" rx="2" fill="#ECF6FF"/>
+        <path d="M25.5 45.2C27.5 47.8 36.5 47.8 38.5 45.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="17.5" cy="56" r="3.4" fill="#FBBF24"/>
+        <circle cx="46.5" cy="56" r="3.4" fill="#FBBF24"/>
+        <path d="M23 16.5C20.5 16.5 19.2 14 21 12.2C21.8 11.4 23 11.2 24 11.5C25 9 28 7.5 32 7.5C36 7.5 39 9 40 11.5C41 11.2 42.2 11.4 43 12.2C44.8 14 43.5 16.5 41 16.5H23Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <rect x="23" y="15.5" width="18" height="3.8" rx="1.4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+        <circle cx="32" cy="32.5" r="15.5" fill="#F59E0B"/>
+        <circle cx="30.5" cy="31" r="13.2" fill="#FBBF24"/>
+        <ellipse cx="23.5" cy="24.5" rx="1.6" ry="1" transform="rotate(-18 23.5 24.5)" fill="#4D7C0F"/>
+        <circle cx="41" cy="26.5" r="1.2" fill="#DC2626"/>
+        <circle cx="26.5" cy="32.5" r="2.1" fill="#0F172A"/>
+        <circle cx="37.5" cy="32.5" r="2.1" fill="#0F172A"/>
+        <circle cx="25.8" cy="31.7" r="0.7" fill="#FFFFFF"/>
+        <circle cx="36.8" cy="31.7" r="0.7" fill="#FFFFFF"/>
+        <ellipse cx="22.5" cy="35.8" rx="2.6" ry="1.4" fill="#FB7185"/>
+        <ellipse cx="41.5" cy="35.8" rx="2.6" ry="1.4" fill="#FB7185"/>
+        <path d="M29.2 35.8C30.2 38 33.8 38 34.8 35.8" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+
+      <!-- Mascot 3: Cooking Cimol (Koki) -->
+      <g id="mascot-cooking">
+        <path d="M22 10C22 7.5 24 7.5 24 5" stroke="#2B90E8" stroke-width="2" stroke-linecap="round"/>
+        <path d="M42 10C42 7.5 44 7.5 44 5" stroke="#2B90E8" stroke-width="2" stroke-linecap="round"/>
+        <path d="M22 21C19 21 17.5 18 19.5 15.8C20.5 14.7 22 14.5 23.2 14.8C24.2 12 27.5 10.5 32 10.5C36.5 10.5 39.8 12 40.8 14.8C42 14.5 43.5 14.7 44.5 15.8C46.5 18 45 21 42 21H22Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <rect x="22" y="20" width="20" height="4.5" rx="1.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.4"/>
+        <circle cx="32" cy="40" r="18" fill="#F59E0B"/>
+        <circle cx="30.5" cy="38.5" r="15.5" fill="#FBBF24"/>
+        <ellipse cx="22" cy="31" rx="2" ry="1.2" transform="rotate(-20 22 31)" fill="#4D7C0F"/>
+        <circle cx="43" cy="33" r="1.3" fill="#DC2626"/>
+        <circle cx="25.5" cy="39" r="2.2" fill="#0F172A"/>
+        <circle cx="38.5" cy="39" r="2.2" fill="#0F172A"/>
+        <circle cx="24.8" cy="38.3" r="0.7" fill="#FFFFFF"/>
+        <circle cx="37.8" cy="38.3" r="0.7" fill="#FFFFFF"/>
+        <ellipse cx="21" cy="42.5" rx="2.8" ry="1.6" fill="#FB7185"/>
+        <ellipse cx="43" cy="42.5" rx="2.8" ry="1.6" fill="#FB7185"/>
+        <path d="M28.5 42.5C29.5 45 34.5 45 35.5 42.5" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Mascot 4: Spicy Cimol (FlavorMix) -->
+      <g id="mascot-spicy">
+        <path d="M47 13C49.5 16 51 19 48.5 22C46.5 24 43 22.5 43.5 19.5C44 17 46 15.5 47 13Z" fill="#E11D48"/>
+        <path d="M47 16.5C48 18 48.5 19.5 47.3 20.8C46.5 21.6 45.2 21 45.5 19.8C45.8 18.7 46.5 17.8 47 16.5Z" fill="#FDE047"/>
+        <circle cx="31" cy="36" r="20" fill="#EA580C"/>
+        <circle cx="29.5" cy="34.5" r="17.5" fill="#F59E0B"/>
+        <circle cx="20" cy="26" r="1.5" fill="#DC2626"/>
+        <circle cx="39" cy="24" r="1.4" fill="#DC2626"/>
+        <ellipse cx="22" cy="47" rx="2" ry="1.2" transform="rotate(-20 22 47)" fill="#4D7C0F"/>
+        <path d="M21.5 32.5L26 35L21.5 37.5" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M40.5 32.5L36 35L40.5 37.5" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="19.5" cy="39.5" rx="3" ry="1.8" fill="#FB7185"/>
+        <ellipse cx="42.5" cy="39.5" rx="3" ry="1.8" fill="#FB7185"/>
+        <path d="M27.5 39C28.5 42.5 33.5 42.5 34.5 39Z" fill="#0F172A"/>
+      </g>
+
+      <!-- Mascot 5: Worried Cimol (Stok Tipis / Validasi) -->
+      <g id="mascot-worried">
+        <path d="M49 20C49 20 53 25 53 27.5C53 29.7 51.2 31.5 49 31.5C46.8 31.5 45 29.7 45 27.5C45 25 49 20 49 20Z" fill="#2B90E8"/>
+        <circle cx="47.8" cy="27" r="1" fill="#ECF6FF"/>
+        <circle cx="30" cy="36" r="19.5" fill="#F59E0B"/>
+        <circle cx="28.5" cy="34.5" r="17" fill="#FBBF24"/>
+        <ellipse cx="22" cy="25" rx="1.8" ry="1.1" transform="rotate(-15 22 25)" fill="#4D7C0F"/>
+        <path d="M21 31L25.5 29.5" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M39 31L34.5 29.5" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="23.5" cy="35.5" r="2.2" fill="#0F172A"/>
+        <circle cx="36.5" cy="35.5" r="2.2" fill="#0F172A"/>
+        <circle cx="22.8" cy="34.8" r="0.7" fill="#FFFFFF"/>
+        <circle cx="35.8" cy="34.8" r="0.7" fill="#FFFFFF"/>
+        <ellipse cx="19" cy="39.5" rx="2.6" ry="1.5" fill="#FB7185"/>
+        <ellipse cx="41" cy="39.5" rx="2.6" ry="1.5" fill="#FB7185"/>
+        <path d="M26 41.5C27.5 40 28.8 40 30 41.5C31.2 43 32.5 43 34 41.5" stroke="#0F172A" stroke-width="1.9" stroke-linecap="round"/>
+      </g>
+
+      <!-- Mascot 6: Cimol Cup (Signature BiteFlow Cup) -->
+      <g id="mascot-cup">
+        <circle cx="21" cy="24" r="9.5" fill="#F59E0B"/>
+        <circle cx="43" cy="24" r="9.5" fill="#F59E0B"/>
+        <circle cx="32" cy="19" r="11" fill="#FBBF24"/>
+        <circle cx="28.5" cy="18.5" r="1.4" fill="#0F172A"/>
+        <circle cx="35.5" cy="18.5" r="1.4" fill="#0F172A"/>
+        <ellipse cx="26" cy="20.5" rx="1.8" ry="1" fill="#FB7185"/>
+        <ellipse cx="38" cy="20.5" rx="1.8" ry="1" fill="#FB7185"/>
+        <path d="M30 20.5C30.8 22 33.2 22 34 20.5" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M18 23.5C19 22 20.5 22 21.5 23.5" stroke="#0F172A" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M42.5 23.5C43.5 22 45 22 46 23.5" stroke="#0F172A" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M13 28.5H51L46.5 53.5C46 56 43.8 58 41.2 58H22.8C20.2 58 18 56 17.5 53.5L13 28.5Z" fill="#2B90E8"/>
+        <rect x="11.5" y="26.5" width="41" height="4.2" rx="2.1" fill="#BAE0FD"/>
+        <circle cx="32" cy="43.5" r="6.5" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
+        <circle cx="29.8" cy="42.8" r="1" fill="#FFFFFF"/>
+        <circle cx="34.2" cy="42.8" r="1" fill="#FFFFFF"/>
+        <path d="M30.4 45C31.2 46.2 32.8 46.2 33.6 45" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+    </defs>
+  </svg>
 
   <main id="deck-viewport">
     <div id="deck-stage">
 
       <!-- ===================================================================
-           SLIDE 1: COVER
+           SLIDE 1: COVER — LIGHT ASYMMETRIC SPLIT (WHITE 62% + SOLID FLOW SKY 38%)
       ==================================================================== -->
       <section
-        class="slide is-active bg-grid-dark text-white flex flex-col justify-between p-14 relative"
+        class="slide is-active bg-white grid grid-cols-12"
         data-title="Cover — BiteFlow"
-        data-notes="Selamat pagi/siang semuanya. Hari ini kita membedah BiteFlow untuk usaha Cimol Aa Arul. Kita akan mengikuti perjalanan nyata: mulai dari menggambar aktivitas Customer, Kasir, dan Koki di gerobak, menarik model DDD lewat empat langkah sederhana, menyorot balik ke diagram, mengujinya tanpa database, hingga merilis dua aplikasi web online."
+        data-notes="Selamat pagi/siang semuanya. Hari ini kita membedah proyek BiteFlow untuk usaha Cimol Aa Arul. Kita akan mengikuti perjalanan nyata: mulai dari menggambar aktivitas Customer, Kasir, dan Koki di gerobak, menarik model DDD lewat empat langkah sederhana, menyorot balik ke diagram, mengujinya tanpa database, hingga merilis dua aplikasi web online."
       >
-        <div class="pointer-events-none absolute -top-28 -right-24 w-[520px] h-[520px] rounded-full bg-[#2b90e8]/20 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-32 -left-24 w-[440px] h-[440px] rounded-full bg-[#f59e0b]/15 blur-3xl"></div>
-
-        <div class="relative z-10 flex items-center justify-between">
+        <!-- Left 7 cols: Crisp White Hero -->
+        <div class="col-span-7 flex flex-col justify-between p-14">
+          <!-- Official BiteFlow Horizontal Lockup -->
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
-              <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
-                <path d="M44 13 C 33 10, 22 14, 22 25 L 22 40 C 22 48.5, 28.5 54, 36 54 C 44 54, 50 48, 50 40.5 C 50 33, 44 27.5, 36 27.5 L 14 27.5"
-                      stroke="#38BDF8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
+            <svg class="w-11 h-11" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
             <div>
-              <div class="text-xl font-extrabold tracking-tight leading-none">
-                <span>Bite</span><span class="text-[#38bdf8]">Flow</span>
+              <div class="text-2xl font-extrabold tracking-tight leading-none">
+                <span class="text-bf-ink">Bite</span><span class="text-bf-primary">Flow</span>
               </div>
-              <div class="text-xs text-slate-400 mt-0.5">Aplikasi Kasir &amp; Stok — Cimol Aa Arul</div>
+              <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-bf-muted mt-0.5">Operational POS • Cimol Aa Arul</div>
             </div>
           </div>
-          <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-sky-200">
-            .NET 10 • Domain-Driven Design
-          </span>
-        </div>
 
-        <div class="relative z-10 grid grid-cols-12 gap-8 items-center my-auto">
-          <div class="col-span-8">
-            <div class="inline-block px-3 py-1 rounded-lg bg-[#f59e0b]/15 border border-[#f59e0b]/35 text-[#fbbf24] text-xs font-bold uppercase tracking-wider mb-5">
-              Langkah demi Langkah
+          <!-- Center Title -->
+          <div class="my-auto">
+            <div class="inline-block px-3.5 py-1.5 rounded-lg bg-bf-goldSoft border border-bf-goldBorder text-bf-goldDark text-xs font-extrabold uppercase tracking-wider mb-6">
+              Studi Kasus Domain-Driven Design
             </div>
-            <h1 class="text-[46px] font-extrabold leading-[1.12] tracking-tight text-white mb-5">
-              BiteFlow mengubah <span class="text-[#38bdf8]">Activity Diagram</span> menjadi sistem <span class="text-[#fbbf24]">DDD</span> dan aplikasi online.
+            <h1 class="text-[48px] font-extrabold leading-[1.1] tracking-tight text-bf-ink mb-5">
+              BiteFlow mengubah <span class="text-bf-primary">alur gerobak</span> menjadi aplikasi DDD.
             </h1>
-            <p class="text-[18px] text-slate-300 leading-relaxed max-w-2xl">
-              Kita membedah alur <strong class="text-white">Customer, Kasir, dan Koki</strong> di Cimol Aa Arul sampai menjadi dua aplikasi web.
+            <p class="text-[18px] text-bf-secondary leading-relaxed max-w-xl">
+              Kita membedah aktivitas <strong class="text-bf-ink">Customer, Kasir, dan Koki</strong> hingga menjadi dua aplikasi web yang aktif online.
             </p>
           </div>
 
-          <div class="col-span-4 rounded-2xl bg-slate-800/75 border border-white/10 p-6 backdrop-blur">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Alur Penjelasan</div>
-            <ol class="space-y-3.5 text-sm">
-              <li class="flex items-center gap-3">
-                <span class="w-7 h-7 rounded-lg bg-[#2b90e8]/25 text-sky-300 font-mono text-xs font-bold flex items-center justify-center shrink-0">1</span>
-                <span class="text-slate-100">Memetakan alur jualan gerobak</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <span class="w-7 h-7 rounded-lg bg-[#f59e0b]/25 text-amber-300 font-mono text-xs font-bold flex items-center justify-center shrink-0">2</span>
-                <span class="text-slate-100">Menarik model DDD lewat 4 langkah</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold flex items-center justify-center shrink-0">3</span>
-                <span class="text-slate-100">Menyorot balik DDD ke diagram</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <span class="w-7 h-7 rounded-lg bg-violet-500/20 text-violet-300 font-mono text-xs font-bold flex items-center justify-center shrink-0">4</span>
-                <span class="text-slate-100">Menguji aturan &amp; merilis web</span>
-              </li>
-            </ol>
+          <!-- Bottom Brand Palette Bar & Shortcuts -->
+          <div class="flex items-center justify-between pt-5 border-t border-bf-border text-xs text-bf-muted">
+            <span class="font-mono font-semibold text-bf-ink">.NET 10 • ASP.NET Core • EF Core • xUnit</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-bf-bg border border-bf-border font-mono text-bf-ink">N</kbd> Speaker Notes</span>
           </div>
         </div>
 
-        <div class="relative z-10 flex items-center justify-between pt-5 border-t border-white/10 text-xs text-slate-400">
-          <span>BiteFlow — Cimol Aa Arul (11 Slide)</span>
-          <div class="flex items-center gap-3">
-            <span><kbd class="px-1.5 py-0.5 rounded bg-white/10 text-white font-mono">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-white font-mono">→</kbd> Pindah</span>
-            <span>•</span>
-            <span><kbd class="px-1.5 py-0.5 rounded bg-white/10 text-white font-mono">N</kbd> Speaker Notes</span>
-            <span>•</span>
-            <span><kbd class="px-1.5 py-0.5 rounded bg-white/10 text-white font-mono">P</kbd> PDF</span>
+        <!-- Right 5 cols: Solid Brand Flow Sky Blue Panel with Official Mascots -->
+        <div class="col-span-5 bg-bf-primary text-white p-12 flex flex-col justify-between">
+          <!-- Top Brand Tag -->
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-100">Cimol Aa Arul</span>
+            <span class="px-2.5 py-1 rounded-md bg-white text-bf-primary font-mono text-xs font-extrabold">11 Slide</span>
+          </div>
+
+          <!-- Mascot Showcase Stage (Solid White Stage Card) -->
+          <div class="bg-white rounded-3xl p-6 text-center my-6 border-4 border-[#bae0fd]">
+            <div class="flex items-end justify-center gap-4 mb-3">
+              <svg class="w-20 h-20" viewBox="0 0 64 64"><use href="#mascot-happy"/></svg>
+              <svg class="w-28 h-28" viewBox="0 0 64 64"><use href="#mascot-cup"/></svg>
+              <svg class="w-20 h-20" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bf-goldSoft text-bf-goldDark text-xs font-extrabold">
+              Customer • Kasir • Koki
+            </div>
+          </div>
+
+          <!-- Clean 4-Item Agenda -->
+          <div class="space-y-2.5 text-sm">
+            <div class="flex items-center gap-3 bg-[#1d7bd0] rounded-xl px-4 py-2.5">
+              <span class="font-mono text-xs font-extrabold text-bf-gold">01</span>
+              <span class="font-semibold">Memetakan alur jualan gerobak</span>
+            </div>
+            <div class="flex items-center gap-3 bg-[#1d7bd0] rounded-xl px-4 py-2.5">
+              <span class="font-mono text-xs font-extrabold text-bf-gold">02</span>
+              <span class="font-semibold">Menarik DDD lewat 4 pertanyaan</span>
+            </div>
+            <div class="flex items-center gap-3 bg-[#1d7bd0] rounded-xl px-4 py-2.5">
+              <span class="font-mono text-xs font-extrabold text-bf-gold">03</span>
+              <span class="font-semibold">Menyorot balik DDD ke diagram</span>
+            </div>
+            <div class="flex items-center gap-3 bg-[#1d7bd0] rounded-xl px-4 py-2.5">
+              <span class="font-mono text-xs font-extrabold text-bf-gold">04</span>
+              <span class="font-semibold">Menguji aturan &amp; merilis web</span>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ===================================================================
-           SLIDE 2: ACTIVITY DIAGRAM (CUSTOMER | KASIR | KOKI)
+           SLIDE 2: ACTIVITY DIAGRAM — FULL-WIDTH LIGHT STAGE WITH 3 MASCOTS
       ==================================================================== -->
       <section
-        class="slide bg-grid-light flex flex-col justify-between p-10"
+        class="slide bg-bf-bg flex flex-col justify-between p-10"
         data-title="1. Alur jualan di gerobak"
         data-notes="Kita tidak mulai dari merancang tabel database. Kita menggambar dulu alur nyata dari kiri ke kanan: Customer memilih porsi (Kecil/Sedang/Jumbo atau nominal bebas seperti 7 ribu) dan campur bumbu. Kasir mengecek apakah stok adonan masih cukup. Jika kurang, Kasir menolak pesanan. Jika cukup, Kasir memotong gram adonan, menghitung total harga, dan memberi nomor A-001 (Menunggu). Koki mengambil antrean terdepan (Diproses), menggoreng, dan menabur bumbu. Terakhir, Kasir menyerahkan pesanan (Selesai). Untuk cabang batal: Customer hanya boleh batal sebelum Koki menggoreng."
       >
-        <div class="flex items-start justify-between">
+        <div class="flex items-center justify-between">
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-bf-primary mb-1">Titik Awal — Kondisi Nyata</div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-bf-primary mb-1">01 • Titik Awal</div>
             <h2 class="text-[31px] font-extrabold text-bf-ink tracking-tight leading-tight">
               Semua kebutuhan sistem lahir dari alur jualan di gerobak.
             </h2>
           </div>
-          <div class="flex items-center gap-2 text-[11px] font-semibold mt-1">
-            <span class="px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-bf-primaryDark">Alur Normal</span>
-            <span class="px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700">Tolak / Batal</span>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-lg bg-bf-primarySoft border border-bf-primaryBorder text-bf-primaryDark text-xs font-bold">Alur Normal</span>
+            <span class="px-3 py-1 rounded-lg bg-bf-dangerSoft border border-rose-200 text-bf-danger text-xs font-bold">Tolak / Batal</span>
+            <svg class="w-8 h-8 ml-2" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-bf-border shadow-sm p-3 my-auto">
+        <div class="bg-white rounded-2xl border-2 border-bf-border p-3 my-auto">
           <svg viewBox="0 0 1184 468" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, system-ui, sans-serif">
             <defs>
               <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
               </marker>
               <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b90e8"/>
@@ -262,441 +380,475 @@
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
               </marker>
               <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
-              </marker>
-              <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c"/>
               </marker>
             </defs>
 
-            <!-- Swimlanes -->
+            <!-- Solid Light Swimlanes -->
             <rect x="0" y="0" width="1184" height="144" rx="10" fill="#f8fbff"/>
             <rect x="0" y="144" width="1184" height="182" fill="#ffffff"/>
             <rect x="0" y="326" width="1184" height="142" rx="10" fill="#fffdf7"/>
-            <rect x="1" y="1" width="1182" height="466" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="1" y="1" width="1182" height="466" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.8"/>
             <line x1="0" y1="144" x2="1184" y2="144" stroke="#cbd5e1" stroke-width="1.5"/>
             <line x1="0" y1="326" x2="1184" y2="326" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="112" y1="0" x2="112" y2="468" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="118" y1="0" x2="118" y2="468" stroke="#cbd5e1" stroke-width="1.5"/>
 
-            <!-- Lane Labels -->
-            <rect x="1" y="1" width="111" height="143" fill="#ecf6ff"/>
-            <text x="56" y="72" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="800">Customer</text>
-            <text x="56" y="90" text-anchor="middle" fill="#2b90e8" font-size="11" font-weight="700">Pembeli</text>
+            <!-- Swimlane Headers with Real BiteFlow Mascots! -->
+            <rect x="1" y="1" width="117" height="143" fill="#ecf6ff"/>
+            <svg x="32" y="16" width="54" height="54" viewBox="0 0 64 64"><use href="#mascot-happy"/></svg>
+            <text x="59" y="96" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="800">Customer</text>
+            <text x="59" y="114" text-anchor="middle" fill="#1d7bd0" font-size="11" font-weight="700">Pembeli</text>
 
-            <rect x="1" y="145" width="111" height="181" fill="#f1f5f9"/>
-            <text x="56" y="232" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="800">Kasir</text>
-            <text x="56" y="250" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">Pencatat</text>
+            <rect x="1" y="145" width="117" height="181" fill="#f1f5f9"/>
+            <svg x="32" y="166" width="54" height="54" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
+            <text x="59" y="246" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="800">Kasir</text>
+            <text x="59" y="264" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">Pencatat</text>
 
-            <rect x="1" y="327" width="111" height="140" fill="#fff7e6"/>
-            <text x="56" y="394" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="800">Koki</text>
-            <text x="56" y="412" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">Penggoreng</text>
+            <rect x="1" y="327" width="117" height="140" fill="#fff7e6"/>
+            <svg x="32" y="340" width="54" height="54" viewBox="0 0 64 64"><use href="#mascot-cooking"/></svg>
+            <text x="59" y="420" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="800">Koki</text>
+            <text x="59" y="438" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">Penggoreng</text>
 
-            <!-- Arrows -->
-            <line x1="156" y1="68" x2="178" y2="68" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
-            <line x1="264" y1="96" x2="264" y2="165" stroke="#2b90e8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
-            <line x1="347" y1="196" x2="391" y2="196" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
-            <polyline points="432,231 432,286 372,286" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#arr-red)"/>
-            <rect x="383" y="265" width="42" height="18" rx="4" fill="#ffe4e6"/>
+            <!-- Connectors -->
+            <line x1="160" y1="68" x2="180" y2="68" stroke="#0f172a" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <line x1="268" y1="96" x2="268" y2="165" stroke="#2b90e8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+            <line x1="350" y1="196" x2="391" y2="196" stroke="#0f172a" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <polyline points="432,231 432,286 372,286" fill="none" stroke="#be123c" stroke-width="2.2" marker-end="url(#arr-red)"/>
+            <rect x="382" y="265" width="44" height="18" rx="4" fill="#ffe4e6"/>
             <text x="404" y="278" text-anchor="middle" fill="#be123c" font-size="10.5" font-weight="800">Tidak</text>
-            <line x1="220" y1="286" x2="199" y2="286" stroke="#e11d48" stroke-width="2" marker-end="url(#arr-red)"/>
-            <line x1="471" y1="196" x2="514" y2="196" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-green)"/>
+            <line x1="220" y1="286" x2="200" y2="286" stroke="#be123c" stroke-width="2" marker-end="url(#arr-red)"/>
+            <line x1="471" y1="196" x2="514" y2="196" stroke="#15803d" stroke-width="2.4" marker-end="url(#arr-green)"/>
             <rect x="477" y="173" width="26" height="18" rx="4" fill="#dcfce7"/>
             <text x="490" y="186" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="800">Ya</text>
-            <line x1="588" y1="163" x2="588" y2="99" stroke="#2b90e8" stroke-width="2" marker-end="url(#arr-blue)"/>
-            <polyline points="588,40 588,18 995,18 995,38" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-muted)"/>
-            <rect x="742" y="8" width="110" height="19" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
-            <text x="797" y="21" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Menunggu giliran</text>
-            <line x1="673" y1="68" x2="704" y2="68" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
-            <line x1="776" y1="91" x2="776" y2="257" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+            <line x1="588" y1="163" x2="588" y2="99" stroke="#2b90e8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+            <line x1="673" y1="68" x2="704" y2="68" stroke="#be123c" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+            <line x1="776" y1="91" x2="776" y2="257" stroke="#be123c" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
             <rect x="734" y="188" width="84" height="18" rx="4" fill="#ffe4e6"/>
             <text x="776" y="201" text-anchor="middle" fill="#be123c" font-size="10" font-weight="700">Jika batal</text>
-            <line x1="854" y1="284" x2="875" y2="284" stroke="#e11d48" stroke-width="2" marker-end="url(#arr-red)"/>
-            <line x1="618" y1="229" x2="618" y2="358" stroke="#2b90e8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
-            <rect x="570" y="287" width="96" height="20" rx="5" fill="#ecf6ff" stroke="#bae0fd"/>
-            <text x="618" y="301" text-anchor="middle" fill="#1d7bd0" font-size="10.5" font-weight="700">Masuk antrean</text>
-            <line x1="708" y1="391" x2="752" y2="391" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-dark)"/>
-            <polyline points="942,391 995,391 995,228" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-green)"/>
-            <rect x="949" y="287" width="92" height="20" rx="5" fill="#dcfce7" stroke="#86efac"/>
-            <text x="995" y="301" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="700">Cimol matang</text>
-            <line x1="995" y1="166" x2="995" y2="99" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-green)"/>
-            <line x1="1078" y1="68" x2="1107" y2="68" stroke="#0f172a" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <line x1="854" y1="284" x2="875" y2="284" stroke="#be123c" stroke-width="2" marker-end="url(#arr-red)"/>
+            <line x1="618" y1="229" x2="618" y2="358" stroke="#2b90e8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+            <line x1="708" y1="391" x2="752" y2="391" stroke="#b45309" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+            <polyline points="942,391 995,391 995,228" fill="none" stroke="#15803d" stroke-width="2.4" marker-end="url(#arr-green)"/>
+            <line x1="995" y1="166" x2="995" y2="99" stroke="#15803d" stroke-width="2.4" marker-end="url(#arr-green)"/>
+            <line x1="1078" y1="68" x2="1107" y2="68" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr-dark)"/>
 
             <!-- Nodes -->
-            <circle cx="145" cy="68" r="11" fill="#0f172a"/>
-            <rect x="182" y="41" width="165" height="54" rx="12" fill="#ffffff" stroke="#2b90e8" stroke-width="2"/>
-            <text x="264.5" y="63" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Pesan Cimol</text>
-            <text x="264.5" y="80" text-anchor="middle" fill="#475569" font-size="10.5">Pilih porsi/harga + bumbu</text>
+            <circle cx="149" cy="68" r="10.5" fill="#0f172a"/>
+            <rect x="184" y="41" width="166" height="54" rx="12" fill="#ffffff" stroke="#2b90e8" stroke-width="2.2"/>
+            <text x="267" y="63" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Pesan Cimol</text>
+            <text x="267" y="80" text-anchor="middle" fill="#475569" font-size="10.5">Porsi/harga + bumbu</text>
 
-            <rect x="182" y="169" width="165" height="54" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-            <text x="264.5" y="191" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Catat Pesanan</text>
-            <text x="264.5" y="208" text-anchor="middle" fill="#475569" font-size="10.5">&amp; cek stok adonan</text>
+            <rect x="184" y="169" width="166" height="54" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+            <text x="267" y="191" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Catat Pesanan</text>
+            <text x="267" y="208" text-anchor="middle" fill="#475569" font-size="10.5">&amp; cek stok adonan</text>
 
-            <polygon points="432,161 471,196 432,231 393,196" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.2"/>
+            <polygon points="432,161 471,196 432,231 393,196" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.4"/>
             <text x="432" y="193" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">Stok</text>
             <text x="432" y="206" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">Cukup?</text>
 
-            <rect x="220" y="264" width="148" height="44" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+            <rect x="220" y="264" width="148" height="44" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
             <text x="294" y="283" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="800">Tolak Pesanan</text>
-            <text x="294" y="298" text-anchor="middle" fill="#9f1239" font-size="10">Adonan tidak cukup</text>
-            <circle cx="184" cy="286" r="11" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
-            <circle cx="184" cy="286" r="6" fill="#e11d48"/>
+            <text x="294" y="298" text-anchor="middle" fill="#881337" font-size="10">Adonan tidak cukup</text>
+            <circle cx="185" cy="286" r="10.5" fill="#ffffff" stroke="#be123c" stroke-width="2.2"/>
+            <circle cx="185" cy="286" r="5.5" fill="#be123c"/>
 
-            <rect x="518" y="163" width="200" height="66" rx="12" fill="#ecf6ff" stroke="#2b90e8" stroke-width="2.2"/>
+            <rect x="518" y="163" width="200" height="66" rx="12" fill="#ecf6ff" stroke="#2b90e8" stroke-width="2.4"/>
             <text x="618" y="186" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Potong Stok &amp; Hitung Total</text>
-            <text x="618" y="203" text-anchor="middle" fill="#1d7bd0" font-size="11" font-weight="700">Kasih No. Antrean A-001</text>
+            <text x="618" y="203" text-anchor="middle" fill="#1d7bd0" font-size="11" font-weight="800">Kasih No. Antrean A-001</text>
             <text x="618" y="219" text-anchor="middle" fill="#475569" font-size="10">Status: Menunggu</text>
 
-            <rect x="505" y="41" width="168" height="54" rx="12" fill="#ffffff" stroke="#2b90e8" stroke-width="2"/>
+            <rect x="505" y="41" width="168" height="54" rx="12" fill="#ffffff" stroke="#2b90e8" stroke-width="2.2"/>
             <text x="589" y="63" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Terima No. A-001</text>
-            <text x="589" y="80" text-anchor="middle" fill="#475569" font-size="10.5">Bayar &amp; tunggu giliran</text>
+            <text x="589" y="80" text-anchor="middle" fill="#475569" font-size="10.5">Menunggu giliran</text>
 
-            <rect x="708" y="45" width="136" height="46" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6" stroke-dasharray="4,3"/>
+            <rect x="708" y="45" width="136" height="46" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4,3"/>
             <text x="776" y="65" text-anchor="middle" fill="#be123c" font-size="11" font-weight="800">Minta Batal?</text>
-            <text x="776" y="80" text-anchor="middle" fill="#9f1239" font-size="9.5">(Asal belum goreng)</text>
+            <text x="776" y="80" text-anchor="middle" fill="#881337" font-size="9.5">(Asal belum goreng)</text>
 
-            <rect x="706" y="260" width="148" height="48" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+            <rect x="706" y="260" width="148" height="48" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
             <text x="780" y="280" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="800">Batalkan Pesanan</text>
-            <text x="780" y="296" text-anchor="middle" fill="#9f1239" font-size="10">Kembalikan stok 1x</text>
-            <circle cx="890" cy="284" r="11" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
-            <circle cx="890" cy="284" r="6" fill="#e11d48"/>
+            <text x="780" y="296" text-anchor="middle" fill="#881337" font-size="10">Kembalikan stok 1x</text>
+            <circle cx="890" cy="284" r="10.5" fill="#ffffff" stroke="#be123c" stroke-width="2.2"/>
+            <circle cx="890" cy="284" r="5.5" fill="#be123c"/>
 
-            <rect x="528" y="362" width="180" height="58" rx="12" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.2"/>
+            <rect x="528" y="362" width="180" height="58" rx="12" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.4"/>
             <text x="618" y="385" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Ambil Antrean Depan</text>
-            <text x="618" y="404" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">Status: Diproses</text>
+            <text x="618" y="404" text-anchor="middle" fill="#b45309" font-size="11" font-weight="800">Status: Diproses</text>
 
-            <rect x="756" y="362" width="186" height="58" rx="12" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.2"/>
+            <rect x="756" y="362" width="186" height="58" rx="12" fill="#fff7e6" stroke="#f59e0b" stroke-width="2.4"/>
             <text x="849" y="385" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Goreng &amp; Tabur Bumbu</text>
             <text x="849" y="403" text-anchor="middle" fill="#92400e" font-size="10.5">Sesuai gram &amp; rasa</text>
 
-            <rect x="912" y="167" width="166" height="58" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+            <rect x="912" y="167" width="166" height="58" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.4"/>
             <text x="995" y="190" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Serahkan Pesanan</text>
-            <text x="995" y="209" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700">Status: Selesai</text>
+            <text x="995" y="209" text-anchor="middle" fill="#15803d" font-size="11" font-weight="800">Status: Selesai</text>
 
-            <rect x="912" y="41" width="166" height="54" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <rect x="912" y="41" width="166" height="54" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
             <text x="995" y="63" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Terima Cimol</text>
-            <text x="995" y="80" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="600">Transaksi tuntas ✓</text>
+            <text x="995" y="80" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="700">Transaksi tuntas ✓</text>
 
-            <circle cx="1126" cy="68" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+            <circle cx="1126" cy="68" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
             <circle cx="1126" cy="68" r="7.5" fill="#0f172a"/>
           </svg>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-bf-muted pt-2 border-t border-bf-border">
-          <span>Customer memesan, Kasir mengecek stok &amp; mencatat antrean, lalu Koki menggoreng.</span>
-          <span class="font-mono font-semibold text-bf-ink">02 / 11</span>
+        <div class="flex items-center justify-between text-xs text-bf-secondary pt-2">
+          <span><strong>Customer</strong> memesan, <strong>Kasir</strong> mengecek stok &amp; mencatat antrean, lalu <strong>Koki</strong> menggoreng.</span>
+          <span class="font-mono font-bold text-bf-ink">02 / 11</span>
         </div>
       </section>
 
       <!-- ===================================================================
-           SLIDE 3: RESEP PEMBENTUKAN DDD — 4 PERTANYAAN
+           SLIDE 3: 4 PERTANYAAN — OPEN SOLID-BAND COLUMNS ON PURE WHITE (NON-MONOTONOUS!)
       ==================================================================== -->
       <section
-        class="slide bg-grid-light flex flex-col justify-between p-12"
+        class="slide bg-white flex flex-col justify-between p-14"
         data-title="2. Empat pertanyaan membentuk DDD"
-        data-notes="Bagaimana cara mengubah gambar Activity Diagram tadi menjadi kode DDD? Kita memakai empat pertanyaan praktis seperti menyunting naskah. Pertama, cari kata benda utama yang punya identitas unik — ini jadi Entity. Kedua, cari nilai kecil yang punya aturan ketat — ini jadi Value Object. Ketiga, ambil kata kerjanya lalu tempelkan ke bendanya — ini jadi Method. Keempat, pisahkan aksi yang mengubah dua benda sekaligus — ini jadi Domain Service. Mari kita praktikkan di 3 slide berikutnya."
+        data-notes="Bagaimana cara mengubah gambar Activity Diagram tadi menjadi kode DDD? Kita memakai empat pertanyaan praktis seperti menyunting naskah. Pertama, cari kata benda utama yang punya identitas unik — ini jadi Entity. Kedua, cari nilai kecil yang punya aturan ketat — ini jadi Value Object. Ketiga, ambil kata kerjanya lalu tempelkan ke bendanya — ini jadi Method. Keempat, pisahkan aksi yang mengubah dua benda sekaligus — ini jadi Domain Service."
       >
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-bf-primary mb-1.5">Cara Membentuk DDD</div>
-          <h2 class="text-[35px] font-extrabold text-bf-ink tracking-tight leading-tight">
-            Kita membentuk DDD dengan membedah diagram lewat empat pertanyaan.
-          </h2>
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-bf-primary mb-2">02 • Cara Membentuk DDD</div>
+            <h2 class="text-[38px] font-extrabold text-bf-ink tracking-tight leading-[1.12] max-w-4xl">
+              Kita membentuk DDD dengan membedah diagram lewat empat pertanyaan.
+            </h2>
+          </div>
+          <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
         </div>
 
-        <div class="grid grid-cols-4 gap-5 my-auto">
-          <div class="bg-white rounded-2xl border-t-[6px] border-t-[#2b90e8] border border-bf-border p-6 shadow-sm flex flex-col justify-between min-h-[330px]">
+        <!-- Clean Open Typographic Columns with Bold Solid Brand Numbers -->
+        <div class="grid grid-cols-4 gap-8 my-auto">
+          <div class="border-t-4 border-bf-primary pt-6 flex flex-col justify-between min-h-[285px]">
             <div>
-              <span class="inline-flex w-9 h-9 rounded-xl bg-bf-primarySoft text-bf-primaryDark font-mono font-extrabold items-center justify-center mb-4">01</span>
-              <div class="text-xs font-bold uppercase text-bf-primary mb-1">Kata Benda Utama</div>
-              <h3 class="text-lg font-extrabold text-bf-ink leading-snug mb-3">Benda apa yang punya identitas unik?</h3>
+              <div class="text-[48px] font-extrabold leading-none text-bf-primary font-mono mb-4">01</div>
+              <h3 class="text-xl font-extrabold text-bf-ink leading-snug mb-2">Benda apa yang punya identitas unik?</h3>
               <p class="text-sm text-bf-secondary">Pesanan, stok adonan, porsi, dan akun staf.</p>
             </div>
-            <div class="mt-4 pt-3 border-t border-bf-border">
-              <div class="font-mono text-sm font-extrabold text-bf-primaryDark">→ Entity</div>
+            <div class="pt-4 border-t border-bf-border">
+              <span class="inline-block px-3 py-1 rounded-lg bg-bf-primary text-white font-mono text-xs font-bold">→ Entity</span>
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border-t-[6px] border-t-[#f59e0b] border border-bf-border p-6 shadow-sm flex flex-col justify-between min-h-[330px]">
+          <div class="border-t-4 border-bf-gold pt-6 flex flex-col justify-between min-h-[285px]">
             <div>
-              <span class="inline-flex w-9 h-9 rounded-xl bg-bf-goldSoft text-bf-goldDark font-mono font-extrabold items-center justify-center mb-4">02</span>
-              <div class="text-xs font-bold uppercase text-bf-goldDark mb-1">Data Beraturan</div>
-              <h3 class="text-lg font-extrabold text-bf-ink leading-snug mb-3">Nilai kecil apa yang punya aturan?</h3>
+              <div class="text-[48px] font-extrabold leading-none text-bf-gold font-mono mb-4">02</div>
+              <h3 class="text-xl font-extrabold text-bf-ink leading-snug mb-2">Nilai kecil apa yang punya aturan?</h3>
               <p class="text-sm text-bf-secondary">Nominal uang, nomor A-001, dan lima bumbu.</p>
             </div>
-            <div class="mt-4 pt-3 border-t border-bf-border">
-              <div class="font-mono text-sm font-extrabold text-bf-goldDark">→ Value Object</div>
+            <div class="pt-4 border-t border-bf-border">
+              <span class="inline-block px-3 py-1 rounded-lg bg-bf-gold text-bf-ink font-mono text-xs font-bold">→ Value Object</span>
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border-t-[6px] border-t-emerald-500 border border-bf-border p-6 shadow-sm flex flex-col justify-between min-h-[330px]">
+          <div class="border-t-4 border-bf-success pt-6 flex flex-col justify-between min-h-[285px]">
             <div>
-              <span class="inline-flex w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 font-mono font-extrabold items-center justify-center mb-4">03</span>
-              <div class="text-xs font-bold uppercase text-emerald-700 mb-1">Kata Kerja / Aksi</div>
-              <h3 class="text-lg font-extrabold text-bf-ink leading-snug mb-3">Aksi apa yang mengubah benda itu?</h3>
+              <div class="text-[48px] font-extrabold leading-none text-bf-success font-mono mb-4">03</div>
+              <h3 class="text-xl font-extrabold text-bf-ink leading-snug mb-2">Aksi apa yang mengubah benda itu?</h3>
               <p class="text-sm text-bf-secondary">Mulai goreng, selesaikan, batalkan, potong stok.</p>
             </div>
-            <div class="mt-4 pt-3 border-t border-bf-border">
-              <div class="font-mono text-sm font-extrabold text-emerald-700">→ Method &amp; Aturan</div>
+            <div class="pt-4 border-t border-bf-border">
+              <span class="inline-block px-3 py-1 rounded-lg bg-bf-success text-white font-mono text-xs font-bold">→ Method</span>
             </div>
           </div>
 
-          <div class="bg-bf-ink text-white rounded-2xl border-t-[6px] border-t-violet-400 p-6 shadow-md flex flex-col justify-between min-h-[330px]">
+          <div class="border-t-4 border-bf-ink pt-6 flex flex-col justify-between min-h-[285px]">
             <div>
-              <span class="inline-flex w-9 h-9 rounded-xl bg-white/10 text-violet-300 font-mono font-extrabold items-center justify-center mb-4">04</span>
-              <div class="text-xs font-bold uppercase text-violet-300 mb-1">Aksi 2 Benda</div>
-              <h3 class="text-lg font-extrabold text-white leading-snug mb-3">Proses mana yang mengubah dua benda?</h3>
-              <p class="text-sm text-slate-300">Buat pesanan sambil memotong stok adonan.</p>
+              <div class="text-[48px] font-extrabold leading-none text-bf-ink font-mono mb-4">04</div>
+              <h3 class="text-xl font-extrabold text-bf-ink leading-snug mb-2">Proses mana yang ubah dua benda?</h3>
+              <p class="text-sm text-bf-secondary">Buat pesanan sambil memotong stok adonan.</p>
             </div>
-            <div class="mt-4 pt-3 border-t border-white/15">
-              <div class="font-mono text-sm font-extrabold text-sky-300">→ Domain Service</div>
+            <div class="pt-4 border-t border-bf-border">
+              <span class="inline-block px-3 py-1 rounded-lg bg-bf-ink text-white font-mono text-xs font-bold">→ Domain Service</span>
             </div>
           </div>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-bf-muted pt-2 border-t border-bf-border">
+        <div class="flex items-center justify-between pt-4 border-t border-bf-border text-sm text-bf-secondary">
           <span>Kita membaca bahasa lapangan dulu, bukan langsung menebak tabel database.</span>
-          <span class="font-mono font-semibold text-bf-ink">03 / 11</span>
+          <span class="font-mono text-xs font-bold text-bf-ink">03 / 11</span>
         </div>
       </section>
 
       <!-- ===================================================================
-           SLIDE 4: LANGKAH 1 & 2 — ENTITY & VALUE OBJECT
+           SLIDE 4: ENTITY & VALUE OBJECT — SOLID QUOTE RIBBON + SPLIT BRAND HEADERS
       ==================================================================== -->
       <section
-        class="slide bg-grid-light flex flex-col justify-between p-12"
+        class="slide bg-bf-bg flex flex-col justify-between p-12"
         data-title="3. Empat Entity & tiga Value Object"
-        data-notes="Perhatikan kalimat kunci dari diagram: 'Kasir mencatat Pesanan berisi Porsi + Bumbu & Harga, mengecek Stok Adonan, lalu memberi Nomor A-001.' Entity melacak objek unik: Pesanan #1 berbeda dengan Pesanan #2 meski isinya sama (Order + OrderItem, CimolStock + StockMovement, MenuVariant, UserAccount). Value Object mengunci aturan nilainya saja: uang Rp 5.000 tidak boleh negatif (Money), nomor harian otomatis A-001 (QueueNumber), dan 5 bumbu sah yang menolak rasa asing seperti Coklat (FlavorMix)."
+        data-notes="Perhatikan kalimat kunci dari diagram: 'Kasir mencatat Pesanan berisi Porsi + Bumbu & Harga, mengecek Stok Adonan, lalu memberi Nomor A-001.' Entity melacak objek unik: Pesanan #1 berbeda dengan Pesanan #2 meski isinya sama (Order + OrderItem, CimolStock + StockMovement, MenuVariant, UserAccount). Value Object mengunci aturan nilainya saja: uang Rp 5.000 menolak angka negatif (Money), nomor harian otomatis A-001 (QueueNumber), dan 5 bumbu sah menolak rasa asing seperti Coklat (FlavorMix)."
       >
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-bf-primary mb-1.5">Praktik Langkah 1 &amp; 2</div>
-          <h2 class="text-[33px] font-extrabold text-bf-ink tracking-tight leading-tight">
-            Kata benda di diagram membentuk empat Entity dan tiga Value Object.
-          </h2>
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-bf-primary mb-1.5">03 • Langkah 1 &amp; 2</div>
+            <h2 class="text-[33px] font-extrabold text-bf-ink tracking-tight leading-tight">
+              Kata benda di diagram membentuk empat Entity dan tiga Value Object.
+            </h2>
+          </div>
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
         </div>
 
-        <!-- Highlighted Sentence from Activity Diagram -->
-        <div class="bg-white rounded-2xl border border-bf-border px-6 py-4 shadow-sm text-[15px] leading-relaxed text-bf-ink">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-bf-muted mb-1">Kalimat Asli di Activity Diagram</div>
-          "<span class="px-2 py-0.5 rounded bg-sky-100 text-bf-primaryDark font-bold">Kasir</span> mencatat
-          <span class="px-2 py-0.5 rounded bg-sky-100 text-bf-primaryDark font-bold">Pesanan</span> berisi
-          <span class="px-2 py-0.5 rounded bg-sky-100 text-bf-primaryDark font-bold">Porsi</span> +
-          <span class="px-2 py-0.5 rounded bg-amber-100 text-bf-goldDark font-bold">Bumbu</span> &amp;
-          <span class="px-2 py-0.5 rounded bg-amber-100 text-bf-goldDark font-bold">Harga</span>, mengecek
-          <span class="px-2 py-0.5 rounded bg-sky-100 text-bf-primaryDark font-bold">Stok Adonan</span>, lalu memberi
-          <span class="px-2 py-0.5 rounded bg-amber-100 text-bf-goldDark font-bold">Nomor A-001</span>."
+        <!-- Solid Brand-Tinted Quote Ribbon -->
+        <div class="bg-white rounded-2xl border-2 border-bf-primary px-6 py-4 text-[16px] leading-relaxed text-bf-ink">
+          <span class="inline-block font-mono text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-bf-primary text-white mr-2 align-middle">Dari Diagram</span>
+          "<span class="px-1.5 py-0.5 rounded bg-bf-primarySoft text-bf-primaryDark font-extrabold">Kasir</span> mencatat
+          <span class="px-1.5 py-0.5 rounded bg-bf-primarySoft text-bf-primaryDark font-extrabold">Pesanan</span> berisi
+          <span class="px-1.5 py-0.5 rounded bg-bf-primarySoft text-bf-primaryDark font-extrabold">Porsi</span> +
+          <span class="px-1.5 py-0.5 rounded bg-bf-goldSoft text-bf-goldDark font-extrabold">Bumbu</span> &amp;
+          <span class="px-1.5 py-0.5 rounded bg-bf-goldSoft text-bf-goldDark font-extrabold">Harga</span>, mengecek
+          <span class="px-1.5 py-0.5 rounded bg-bf-primarySoft text-bf-primaryDark font-extrabold">Stok Adonan</span>, lalu memberi
+          <span class="px-1.5 py-0.5 rounded bg-bf-goldSoft text-bf-goldDark font-extrabold">Nomor A-001</span>."
         </div>
 
-        <div class="grid grid-cols-12 gap-5 my-auto">
-          <!-- Entities -->
-          <div class="col-span-7 bg-white rounded-2xl border-2 border-bf-primaryBorder p-5 shadow-sm">
-            <h3 class="text-base font-extrabold text-bf-primaryDark mb-3">Langkah 1: Empat Entity Utama</h3>
-            <div class="grid grid-cols-2 gap-3 text-xs">
-              <div class="p-3 rounded-xl bg-bf-bg border border-bf-border">
-                <div class="font-mono text-sm font-extrabold text-bf-ink">Order <span class="font-normal text-bf-muted">+ OrderItem</span></div>
-                <div class="text-bf-secondary mt-1">Menyimpan daftar porsi, total, dan status.</div>
+        <div class="grid grid-cols-12 gap-6 my-auto">
+          <!-- Left: 4 Entity (Solid Flow Sky Header Band) -->
+          <div class="col-span-7 bg-white rounded-2xl border-2 border-bf-border overflow-hidden">
+            <div class="bg-bf-primary text-white px-6 py-3 flex items-center justify-between">
+              <span class="text-sm font-extrabold uppercase tracking-wider">Langkah 1 • Empat Entity Utama</span>
+              <span class="font-mono text-xs bg-white text-bf-primary px-2 py-0.5 rounded font-bold">Punya ID Unik</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3.5 p-5 text-sm">
+              <div class="p-3.5 rounded-xl bg-bf-bg border border-bf-border">
+                <div class="font-mono font-extrabold text-bf-ink">Order <span class="font-normal text-xs text-bf-muted">+ OrderItem</span></div>
+                <div class="text-xs text-bf-secondary mt-1">Menyimpan daftar porsi, total, dan status.</div>
               </div>
-              <div class="p-3 rounded-xl bg-bf-bg border border-bf-border">
-                <div class="font-mono text-sm font-extrabold text-bf-ink">CimolStock <span class="font-normal text-bf-muted">+ Movement</span></div>
-                <div class="text-bf-secondary mt-1">Melacak gram adonan dan riwayat mutasi.</div>
+              <div class="p-3.5 rounded-xl bg-bf-bg border border-bf-border">
+                <div class="font-mono font-extrabold text-bf-ink">CimolStock <span class="font-normal text-xs text-bf-muted">+ Movement</span></div>
+                <div class="text-xs text-bf-secondary mt-1">Melacak gram adonan dan riwayat mutasi.</div>
               </div>
-              <div class="p-3 rounded-xl bg-bf-bg border border-bf-border">
-                <div class="font-mono text-sm font-extrabold text-bf-ink">MenuVariant</div>
-                <div class="text-bf-secondary mt-1">Menyimpan tiga porsi: Kecil, Sedang, Jumbo.</div>
+              <div class="p-3.5 rounded-xl bg-bf-bg border border-bf-border">
+                <div class="font-mono font-extrabold text-bf-ink">MenuVariant</div>
+                <div class="text-xs text-bf-secondary mt-1">Menyimpan tiga porsi: Kecil, Sedang, Jumbo.</div>
               </div>
-              <div class="p-3 rounded-xl bg-bf-bg border border-bf-border">
-                <div class="font-mono text-sm font-extrabold text-bf-ink">UserAccount</div>
-                <div class="text-bf-secondary mt-1">Mengatur akun internal Karyawan dan Owner.</div>
+              <div class="p-3.5 rounded-xl bg-bf-bg border border-bf-border">
+                <div class="font-mono font-extrabold text-bf-ink">UserAccount</div>
+                <div class="text-xs text-bf-secondary mt-1">Mengatur akun internal Karyawan dan Owner.</div>
               </div>
             </div>
           </div>
 
-          <!-- Value Objects -->
-          <div class="col-span-5 bg-white rounded-2xl border-2 border-bf-goldBorder p-5 shadow-sm">
-            <h3 class="text-base font-extrabold text-bf-goldDark mb-3">Langkah 2: Tiga Value Object</h3>
-            <div class="space-y-3 text-xs">
-              <div class="p-3 rounded-xl bg-bf-goldSoft/60 border border-bf-goldBorder">
-                <div class="font-mono text-sm font-extrabold text-bf-ink">Money</div>
-                <div class="text-bf-secondary mt-0.5">Menolak nominal uang negatif sejak awal.</div>
+          <!-- Right: 3 Value Object (Solid Bite Gold Header Band + Spicy Mascot) -->
+          <div class="col-span-5 bg-white rounded-2xl border-2 border-bf-border overflow-hidden">
+            <div class="bg-bf-gold text-bf-ink px-6 py-3 flex items-center justify-between">
+              <span class="text-sm font-extrabold uppercase tracking-wider">Langkah 2 • Tiga Value Object</span>
+              <svg class="w-7 h-7" viewBox="0 0 64 64"><use href="#mascot-spicy"/></svg>
+            </div>
+            <div class="p-5 space-y-3 text-sm">
+              <div class="p-3 rounded-xl bg-bf-goldSoft border border-bf-goldBorder">
+                <div class="font-mono font-extrabold text-bf-ink">Money</div>
+                <div class="text-xs text-bf-secondary mt-0.5">Menolak nominal uang negatif sejak awal.</div>
               </div>
-              <div class="p-3 rounded-xl bg-bf-goldSoft/60 border border-bf-goldBorder">
-                <div class="font-mono text-sm font-extrabold text-bf-ink">QueueNumber</div>
-                <div class="text-bf-secondary mt-0.5">Membuat kode harian otomatis A-001.</div>
+              <div class="p-3 rounded-xl bg-bf-goldSoft border border-bf-goldBorder">
+                <div class="font-mono font-extrabold text-bf-ink">QueueNumber</div>
+                <div class="text-xs text-bf-secondary mt-0.5">Membuat kode harian otomatis A-001.</div>
               </div>
-              <div class="p-3 rounded-xl bg-bf-goldSoft/60 border border-bf-goldBorder">
-                <div class="font-mono text-sm font-extrabold text-bf-ink">FlavorMix</div>
-                <div class="text-bf-secondary mt-0.5">Memvalidasi lima rasa bumbu resmi saja.</div>
+              <div class="p-3 rounded-xl bg-bf-goldSoft border border-bf-goldBorder">
+                <div class="font-mono font-extrabold text-bf-ink">FlavorMix</div>
+                <div class="text-xs text-bf-secondary mt-0.5">Memvalidasi lima bumbu resmi saja.</div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-bf-muted pt-1 border-t border-bf-border">
+        <div class="flex items-center justify-between text-xs text-bf-secondary pt-1">
           <span>Entity melacak objek unik; Value Object mengunci aturan nilainya.</span>
-          <span class="font-mono font-semibold text-bf-ink">04 / 11</span>
+          <span class="font-mono font-bold text-bf-ink">04 / 11</span>
         </div>
       </section>
 
       <!-- ===================================================================
-           SLIDE 5: LANGKAH 3 — METHOD & ATURAN DI DALAM ENTITY
+           SLIDE 5: METHOD & STATE MACHINE — BOLD SOLID PIPELINE + MASCOT CARDS
       ==================================================================== -->
       <section
-        class="slide bg-grid-light flex flex-col justify-between p-12"
+        class="slide bg-white flex flex-col justify-between p-12"
         data-title="4. Entity menjaga aturannya sendiri"
         data-notes="Di DDD, kita tidak membiarkan controller atau tampilan mengubah status seenaknya. Semua properti memakai private set. Untuk menggeser pesanan, kode wajib memanggil order.StartProcessing() saat Koki mulai menggoreng lalu order.Complete() saat Kasir menyerahkan cimol. Jika ada yang lompat dari Menunggu langsung ke Selesai, Order langsung melempar DomainException. Contoh lain: Order.AddCustomItem() mendukung nominal bebas minimal Rp 1.000 dengan hitungan 20g per Rp 1.000 (beli 7 ribu = 140g). Begitu juga CimolStock yang langsung membuat StockMovement di tiap perubahan."
       >
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 mb-1.5">Praktik Langkah 3</div>
-          <h2 class="text-[33px] font-extrabold text-bf-ink tracking-tight leading-tight">
-            Setiap Entity menjaga aturannya sendiri tanpa bergantung pada UI.
-          </h2>
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-bf-success mb-1.5">04 • Langkah 3</div>
+            <h2 class="text-[34px] font-extrabold text-bf-ink tracking-tight leading-tight">
+              Setiap Entity menjaga aturannya sendiri tanpa bergantung pada UI.
+            </h2>
+          </div>
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
         </div>
 
+        <!-- Bold Solid-Color State Machine Track -->
+        <div class="bg-bf-bg rounded-2xl border-2 border-bf-border p-6">
+          <div class="grid grid-cols-11 items-center gap-2 text-center">
+            <div class="col-span-3 rounded-xl bg-bf-gold text-bf-ink py-4 px-4">
+              <div class="text-lg font-extrabold">1. Menunggu</div>
+              <div class="font-mono text-xs font-bold mt-0.5">Order baru masuk</div>
+            </div>
+            <div class="col-span-1 font-mono text-xs font-extrabold text-bf-ink">──▶</div>
+            <div class="col-span-3 rounded-xl bg-bf-primary text-white py-4 px-4">
+              <div class="text-lg font-extrabold">2. Diproses</div>
+              <div class="font-mono text-xs text-sky-100 mt-0.5">StartProcessing()</div>
+            </div>
+            <div class="col-span-1 font-mono text-xs font-extrabold text-bf-ink">──▶</div>
+            <div class="col-span-3 rounded-xl bg-bf-success text-white py-4 px-4">
+              <div class="text-lg font-extrabold">3. Selesai</div>
+              <div class="font-mono text-xs text-emerald-100 mt-0.5">Complete()</div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-bf-border flex items-center justify-between text-xs">
+            <span class="inline-flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-bf-danger text-white font-mono font-bold">Cancel() → Dibatalkan</span>
+              <span class="font-semibold text-bf-ink">Khusus dari Menunggu — ditolak jika Koki sudah menggoreng.</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 2 Clean Entity Method Cards with Mascots (max 3 short points each) -->
         <div class="grid grid-cols-2 gap-6 my-auto">
-          <!-- Order Methods (max 3 short points) -->
-          <div class="bg-white rounded-2xl border-2 border-bf-primaryBorder p-6 shadow-sm">
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-lg font-extrabold text-bf-ink">Order</span>
-              <span class="px-2.5 py-1 rounded-lg bg-bf-primarySoft text-bf-primaryDark text-xs font-bold">Aksi Kasir &amp; Koki</span>
-            </div>
-            <div class="space-y-3 text-sm">
-              <div class="flex items-center justify-between p-3 rounded-xl bg-bf-bg">
-                <span class="text-bf-ink font-medium">Menambah porsi atau harga custom</span>
-                <code class="font-mono text-xs font-bold text-bf-primaryDark">AddItem()</code>
-              </div>
-              <div class="flex items-center justify-between p-3 rounded-xl bg-bf-bg">
-                <span class="text-bf-ink font-medium">Menggeser status Menunggu ke Selesai</span>
-                <code class="font-mono text-xs font-bold text-emerald-700">StartProcessing() / Complete()</code>
-              </div>
-              <div class="flex items-center justify-between p-3 rounded-xl bg-bf-bg">
-                <span class="text-bf-ink font-medium">Menolak batal saat Koki menggoreng</span>
-                <code class="font-mono text-xs font-bold text-rose-600">Cancel()</code>
-              </div>
+          <div class="bg-bf-primarySoft rounded-2xl border-2 border-bf-primaryBorder p-5 flex items-center gap-5">
+            <svg class="w-16 h-16 shrink-0" viewBox="0 0 64 64"><use href="#mascot-cooking"/></svg>
+            <div class="space-y-1.5 text-sm">
+              <div class="font-mono text-base font-extrabold text-bf-ink">Order</div>
+              <div class="text-bf-secondary">• Memaksa urutan Menunggu sampai Selesai.</div>
+              <div class="text-bf-secondary">• Menghitung harga bebas 20g per Rp 1.000.</div>
             </div>
           </div>
 
-          <!-- CimolStock Methods (max 3 short points) -->
-          <div class="bg-white rounded-2xl border-2 border-bf-goldBorder p-6 shadow-sm">
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-lg font-extrabold text-bf-ink">CimolStock</span>
-              <span class="px-2.5 py-1 rounded-lg bg-bf-goldSoft text-bf-goldDark text-xs font-bold">Aksi pada Adonan</span>
-            </div>
-            <div class="space-y-3 text-sm">
-              <div class="flex items-center justify-between p-3 rounded-xl bg-bf-bg">
-                <span class="text-bf-ink font-medium">Memotong adonan dan menolak minus</span>
-                <code class="font-mono text-xs font-bold text-bf-goldDark">ReduceGrams()</code>
-              </div>
-              <div class="flex items-center justify-between p-3 rounded-xl bg-bf-bg">
-                <span class="text-bf-ink font-medium">Mengembalikan adonan saat pesanan batal</span>
-                <code class="font-mono text-xs font-bold text-emerald-700">RestoreGrams()</code>
-              </div>
-              <div class="flex items-center justify-between p-3 rounded-xl bg-bf-bg">
-                <span class="text-bf-ink font-medium">Mencatat stok awal dan koreksi fisik</span>
-                <code class="font-mono text-xs font-bold text-slate-700">SetInitial / Correct()</code>
-              </div>
+          <div class="bg-bf-goldSoft rounded-2xl border-2 border-bf-goldBorder p-5 flex items-center gap-5">
+            <svg class="w-16 h-16 shrink-0" viewBox="0 0 64 64"><use href="#mascot-worried"/></svg>
+            <div class="space-y-1.5 text-sm">
+              <div class="font-mono text-base font-extrabold text-bf-ink">CimolStock</div>
+              <div class="text-bf-secondary">• Melarang saldo negatif di setiap potongan.</div>
+              <div class="text-bf-secondary">• Mencetak riwayat <code class="font-mono text-xs font-bold">StockMovement</code> otomatis.</div>
             </div>
           </div>
         </div>
 
-        <div class="bg-bf-ink text-white rounded-xl px-5 py-3 flex items-center justify-between text-xs">
-          <span>Urutan status wajib: <strong class="text-amber-300">Menunggu</strong> → <strong class="text-sky-300">Diproses</strong> → <strong class="text-emerald-300">Selesai</strong> (Batal khusus dari Menunggu)</span>
-          <span class="font-mono font-semibold text-white">05 / 11</span>
+        <div class="flex items-center justify-between text-xs text-bf-secondary pt-2 border-t border-bf-border">
+          <span class="font-mono">BiteFlow.Domain / Entities / Order.cs &amp; CimolStock.cs</span>
+          <span class="font-mono font-bold text-bf-ink">05 / 11</span>
         </div>
       </section>
 
       <!-- ===================================================================
-           SLIDE 6: LANGKAH 4 — ORDERDOMAINSERVICE
+           SLIDE 6: ORDERDOMAINSERVICE — LEFT SOLID SOFT-BLUE SIDEBAR + RIGHT DIAGRAM
       ==================================================================== -->
       <section
-        class="slide bg-grid-light flex flex-col justify-between p-12"
+        class="slide bg-white grid grid-cols-12"
         data-title="5. OrderDomainService satukan pesanan & stok"
         data-notes="Kenapa potongan stok tidak kita taruh saja di dalam class Order? Karena tugas Order cuma mengurus item, harga, dan status antrean — bukan saldo gudang adonan. Sebaliknya, CimolStock tidak perlu tahu detail Order. Karena aksi buat pesanan dan batal pesanan mengubah keduanya sekaligus, kita membuat OrderDomainService. Flag IsStockRestored juga mengunci agar batal pesanan tidak pernah mengembalikan stok dua kali. Dengan ini, inti BiteFlow.Domain lengkap: 4 Entity, 3 Value Object, 1 Domain Service, 2 Event, dan 6 kontrak repository."
       >
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-violet-600 mb-1.5">Praktik Langkah 4</div>
-          <h2 class="text-[33px] font-extrabold text-bf-ink tracking-tight leading-tight">
-            OrderDomainService menyatukan perubahan pesanan dan stok sekaligus.
-          </h2>
+        <!-- Left 5 Cols: Solid Soft Sky Sidebar -->
+        <div class="col-span-5 bg-bf-primarySoft border-r-2 border-bf-primaryBorder p-12 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-bf-primaryDark mb-2">05 • Langkah 4</div>
+            <h2 class="text-[32px] font-extrabold text-bf-ink tracking-tight leading-[1.15] mb-8">
+              OrderDomainService menyatukan perubahan pesanan dan stok.
+            </h2>
+
+            <ul class="space-y-4 text-[16px] text-bf-ink font-medium leading-snug">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-md bg-bf-primary text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span>Transaksi pesan mengubah Order dan CimolStock bersamaan.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-md bg-bf-primary text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span>Layanan ini mengecek adonan sebelum memotong stok.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-md bg-bf-primary text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span>Pembatalan mengembalikan stok tepat satu kali saja.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex items-center gap-3 pt-4 border-t border-bf-primaryBorder">
+            <svg class="w-11 h-11 shrink-0" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
+            <div class="text-xs text-bf-secondary leading-snug">
+              <strong>Final Domain:</strong> 4 Entity • 3 Value Object • 1 Service • 2 Event • 6 Interface
+            </div>
+          </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-bf-border p-6 shadow-sm my-auto">
-          <div class="grid grid-cols-11 items-center gap-3">
-            <div class="col-span-3 rounded-2xl bg-bf-primarySoft border-2 border-bf-primary p-5 text-center">
-              <div class="font-mono text-lg font-extrabold text-bf-ink">Order</div>
-              <div class="text-xs text-bf-secondary mt-1">Mengurus item, harga, &amp; status</div>
-            </div>
+        <!-- Right 7 Cols: Pure White Architectural Diagram -->
+        <div class="col-span-7 p-12 flex flex-col justify-between">
+          <div class="flex justify-end">
+            <svg class="w-9 h-9" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
+          </div>
 
-            <div class="col-span-1 text-center font-extrabold text-bf-primary text-xl">⇄</div>
-
-            <div class="col-span-3 rounded-2xl bg-bf-ink text-white p-5 text-center shadow-lg">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1">Domain Service</div>
-              <div class="font-mono text-base font-extrabold text-sky-300">OrderDomainService</div>
-              <div class="mt-3 space-y-1.5 text-left text-[11.5px] text-slate-200">
-                <div class="p-2 rounded-lg bg-white/10"><strong>1. Buat:</strong> Cek &amp; potong stok, lalu simpan Order.</div>
-                <div class="p-2 rounded-lg bg-white/10"><strong>2. Batal:</strong> Batal Order &amp; balikin stok 1x.</div>
+          <div class="my-auto space-y-6">
+            <div class="grid grid-cols-11 items-center gap-2">
+              <div class="col-span-3 rounded-2xl bg-bf-primarySoft border-2 border-bf-primary p-5 text-center">
+                <div class="font-mono text-lg font-extrabold text-bf-ink">Order</div>
+                <div class="text-xs text-bf-secondary mt-1">Item &amp; Status</div>
+              </div>
+              <div class="col-span-1 text-center font-extrabold text-bf-primary text-xl">⇄</div>
+              <div class="col-span-3 rounded-2xl bg-bf-ink text-white p-5 text-center">
+                <div class="font-mono text-[10px] font-bold uppercase text-bf-gold mb-1">Penghubung</div>
+                <div class="font-mono text-sm font-extrabold">OrderDomainService</div>
+              </div>
+              <div class="col-span-1 text-center font-extrabold text-bf-gold text-xl">⇄</div>
+              <div class="col-span-3 rounded-2xl bg-bf-goldSoft border-2 border-bf-gold p-5 text-center">
+                <div class="font-mono text-lg font-extrabold text-bf-ink">CimolStock</div>
+                <div class="text-xs text-bf-secondary mt-1">Saldo Gram</div>
               </div>
             </div>
 
-            <div class="col-span-1 text-center font-extrabold text-bf-gold text-xl">⇄</div>
-
-            <div class="col-span-3 rounded-2xl bg-bf-goldSoft border-2 border-bf-gold p-5 text-center">
-              <div class="font-mono text-lg font-extrabold text-bf-ink">CimolStock</div>
-              <div class="text-xs text-bf-secondary mt-1">Mengurus saldo gram &amp; riwayat</div>
+            <div class="grid grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded-xl bg-bf-bg border-2 border-bf-border">
+                <div class="font-mono font-extrabold text-bf-primaryDark mb-1">CreateOrderWithStockDeduction()</div>
+                <div class="text-bf-secondary">Mengecek adonan, memotong stok, lalu membuat Order.</div>
+              </div>
+              <div class="p-4 rounded-xl bg-bf-bg border-2 border-bf-border">
+                <div class="font-mono font-extrabold text-bf-danger mb-1">CancelOrderAndRestoreStock()</div>
+                <div class="text-bf-secondary">Membatalkan Order, mengembalikan stok, lalu mengunci 1x.</div>
+              </div>
             </div>
           </div>
 
-          <div class="mt-5 pt-4 border-t border-bf-border text-xs text-bf-secondary">
-            Masing-masing benda fokus ke tugasnya sendiri tanpa saling mencampuri.
+          <div class="flex items-center justify-between text-xs text-bf-muted pt-4 border-t border-bf-border">
+            <span class="font-mono">BiteFlow.Domain / Services / OrderDomainService.cs</span>
+            <span class="font-mono font-bold text-bf-ink">06 / 11</span>
           </div>
-        </div>
-
-        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-6 py-4 flex items-center justify-between">
-          <div class="text-sm text-emerald-950">
-            <strong>Final <code class="font-mono">BiteFlow.Domain</code>:</strong>
-            4 Entity • 3 Value Object • 1 Domain Service • 2 Event • 6 Interface DB
-          </div>
-          <span class="font-mono text-xs font-bold text-emerald-800 shrink-0 ml-4">06 / 11</span>
         </div>
       </section>
 
       <!-- ===================================================================
-           SLIDE 7: SOROT BALIK DDD DI ACTIVITY DIAGRAM (INTERAKTIF)
+           SLIDE 7: SOROT BALIK DDD DI ACTIVITY DIAGRAM (INTERAKTIF & SOLID)
       ==================================================================== -->
       <section
-        class="slide bg-grid-light flex flex-col justify-between p-9"
+        class="slide bg-bf-bg flex flex-col justify-between p-9"
         data-title="6. Sorot DDD di Activity Diagram"
-        data-notes="Sekarang kita buktikan bahwa DDD kita berasal langsung dari diagram awal. Klik tombol filter di kanan atas satu per satu: (1) Order & Status menyorot seluruh perjalanan pesanan dari pesan sampai selesai. (2) Value Objects menyorot 3 titik data ketat: harga & bumbu saat pesan, nomor A-001, dan tabur bumbu oleh Koki. (3) CimolStock menyorot area Kasir yang mengecek, menolak, memotong, dan mengembalikan stok. (4) OrderDomainService menyorot dua kotak ungu persimpangan saat Order dan CimolStock berubah bersamaan."
+        data-notes="Sekarang kita buktikan bahwa DDD kita berasal langsung dari diagram awal. Klik tombol filter di kanan atas satu per satu: (1) Order & Status menyorot seluruh perjalanan pesanan dari pesan sampai selesai. (2) Value Objects menyorot 3 titik data ketat: harga & bumbu saat pesan, nomor A-001, dan tabur bumbu oleh Koki. (3) CimolStock menyorot area Kasir yang mengecek, menolak, memotong, dan mengembalikan stok. (4) OrderDomainService menyorot dua kotak persimpangan saat Order dan CimolStock berubah bersamaan."
       >
         <div class="flex items-end justify-between gap-4">
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-violet-600 mb-1">Cek Balik ke Diagram Awal — Klik untuk Sorot</div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-bf-primary mb-1">06 • Sorot Balik ke Diagram (Klik Filter)</div>
             <h2 class="text-[29px] font-extrabold text-bf-ink tracking-tight leading-tight">
               Setiap komponen DDD menempel tepat pada proses asalnya.
             </h2>
           </div>
 
-          <div id="spot-filters" class="flex items-center gap-1.5 bg-white p-1.5 rounded-xl border border-bf-border shadow-sm">
+          <div id="spot-filters" class="flex items-center gap-1.5 bg-white p-1.5 rounded-xl border-2 border-bf-border">
             <button type="button" data-filter="all" class="spot-btn is-selected px-3 py-1.5 rounded-lg text-xs font-bold border border-transparent transition cursor-pointer">
               Semua
             </button>
-            <button type="button" data-filter="order" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-bold text-bf-primaryDark bg-bf-primarySoft border border-bf-primaryBorder hover:brightness-95 transition cursor-pointer">
+            <button type="button" data-filter="order" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-bold text-bf-primaryDark bg-bf-primarySoft border border-bf-primaryBorder cursor-pointer">
               Order &amp; Status
             </button>
-            <button type="button" data-filter="vo" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-bold text-bf-goldDark bg-bf-goldSoft border border-bf-goldBorder hover:brightness-95 transition cursor-pointer">
+            <button type="button" data-filter="vo" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-bold text-bf-goldDark bg-bf-goldSoft border border-bf-goldBorder cursor-pointer">
               Value Objects
             </button>
-            <button type="button" data-filter="stock" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 hover:brightness-95 transition cursor-pointer">
+            <button type="button" data-filter="stock" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-bold text-bf-success bg-bf-successSoft border border-emerald-300 cursor-pointer">
               CimolStock
             </button>
-            <button type="button" data-filter="service" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-bold text-violet-700 bg-violet-50 border border-violet-200 hover:brightness-95 transition cursor-pointer">
+            <button type="button" data-filter="service" class="spot-btn px-3 py-1.5 rounded-lg text-xs font-bold text-bf-ink bg-slate-100 border border-slate-300 cursor-pointer">
               OrderDomainService
             </button>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-bf-border shadow-sm p-2.5 my-auto">
+        <div class="bg-white rounded-2xl border-2 border-bf-border p-2.5 my-auto">
           <svg id="ddd-map-svg" viewBox="0 0 1184 468" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, system-ui, sans-serif">
             <defs>
               <marker id="m-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
               </marker>
               <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b90e8"/>
@@ -705,7 +857,7 @@
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
               </marker>
               <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c"/>
               </marker>
             </defs>
 
@@ -718,39 +870,41 @@
             <line x1="108" y1="0" x2="108" y2="468" stroke="#cbd5e1" stroke-width="1.5"/>
 
             <rect x="1" y="1" width="107" height="141" fill="#ecf6ff"/>
-            <text x="54" y="72" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="800">Customer</text>
-            <text x="54" y="89" text-anchor="middle" fill="#2b90e8" font-size="10.5" font-weight="700">Pembeli</text>
+            <svg x="31" y="18" width="46" height="46" viewBox="0 0 64 64"><use href="#mascot-happy"/></svg>
+            <text x="54" y="88" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="800">Customer</text>
 
             <rect x="1" y="143" width="107" height="185" fill="#f1f5f9"/>
-            <text x="54" y="232" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="800">Kasir</text>
-            <text x="54" y="249" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="700">Pencatat</text>
+            <svg x="31" y="176" width="46" height="46" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
+            <text x="54" y="248" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="800">Kasir</text>
 
             <rect x="1" y="329" width="107" height="138" fill="#fff7e6"/>
-            <text x="54" y="395" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="800">Koki</text>
-            <text x="54" y="412" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="700">Penggoreng</text>
+            <svg x="31" y="346" width="46" height="46" viewBox="0 0 64 64"><use href="#mascot-cooking"/></svg>
+            <text x="54" y="418" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="800">Koki</text>
 
+            <!-- 2 Solid-Dashed Zones for OrderDomainService -->
             <g class="map-item" data-ddd="service">
-              <rect x="382" y="148" width="346" height="100" rx="14" fill="#f5f3ff" fill-opacity="0.55" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
-              <rect x="698" y="246" width="164" height="76" rx="14" fill="#f5f3ff" fill-opacity="0.55" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
+              <rect x="382" y="148" width="346" height="100" rx="14" fill="#f1f5f9" stroke="#0f172a" stroke-width="2" stroke-dasharray="6,4"/>
+              <rect x="698" y="246" width="164" height="76" rx="14" fill="#f1f5f9" stroke="#0f172a" stroke-width="2" stroke-dasharray="6,4"/>
             </g>
 
+            <!-- Connectors -->
             <g class="map-item" data-ddd="order vo">
-              <line x1="152" y1="78" x2="176" y2="78" stroke="#475569" stroke-width="2" marker-end="url(#m-dark)"/>
+              <line x1="152" y1="78" x2="176" y2="78" stroke="#0f172a" stroke-width="2" marker-end="url(#m-dark)"/>
               <line x1="264" y1="104" x2="264" y2="172" stroke="#2b90e8" stroke-width="2" marker-end="url(#m-blue)"/>
             </g>
             <g class="map-item" data-ddd="stock service">
-              <line x1="347" y1="202" x2="391" y2="202" stroke="#475569" stroke-width="2" marker-end="url(#m-dark)"/>
-              <polyline points="432,236 432,288 372,288" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#m-red)"/>
-              <line x1="220" y1="288" x2="199" y2="288" stroke="#e11d48" stroke-width="2" marker-end="url(#m-red)"/>
+              <line x1="347" y1="202" x2="391" y2="202" stroke="#0f172a" stroke-width="2" marker-end="url(#m-dark)"/>
+              <polyline points="432,236 432,288 372,288" fill="none" stroke="#be123c" stroke-width="2" marker-end="url(#m-red)"/>
+              <line x1="220" y1="288" x2="199" y2="288" stroke="#be123c" stroke-width="2" marker-end="url(#m-red)"/>
               <line x1="471" y1="202" x2="514" y2="202" stroke="#15803d" stroke-width="2.2" marker-end="url(#m-green)"/>
             </g>
             <g class="map-item" data-ddd="order vo">
               <line x1="588" y1="170" x2="588" y2="108" stroke="#2b90e8" stroke-width="2" marker-end="url(#m-blue)"/>
             </g>
             <g class="map-item" data-ddd="order stock service">
-              <line x1="673" y1="78" x2="704" y2="78" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#m-red)"/>
-              <line x1="780" y1="101" x2="780" y2="250" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#m-red)"/>
-              <line x1="854" y1="276" x2="875" y2="276" stroke="#e11d48" stroke-width="2" marker-end="url(#m-red)"/>
+              <line x1="673" y1="78" x2="704" y2="78" stroke="#be123c" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#m-red)"/>
+              <line x1="780" y1="101" x2="780" y2="250" stroke="#be123c" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#m-red)"/>
+              <line x1="854" y1="276" x2="875" y2="276" stroke="#be123c" stroke-width="2" marker-end="url(#m-red)"/>
             </g>
             <g class="map-item" data-ddd="order">
               <line x1="618" y1="234" x2="618" y2="350" stroke="#2b90e8" stroke-width="2" marker-end="url(#m-blue)"/>
@@ -780,7 +934,7 @@
               <text x="264" y="214" text-anchor="middle" fill="#475569" font-size="10.5">&amp; cek stok adonan</text>
               <rect x="180" y="150" width="84" height="20" rx="6" fill="#2b90e8"/>
               <text x="222" y="164" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">Order+Item</text>
-              <rect x="268" y="150" width="80" height="20" rx="6" fill="#10b981"/>
+              <rect x="268" y="150" width="80" height="20" rx="6" fill="#15803d"/>
               <text x="308" y="164" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">CimolStock</text>
             </g>
 
@@ -791,21 +945,21 @@
             </g>
 
             <g class="map-item" data-ddd="stock service">
-              <rect x="220" y="266" width="148" height="44" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+              <rect x="220" y="266" width="148" height="44" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="1.8"/>
               <text x="294" y="285" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="800">Tolak Pesanan</text>
-              <text x="294" y="300" text-anchor="middle" fill="#9f1239" font-size="9.5" font-family="JetBrains Mono, monospace">DomainException</text>
-              <circle cx="184" cy="288" r="10" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
-              <circle cx="184" cy="288" r="5.5" fill="#e11d48"/>
+              <text x="294" y="300" text-anchor="middle" fill="#881337" font-size="9.5" font-family="JetBrains Mono, monospace">DomainException</text>
+              <circle cx="184" cy="288" r="10" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
+              <circle cx="184" cy="288" r="5.5" fill="#be123c"/>
             </g>
 
             <g class="map-item" data-ddd="order vo stock service">
               <rect x="518" y="172" width="200" height="62" rx="12" fill="#ecf6ff" stroke="#2b90e8" stroke-width="2.2"/>
               <text x="618" y="194" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Potong Stok &amp; Buat A-001</text>
               <text x="618" y="211" text-anchor="middle" fill="#1d7bd0" font-size="10.5" font-weight="700">Total Harga • Status: Menunggu</text>
-              <text x="618" y="226" text-anchor="middle" fill="#059669" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">+ StockMovement (-gram)</text>
-              <rect x="492" y="150" width="148" height="20" rx="6" fill="#7c3aed"/>
+              <text x="618" y="226" text-anchor="middle" fill="#15803d" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">+ StockMovement (-gram)</text>
+              <rect x="492" y="150" width="148" height="20" rx="6" fill="#0f172a"/>
               <text x="566" y="164" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">OrderDomainService</text>
-              <rect x="644" y="150" width="76" height="20" rx="6" fill="#10b981"/>
+              <rect x="644" y="150" width="76" height="20" rx="6" fill="#15803d"/>
               <text x="682" y="164" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">CimolStock</text>
             </g>
 
@@ -818,19 +972,19 @@
             </g>
 
             <g class="map-item" data-ddd="order service">
-              <rect x="708" y="55" width="140" height="46" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <rect x="708" y="55" width="140" height="46" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4,3"/>
               <text x="778" y="75" text-anchor="middle" fill="#be123c" font-size="11" font-weight="800">Minta Batal?</text>
-              <text x="778" y="90" text-anchor="middle" fill="#9f1239" font-size="9.5">(Hanya saat Menunggu)</text>
+              <text x="778" y="90" text-anchor="middle" fill="#881337" font-size="9.5">(Hanya saat Menunggu)</text>
             </g>
 
             <g class="map-item" data-ddd="order stock service">
-              <rect x="706" y="252" width="148" height="46" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+              <rect x="706" y="252" width="148" height="46" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="1.8"/>
               <text x="780" y="271" text-anchor="middle" fill="#be123c" font-size="11" font-weight="800">Batal &amp; Balikin Stok</text>
-              <text x="780" y="287" text-anchor="middle" fill="#059669" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">+ StockMovement (+g)</text>
-              <rect x="706" y="302" width="148" height="19" rx="6" fill="#7c3aed"/>
+              <text x="780" y="287" text-anchor="middle" fill="#15803d" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">+ StockMovement (+g)</text>
+              <rect x="706" y="302" width="148" height="19" rx="6" fill="#0f172a"/>
               <text x="780" y="315" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800" font-family="JetBrains Mono, monospace">OrderDomainService</text>
-              <circle cx="888" cy="276" r="10" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
-              <circle cx="888" cy="276" r="5.5" fill="#e11d48"/>
+              <circle cx="888" cy="276" r="10" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
+              <circle cx="888" cy="276" r="5.5" fill="#be123c"/>
             </g>
 
             <g class="map-item" data-ddd="order">
@@ -869,283 +1023,393 @@
         </div>
 
         <div class="bg-bf-ink text-white rounded-xl px-5 py-3 flex items-center justify-between gap-4 text-xs">
-          <div id="spot-caption" class="text-slate-200 leading-snug">
+          <div id="spot-caption" class="text-slate-100 leading-snug">
             Klik tombol filter di kanan atas untuk menyorot asal tiap bagian DDD.
           </div>
-          <span class="font-mono font-semibold text-white shrink-0">07 / 11</span>
+          <span class="font-mono font-bold text-white shrink-0">07 / 11</span>
         </div>
       </section>
 
       <!-- ===================================================================
-           SLIDE 8: BUNGKUS DOMAIN KE 4 LAPISAN APLIKASI
+           SLIDE 8: 4 LAPISAN — STEPPED SOLID PYRAMID STACK LEFT + 3 POINTS RIGHT
       ==================================================================== -->
       <section
-        class="slide bg-grid-light flex flex-col justify-between p-12"
+        class="slide bg-white flex flex-col justify-between p-14"
         data-title="7. Empat lapisan pisahkan otak bisnis"
-        data-notes="Sekarang kita bungkus BiteFlow.Domain ke dalam BiteFlow.sln berisi 4 lapisan. BiteFlow.Domain berdiri murni di pusat tanpa dependensi ORM atau framework. BiteFlow.Application mengatur 4 use-case utama (AuthService, OrderService, InventoryService, OwnerDashboardService) beserta DTO. BiteFlow.Infrastructure mengimplementasikan repository memakai EF Core, memetakan Value Object lewat OwnsOne(), menyatukan transaksi atomik di BiteFlowDbContext (IUnitOfWork), dan menyediakan DbSeeder (akun, 3 porsi, stok awal 15 kg). Lapisan terluar adalah BiteFlow.API (dilengkapi ExceptionHandlingMiddleware) + StaffWeb dan OwnerWeb."
-      >
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-bf-primary mb-1.5">Arsitektur 4 Lapisan</div>
-          <h2 class="text-[34px] font-extrabold text-bf-ink tracking-tight leading-tight">
-            Empat lapisan memisahkan otak bisnis dari database dan tampilan.
-          </h2>
-        </div>
-
-        <div class="space-y-3.5 my-auto">
-          <div class="bg-white rounded-2xl border-l-[6px] border-l-violet-500 border border-bf-border p-5 shadow-sm flex items-center justify-between">
-            <div>
-              <div class="text-base font-extrabold text-bf-ink">4. Tampilan &amp; API <span class="font-mono text-xs font-semibold text-violet-600 ml-2">BiteFlow.API • StaffWeb • OwnerWeb</span></div>
-              <div class="text-sm text-bf-secondary mt-1">Menyajikan layar kasir, dashboard owner, dan REST API.</div>
-            </div>
-            <span class="px-3 py-1 rounded-lg bg-violet-50 text-violet-700 text-xs font-bold shrink-0">Antarmuka</span>
-          </div>
-
-          <div class="bg-white rounded-2xl border-l-[6px] border-l-amber-500 border border-bf-border p-5 shadow-sm flex items-center justify-between">
-            <div>
-              <div class="text-base font-extrabold text-bf-ink">3. Penyimpanan Data <span class="font-mono text-xs font-semibold text-amber-600 ml-2">BiteFlow.Infrastructure</span></div>
-              <div class="text-sm text-bf-secondary mt-1">Menghubungkan EF Core ke SQLite atau PostgreSQL plus auto-seed.</div>
-            </div>
-            <span class="px-3 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold shrink-0">Database</span>
-          </div>
-
-          <div class="bg-white rounded-2xl border-l-[6px] border-l-bf-primary border border-bf-border p-5 shadow-sm flex items-center justify-between">
-            <div>
-              <div class="text-base font-extrabold text-bf-ink">2. Pengatur Fitur <span class="font-mono text-xs font-semibold text-bf-primaryDark ml-2">BiteFlow.Application</span></div>
-              <div class="text-sm text-bf-secondary mt-1">Menjalankan alur login, pesanan, stok, dan laporan owner.</div>
-            </div>
-            <span class="px-3 py-1 rounded-lg bg-bf-primarySoft text-bf-primaryDark text-xs font-bold shrink-0">Alur Kerja</span>
-          </div>
-
-          <div class="bg-bf-ink text-white rounded-2xl border-l-[6px] border-l-emerald-400 p-5 shadow-md flex items-center justify-between">
-            <div>
-              <div class="text-base font-extrabold text-white">1. Otak Bisnis <span class="font-mono text-xs font-semibold text-emerald-300 ml-2">BiteFlow.Domain</span></div>
-              <div class="text-sm text-slate-300 mt-1">Menjaga seluruh aturan Cimol Aa Arul tanpa bergantung pada DB.</div>
-            </div>
-            <span class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold shrink-0">0 Dependencies</span>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between text-xs text-bf-muted pt-2 border-t border-bf-border">
-          <span>Arah dependensi selalu mengarah ke dalam menuju <code class="font-mono">BiteFlow.Domain</code>.</span>
-          <span class="font-mono font-semibold text-bf-ink">08 / 11</span>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           SLIDE 9: TES OTOMATIS (xUnit 8/8)
-      ==================================================================== -->
-      <section
-        class="slide bg-grid-light flex flex-col justify-between p-12"
-        data-title="8. Semua aturan lulus dalam 247 ms"
-        data-notes="Keuntungan langsung dari memisahkan Domain dari database terlihat saat pengujian. Kita menjalankan dotnet test pada BiteFlow.Domain.Tests dan seluruh 8 skenario di BusinessRulesTests.cs lulus dalam 247 milidetik murni di memori! Contoh: saat stok sisa 300g tetapi pesanan butuh 400g, sistem menolak pesanan dan saldo tetap 300g. Saat ada percobaan membatalkan pesanan yang sama dua kali, percobaan kedua gagal dan stok tidak bertambah dobel."
+        data-notes="Sekarang kita bungkus BiteFlow.Domain ke dalam BiteFlow.sln berisi 4 lapisan. BiteFlow.Domain berdiri murni di pusat tanpa dependensi ORM atau framework. BiteFlow.Application mengatur 4 use-case utama (AuthService, OrderService, InventoryService, OwnerDashboardService) beserta DTO. BiteFlow.Infrastructure mengimplementasikan repository memakai EF Core, memetakan Value Object lewat OwnsOne(), menyatukan transaksi atomik di BiteFlowDbContext (IUnitOfWork), dan menyediakan DbSeeder (akun, 3 porsi, stok awal 15 kg). Lapisan terluar adalah BiteFlow.API (dengan ExceptionHandlingMiddleware) + StaffWeb & OwnerWeb."
       >
         <div class="flex items-start justify-between">
           <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 mb-1.5">Pengujian Otomatis</div>
-            <h2 class="text-[34px] font-extrabold text-bf-ink tracking-tight leading-tight">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-bf-primary mb-2">07 • Arsitektur 4 Lapisan</div>
+            <h2 class="text-[35px] font-extrabold text-bf-ink tracking-tight leading-tight">
+              Empat lapisan memisahkan otak bisnis dari database dan tampilan.
+            </h2>
+          </div>
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
+        </div>
+
+        <div class="grid grid-cols-12 gap-10 items-center my-auto">
+          <!-- Left 7 cols: Stepped Solid Concentric Stack (narrowing toward core) -->
+          <div class="col-span-7 flex flex-col items-center space-y-3">
+            <div class="w-full rounded-2xl bg-bf-bg border-2 border-bf-border px-6 py-4 flex items-center justify-between">
+              <div>
+                <div class="font-mono text-[11px] font-bold text-bf-muted">LAYER 04 • ANTARMUKA</div>
+                <div class="text-base font-extrabold text-bf-ink">BiteFlow.API • StaffWeb • OwnerWeb</div>
+              </div>
+              <span class="font-mono text-xs font-bold text-bf-secondary">REST + Web</span>
+            </div>
+
+            <div class="w-[92%] rounded-2xl bg-bf-goldSoft border-2 border-bf-gold px-6 py-4 flex items-center justify-between">
+              <div>
+                <div class="font-mono text-[11px] font-bold text-bf-goldDark">LAYER 03 • PENYIMPANAN</div>
+                <div class="text-base font-extrabold text-bf-ink">BiteFlow.Infrastructure</div>
+              </div>
+              <span class="font-mono text-xs font-bold text-bf-goldDark">EF Core • SQLite / PG</span>
+            </div>
+
+            <div class="w-[84%] rounded-2xl bg-bf-primarySoft border-2 border-bf-primary px-6 py-4 flex items-center justify-between">
+              <div>
+                <div class="font-mono text-[11px] font-bold text-bf-primaryDark">LAYER 02 • ALUR FITUR</div>
+                <div class="text-base font-extrabold text-bf-ink">BiteFlow.Application</div>
+              </div>
+              <span class="font-mono text-xs font-bold text-bf-primaryDark">4 Services • DTO</span>
+            </div>
+
+            <div class="w-[76%] rounded-2xl bg-bf-primary text-white px-6 py-5 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64"><use href="#bf-mark-white"/></svg>
+                <div>
+                  <div class="font-mono text-[11px] font-bold text-sky-100">LAYER 01 • OTAK BISNIS</div>
+                  <div class="text-lg font-extrabold">BiteFlow.Domain</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-white text-bf-primary font-mono text-xs font-extrabold">0 Dependencies</span>
+            </div>
+          </div>
+
+          <!-- Right 5 cols: 3 Short Active Bullets -->
+          <div class="col-span-5 space-y-6">
+            <div class="border-l-4 border-bf-primary pl-5">
+              <div class="text-xs font-extrabold uppercase text-bf-primary mb-1">Inti Murni</div>
+              <p class="text-[17px] font-semibold text-bf-ink leading-snug">Domain berdiri murni tanpa ketergantungan framework atau database.</p>
+            </div>
+
+            <div class="border-l-4 border-bf-gold pl-5">
+              <div class="text-xs font-extrabold uppercase text-bf-goldDark mb-1">Orkestrasi Fitur</div>
+              <p class="text-[17px] font-semibold text-bf-ink leading-snug">Application mengatur alur login, pesanan, stok, dan laporan.</p>
+            </div>
+
+            <div class="border-l-4 border-bf-ink pl-5">
+              <div class="text-xs font-extrabold uppercase text-bf-ink mb-1">Fleksibel Database</div>
+              <p class="text-[17px] font-semibold text-bf-ink leading-snug">Infrastructure menghubungkan EF Core ke SQLite atau PostgreSQL.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-bf-secondary pt-3 border-t border-bf-border">
+          <span>Arah dependensi selalu mengarah ke dalam menuju <code class="font-mono font-bold text-bf-ink">BiteFlow.Domain</code>.</span>
+          <span class="font-mono font-bold text-bf-ink">08 / 11</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 9: PENGUJIAN OTOMATIS — BIG SOLID SKY METRIC PANEL + 3 CHECKLIST ROWS
+      ==================================================================== -->
+      <section
+        class="slide bg-bf-bg grid grid-cols-12"
+        data-title="8. Semua aturan lulus dalam 247 ms"
+        data-notes="Keuntungan langsung dari memisahkan Domain dari database terlihat saat pengujian. Kita menjalankan dotnet test pada BiteFlow.Domain.Tests dan seluruh 8 skenario di BusinessRulesTests.cs lulus dalam 247 milidetik murni di memori! Contoh: saat stok sisa 300g tetapi pesanan butuh 400g, sistem menolak pesanan dan saldo tetap 300g. Saat ada percobaan membatalkan pesanan yang sama dua kali, percobaan kedua gagal dan stok tidak bertambah dobel."
+      >
+        <!-- Left 5 Cols: Solid Flow Sky Blue Metric Hero + Happy Mascot -->
+        <div class="col-span-5 bg-bf-primary text-white p-12 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-100">08 • xUnit Runner</span>
+            <svg class="w-8 h-8" viewBox="0 0 64 64"><use href="#bf-mark-white"/></svg>
+          </div>
+
+          <div class="my-auto">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-white mb-6">
+              <svg class="w-16 h-16" viewBox="0 0 64 64"><use href="#mascot-happy"/></svg>
+            </div>
+            <div class="text-[84px] font-extrabold leading-none tracking-tight">8 / 8</div>
+            <div class="text-xl font-bold text-sky-100 mt-2">Seluruh tes aturan bisnis lulus</div>
+
+            <div class="grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-white/25">
+              <div>
+                <div class="font-mono text-3xl font-extrabold text-bf-gold">247 ms</div>
+                <div class="text-xs text-sky-100 mt-1">Waktu eksekusi</div>
+              </div>
+              <div>
+                <div class="font-mono text-3xl font-extrabold text-white">0 DB</div>
+                <div class="text-xs text-sky-100 mt-1">Murni di memori</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="font-mono text-xs text-sky-100 bg-[#1d7bd0] rounded-lg px-3.5 py-2.5">
+            $ dotnet test BiteFlow.Domain.Tests
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Crisp White Checklist -->
+        <div class="col-span-7 bg-white p-14 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-bf-success mb-2">Verifikasi Tanpa Database</div>
+            <h2 class="text-[34px] font-extrabold text-bf-ink tracking-tight leading-[1.15]">
               Kita menguji seluruh aturan bisnis dalam 247 ms tanpa database.
             </h2>
           </div>
-          <span class="px-4 py-2 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-sm font-extrabold">
-            ✓ 8 / 8 Lulus
-          </span>
-        </div>
 
-        <!-- 3 Clean Active Cards (strictly max 3 points, <= 10 words each) -->
-        <div class="space-y-4 my-auto">
-          <div class="bg-white rounded-2xl border border-bf-border p-6 shadow-sm flex gap-4 items-center">
-            <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center shrink-0">✓</span>
-            <div>
-              <div class="font-mono text-xs font-bold text-emerald-700 mb-0.5">VALIDASI INPUT</div>
-              <h3 class="text-lg font-extrabold text-bf-ink">Tes menolak pesanan kosong, jumlah nol, dan bumbu asing.</h3>
+          <div class="space-y-6 my-auto">
+            <div class="flex items-start gap-4 pb-6 border-b border-bf-border">
+              <span class="w-9 h-9 rounded-xl bg-bf-success text-white font-extrabold text-base flex items-center justify-center shrink-0">✓</span>
+              <div>
+                <div class="font-mono text-xs font-bold text-bf-success mb-1">VALIDASI INPUT</div>
+                <div class="text-[19px] font-bold text-bf-ink leading-snug">Tes menolak pesanan kosong, jumlah nol, dan bumbu asing.</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 pb-6 border-b border-bf-border">
+              <span class="w-9 h-9 rounded-xl bg-bf-success text-white font-extrabold text-base flex items-center justify-center shrink-0">✓</span>
+              <div>
+                <div class="font-mono text-xs font-bold text-bf-success mb-1">KALKULASI &amp; STOK</div>
+                <div class="text-[19px] font-bold text-bf-ink leading-snug">Tes memastikan harga custom 7 ribu memotong 140 gram.</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="w-9 h-9 rounded-xl bg-bf-success text-white font-extrabold text-base flex items-center justify-center shrink-0">✓</span>
+              <div>
+                <div class="font-mono text-xs font-bold text-bf-success mb-1">STATUS &amp; PEMBATALAN</div>
+                <div class="text-[19px] font-bold text-bf-ink leading-snug">Tes memvalidasi urutan status serta batas batal satu kali.</div>
+              </div>
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-bf-border p-6 shadow-sm flex gap-4 items-center">
-            <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center shrink-0">✓</span>
-            <div>
-              <div class="font-mono text-xs font-bold text-emerald-700 mb-0.5">KALKULASI &amp; STOK</div>
-              <h3 class="text-lg font-extrabold text-bf-ink">Tes memastikan harga custom 7 ribu memotong 140 gram.</h3>
-            </div>
+          <div class="flex items-center justify-between text-xs text-bf-muted pt-3 border-t border-bf-border">
+            <span class="font-mono">tests/BiteFlow.Domain.Tests/BusinessRulesTests.cs</span>
+            <span class="font-mono font-bold text-bf-ink">09 / 11</span>
           </div>
-
-          <div class="bg-white rounded-2xl border border-bf-border p-6 shadow-sm flex gap-4 items-center">
-            <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-lg flex items-center justify-center shrink-0">✓</span>
-            <div>
-              <div class="font-mono text-xs font-bold text-emerald-700 mb-0.5">STATUS &amp; PEMBATALAN</div>
-              <h3 class="text-lg font-extrabold text-bf-ink">Tes memvalidasi urutan status serta batas batal satu kali.</h3>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-bf-ink text-white rounded-xl px-6 py-3.5 flex items-center justify-between text-xs">
-          <span class="font-mono text-emerald-300">dotnet test tests/BiteFlow.Domain.Tests → Passed: 8, Failed: 0 (247 ms)</span>
-          <span class="font-mono font-semibold text-white">09 / 11</span>
         </div>
       </section>
 
       <!-- ===================================================================
-           SLIDE 10: APLIKASI JADI (2 WEB)
+           SLIDE 10: DUA WEB — PHONE MOCKUP (STAFFWEB) + BROWSER MOCKUP (OWNERWEB)
       ==================================================================== -->
       <section
-        class="slide bg-grid-light flex flex-col justify-between p-12"
+        class="slide bg-bf-bg flex flex-col justify-between p-12"
         data-title="9. Satu API melayani dua web"
         data-notes="Supaya tiap peran bekerja nyaman, kita memisahkan tampilan menjadi dua aplikasi web. Karyawan di gerobak memakai StaffWeb dari HP — tampilannya fokus pada input cepat porsi/custom + chip 5 bumbu, layar antrean satu sentuhan, dan update stok harian. Owner (Aa Arul) memakai OwnerWeb untuk memantau omzet harian, estimasi sisa porsi, laporan penjualan hingga 31 hari, dan catatan keluar-masuk adonan tanpa mengganggu kasir. Keduanya memakai Razor Pages + Tailwind CSS dan terhubung ke satu BiteFlow.API."
       >
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-bf-primary mb-1.5">Hasil Akhir Aplikasi</div>
-          <h2 class="text-[34px] font-extrabold text-bf-ink tracking-tight leading-tight">
-            Satu API melayani dua aplikasi web sesuai peran pengguna.
-          </h2>
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-bf-primary mb-1.5">09 • Antarmuka Pengguna</div>
+            <h2 class="text-[34px] font-extrabold text-bf-ink tracking-tight leading-tight">
+              Satu API melayani dua aplikasi web sesuai peran pengguna.
+            </h2>
+          </div>
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
         </div>
 
-        <div class="grid grid-cols-2 gap-6 my-auto">
-          <div class="bg-white rounded-2xl border-2 border-bf-primaryBorder p-6 shadow-sm">
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-bf-primary text-white text-xs font-bold">Web Karyawan (StaffWeb)</span>
-              <span class="text-xs font-semibold text-bf-muted">Kasir &amp; Koki</span>
+        <div class="grid grid-cols-12 gap-7 my-auto items-stretch">
+          <!-- Left 6 cols: Mobile Phone Frame Style (StaffWeb) -->
+          <div class="col-span-6 bg-white rounded-3xl border-[3px] border-bf-ink overflow-hidden flex flex-col justify-between">
+            <!-- Phone Top App Bar (Solid Brand Blue) -->
+            <div class="bg-bf-primary text-white px-6 py-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
+                  <svg class="w-8 h-8" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
+                </div>
+                <div>
+                  <div class="text-base font-extrabold leading-tight">StaffWeb • Layar HP</div>
+                  <div class="text-xs text-sky-100">Khusus Kasir &amp; Koki</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-[#1d7bd0] font-mono text-[11px] font-bold">Mobile</span>
             </div>
-            <ul class="space-y-3 text-[15px] text-bf-ink">
-              <li class="p-3.5 rounded-xl bg-bf-bg">Mencatat porsi standar, harga bebas, dan lima bumbu.</li>
-              <li class="p-3.5 rounded-xl bg-bf-bg">Menggeser status antrean cukup dengan satu sentuhan.</li>
-              <li class="p-3.5 rounded-xl bg-bf-bg">Menginput stok awal harian dan koreksi fisik adonan.</li>
-            </ul>
+
+            <div class="p-6 space-y-3 my-auto text-[15px] text-bf-ink font-medium">
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-bf-primarySoft border border-bf-primaryBorder">
+                <span class="w-2.5 h-2.5 rounded-full bg-bf-primary shrink-0"></span>
+                <span>Mencatat porsi standar, harga bebas, dan lima bumbu.</span>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-bf-primarySoft border border-bf-primaryBorder">
+                <span class="w-2.5 h-2.5 rounded-full bg-bf-primary shrink-0"></span>
+                <span>Menggeser status antrean cukup dengan satu sentuhan.</span>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-bf-primarySoft border border-bf-primaryBorder">
+                <span class="w-2.5 h-2.5 rounded-full bg-bf-primary shrink-0"></span>
+                <span>Menginput stok awal harian dan koreksi fisik adonan.</span>
+              </div>
+            </div>
+
+            <div class="px-6 py-3 bg-bf-bg border-t border-bf-border font-mono text-xs font-bold text-bf-primaryDark">
+              https://biteflow-staff.vercel.app
+            </div>
           </div>
 
-          <div class="bg-white rounded-2xl border-2 border-bf-goldBorder p-6 shadow-sm">
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-3 py-1 rounded-lg bg-bf-gold text-bf-ink text-xs font-bold">Web Owner (OwnerWeb)</span>
-              <span class="text-xs font-semibold text-bf-muted">Pemilik (Aa Arul)</span>
+          <!-- Right 6 cols: Desktop Browser Frame Style (OwnerWeb) -->
+          <div class="col-span-6 bg-white rounded-3xl border-[3px] border-bf-ink overflow-hidden flex flex-col justify-between">
+            <!-- Browser Window Chrome (Solid Warm Gold) -->
+            <div class="bg-bf-gold text-bf-ink px-6 py-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
+                  <svg class="w-8 h-8" viewBox="0 0 64 64"><use href="#mascot-cup"/></svg>
+                </div>
+                <div>
+                  <div class="text-base font-extrabold leading-tight">OwnerWeb • Dashboard</div>
+                  <div class="text-xs text-amber-950 font-semibold">Khusus Pemilik (Aa Arul)</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-white text-bf-goldDark font-mono text-[11px] font-bold">Desktop</span>
             </div>
-            <ul class="space-y-3 text-[15px] text-bf-ink">
-              <li class="p-3.5 rounded-xl bg-bf-bg">Memantau omzet harian, status antrean, dan sisa porsi.</li>
-              <li class="p-3.5 rounded-xl bg-bf-bg">Menarik laporan penjualan rentang hingga 31 hari.</li>
-              <li class="p-3.5 rounded-xl bg-bf-bg">Memeriksa catatan keluar-masuk adonan secara transparan.</li>
-            </ul>
+
+            <div class="p-6 space-y-3 my-auto text-[15px] text-bf-ink font-medium">
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-bf-goldSoft border border-bf-goldBorder">
+                <span class="w-2.5 h-2.5 rounded-full bg-bf-gold shrink-0"></span>
+                <span>Memantau omzet harian, status antrean, dan sisa porsi.</span>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-bf-goldSoft border border-bf-goldBorder">
+                <span class="w-2.5 h-2.5 rounded-full bg-bf-gold shrink-0"></span>
+                <span>Menarik laporan penjualan rentang hingga 31 hari.</span>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-bf-goldSoft border border-bf-goldBorder">
+                <span class="w-2.5 h-2.5 rounded-full bg-bf-gold shrink-0"></span>
+                <span>Memeriksa catatan keluar-masuk adonan secara transparan.</span>
+              </div>
+            </div>
+
+            <div class="px-6 py-3 bg-bf-bg border-t border-bf-border font-mono text-xs font-bold text-bf-goldDark">
+              https://biteflow-owner.vercel.app
+            </div>
           </div>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-bf-muted pt-2 border-t border-bf-border">
-          <span>Razor Pages • Precompiled Tailwind CSS • Atomic JS • <code class="font-mono">sync-vercel.ps1</code></span>
-          <span class="font-mono font-semibold text-bf-ink">10 / 11</span>
+        <div class="flex items-center justify-between text-xs text-bf-secondary pt-2">
+          <span>Razor Pages • Precompiled Tailwind CSS • Atomic JS • <code class="font-mono font-bold text-bf-ink">sync-vercel.ps1</code></span>
+          <span class="font-mono font-bold text-bf-ink">10 / 11</span>
         </div>
       </section>
 
       <!-- ===================================================================
-           SLIDE 11: ONLINE & PENUTUP
+           SLIDE 11: PENUTUP & LIVE DEMO — CRISP LIGHT PROJECTOR-READY CLOSING
       ==================================================================== -->
       <section
-        class="slide bg-grid-dark text-white flex flex-col justify-between p-12 relative"
+        class="slide bg-white flex flex-col justify-between"
         data-title="10. Aplikasi aktif online & demo"
         data-notes="Sebagai penutup: perjalanan dari satu Activity Diagram kini sudah hadir sebagai aplikasi aktif online. Backend REST API berjalan di MonsterASP.NET (.NET 10) lengkap dengan Swagger dan auto-seeder (15 kg stok adonan, 3 porsi standar, 2 akun internal). Kedua frontend tayang di Vercel lewat skrip otomatis sync-vercel.ps1. Silakan coba langsung menggunakan akun karyawan/karyawan123 di StaffWeb dan owner/owner123 di OwnerWeb. Terima kasih!"
       >
-        <div class="pointer-events-none absolute -top-24 -left-24 w-[440px] h-[440px] rounded-full bg-[#2b90e8]/20 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#f59e0b]/15 blur-3xl"></div>
+        <!-- Main Light Content -->
+        <div class="flex-1 flex flex-col justify-between p-14 pb-8">
+          <!-- Top: Stacked Brand Logo + Live Status + Mascot Trio -->
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <svg class="w-12 h-12" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
+              <div>
+                <div class="text-2xl font-extrabold tracking-tight leading-none">
+                  <span class="text-bf-ink">Bite</span><span class="text-bf-primary">Flow</span>
+                </div>
+                <div class="text-xs font-bold uppercase tracking-widest text-bf-success mt-1">● Live Production</div>
+              </div>
+            </div>
 
-        <div class="relative z-10 flex items-center justify-between">
-          <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5">Selesai &amp; Siap Demo</div>
-            <h2 class="text-[36px] font-extrabold tracking-tight leading-tight">
+            <div class="flex items-end gap-2 bg-bf-bg border border-bf-border rounded-2xl px-4 py-2">
+              <svg class="w-11 h-11" viewBox="0 0 64 64"><use href="#mascot-happy"/></svg>
+              <svg class="w-12 h-12" viewBox="0 0 64 64"><use href="#mascot-cup"/></svg>
+              <svg class="w-11 h-11" viewBox="0 0 64 64"><use href="#mascot-staff"/></svg>
+              <svg class="w-11 h-11" viewBox="0 0 64 64"><use href="#mascot-cooking"/></svg>
+            </div>
+          </div>
+
+          <!-- Center Headline + 3 Solid Live Cards -->
+          <div class="my-auto">
+            <h2 class="text-[42px] font-extrabold text-bf-ink tracking-tight leading-[1.12] max-w-4xl mb-8">
               BiteFlow sudah aktif online dan siap melayani demo langsung.
             </h2>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
-              <path d="M44 13 C 33 10, 22 14, 22 25 L 22 40 C 22 48.5, 28.5 54, 36 54 C 44 54, 50 48, 50 40.5 C 50 33, 44 27.5, 36 27.5 L 14 27.5"
-                    stroke="#38BDF8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="text-xl font-extrabold"><span>Bite</span><span class="text-[#38bdf8]">Flow</span></span>
+
+            <div class="grid grid-cols-3 gap-6">
+              <div class="rounded-2xl bg-bf-primarySoft border-2 border-bf-primary p-6">
+                <div class="inline-block px-2.5 py-0.5 rounded bg-bf-primary text-white text-[11px] font-bold uppercase mb-3">Vercel • StaffWeb</div>
+                <div class="font-mono text-sm font-extrabold text-bf-ink mb-3">biteflow-staff.vercel.app</div>
+                <div class="text-xs text-bf-secondary pt-3 border-t border-bf-primaryBorder">
+                  Akun: <code class="font-mono font-bold text-bf-ink">karyawan / karyawan123</code>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-bf-goldSoft border-2 border-bf-gold p-6">
+                <div class="inline-block px-2.5 py-0.5 rounded bg-bf-gold text-bf-ink text-[11px] font-bold uppercase mb-3">Vercel • OwnerWeb</div>
+                <div class="font-mono text-sm font-extrabold text-bf-ink mb-3">biteflow-owner.vercel.app</div>
+                <div class="text-xs text-bf-secondary pt-3 border-t border-bf-goldBorder">
+                  Akun: <code class="font-mono font-bold text-bf-ink">owner / owner123</code>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-bf-bg border-2 border-bf-ink p-6">
+                <div class="inline-block px-2.5 py-0.5 rounded bg-bf-ink text-white text-[11px] font-bold uppercase mb-3">MonsterASP • REST API</div>
+                <div class="font-mono text-sm font-extrabold text-bf-ink mb-3">biteflow.doasp.net/swagger</div>
+                <div class="text-xs text-bf-secondary pt-3 border-t border-bf-border">
+                  .NET 10 + Auto-Seed 15 kg adonan
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="relative z-10 grid grid-cols-4 gap-4">
-          <div class="rounded-xl bg-white/5 border border-white/10 p-5">
-            <div class="font-mono text-xs font-bold text-sky-400 mb-1.5">1. ACTIVITY DIAGRAM</div>
-            <div class="text-sm text-slate-200 leading-relaxed">Memetakan alur nyata Customer, Kasir, dan Koki.</div>
-          </div>
-          <div class="rounded-xl bg-white/5 border border-white/10 p-5">
-            <div class="font-mono text-xs font-bold text-amber-400 mb-1.5">2. MODEL DDD</div>
-            <div class="text-sm text-slate-200 leading-relaxed">Menarik Entity, Value Object, Method, dan Service.</div>
-          </div>
-          <div class="rounded-xl bg-white/5 border border-white/10 p-5">
-            <div class="font-mono text-xs font-bold text-emerald-400 mb-1.5">3. LULUS TES</div>
-            <div class="text-sm text-slate-200 leading-relaxed">Memastikan 8/8 tes bisnis lulus dalam 247 ms.</div>
-          </div>
-          <div class="rounded-xl bg-white/5 border border-white/10 p-5">
-            <div class="font-mono text-xs font-bold text-violet-400 mb-1.5">4. JADI &amp; ONLINE</div>
-            <div class="text-sm text-slate-200 leading-relaxed">Menayangkan 1 API dan 2 web ke cloud.</div>
-          </div>
-        </div>
-
-        <div class="relative z-10 grid grid-cols-3 gap-4">
-          <div class="rounded-2xl bg-white/10 border border-white/15 p-5">
-            <div class="text-xs font-bold uppercase text-sky-300 mb-1.5">Web Karyawan (Vercel)</div>
-            <div class="font-mono text-xs text-white mb-2">https://biteflow-staff.vercel.app</div>
-            <div class="text-xs text-slate-300">Login: <code class="font-mono text-amber-300">karyawan / karyawan123</code></div>
-          </div>
-          <div class="rounded-2xl bg-white/10 border border-white/15 p-5">
-            <div class="text-xs font-bold uppercase text-amber-300 mb-1.5">Web Owner (Vercel)</div>
-            <div class="font-mono text-xs text-white mb-2">https://biteflow-owner.vercel.app</div>
-            <div class="text-xs text-slate-300">Login: <code class="font-mono text-sky-300">owner / owner123</code></div>
-          </div>
-          <div class="rounded-2xl bg-[#2b90e8]/20 border border-sky-400/40 p-5">
-            <div class="text-xs font-bold uppercase text-sky-200 mb-1.5">Backend API (MonsterASP.NET)</div>
-            <div class="font-mono text-xs text-white mb-2">http://biteflow.doasp.net/swagger</div>
-            <div class="text-xs text-slate-300">REST API .NET 10 + Auto Seed Data</div>
-          </div>
-        </div>
-
-        <div class="relative z-10 flex items-center justify-between pt-4 border-t border-white/10 text-xs text-slate-400">
-          <span class="text-base font-bold text-white">Terima kasih — mari kita lanjut ke sesi demo &amp; tanya jawab.</span>
-          <span class="font-mono font-semibold text-white">11 / 11</span>
+        <!-- Solid Brand Bottom Footer Ribbon -->
+        <div class="bg-bf-primary text-white px-14 py-5 flex items-center justify-between">
+          <span class="text-lg font-extrabold">Terima kasih — mari kita lanjut ke sesi demo &amp; tanya jawab!</span>
+          <span class="font-mono text-sm font-bold">11 / 11</span>
         </div>
       </section>
 
     </div>
   </main>
 
-  <!-- Floating Speaker Notes Popover (Toggle with Notes button or N) -->
-  <aside id="notes-popover" class="is-hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-50 w-[min(92vw,860px)] rounded-2xl bg-slate-900/95 border border-white/15 text-slate-200 shadow-2xl backdrop-blur-md p-4">
+  <!-- Floating Speaker Notes Popover (Solid Light Card, Toggle with Notes / N) -->
+  <aside id="notes-popover" class="is-hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-50 w-[min(92vw,880px)] rounded-2xl bg-white border-2 border-bf-primary text-bf-ink shadow-xl p-4">
     <div class="flex items-start justify-between gap-4">
       <div class="flex items-start gap-3">
-        <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded bg-[#2b90e8]/25 text-sky-300 border border-sky-400/30 shrink-0 mt-0.5">
+        <span class="font-mono text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-bf-primary text-white shrink-0 mt-0.5">
           Speaker Notes
         </span>
-        <p id="notes-text" class="text-[13.5px] leading-relaxed text-slate-200 m-0"></p>
+        <p id="notes-text" class="text-[13.5px] leading-relaxed text-bf-ink m-0"></p>
       </div>
-      <button id="btn-close-notes" title="Tutup Notes (N)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs flex items-center justify-center shrink-0 cursor-pointer">✕</button>
+      <button id="btn-close-notes" title="Tutup Notes (N)" class="w-7 h-7 rounded-lg bg-bf-bg hover:bg-bf-border text-bf-ink font-bold text-xs flex items-center justify-center shrink-0 cursor-pointer">✕</button>
     </div>
   </aside>
 
-  <!-- Floating Bottom Presenter HUD (exact clean BiteFlow pill) -->
-  <nav id="hud-controls" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-3 py-2 rounded-full bg-slate-900/85 border border-white/15 text-white shadow-2xl backdrop-blur-md">
-    <button id="btn-prev" title="Slide Sebelumnya (←)" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition cursor-pointer disabled:opacity-30">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+  <!-- Solid Clean Light-Contrast Bottom Presenter HUD -->
+  <nav id="hud-controls" class="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border-2 border-bf-border text-bf-ink shadow-lg">
+    <button id="btn-prev" title="Slide Sebelumnya (←)" class="w-8 h-8 rounded-full hover:bg-bf-bg flex items-center justify-center transition cursor-pointer disabled:opacity-30">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
     </button>
-    <div class="px-2 text-xs font-mono font-semibold text-slate-200 select-none min-w-[64px] text-center">
+    <div class="px-2 text-xs font-mono font-bold text-bf-ink select-none min-w-[60px] text-center">
       <span id="slide-counter">01 / 11</span>
     </div>
-    <button id="btn-next" title="Slide Berikutnya (→ / Space)" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition cursor-pointer disabled:opacity-30">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    <button id="btn-next" title="Slide Berikutnya (→ / Space)" class="w-8 h-8 rounded-full hover:bg-bf-bg flex items-center justify-center transition cursor-pointer disabled:opacity-30">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
     </button>
-    <div class="w-px h-5 bg-white/15 mx-1"></div>
-    <span id="slide-label" class="hidden sm:inline-block text-xs text-slate-300 max-w-[220px] truncate px-1">Cover — BiteFlow</span>
-    <div class="w-px h-5 bg-white/15 mx-1"></div>
-    <button id="btn-notes" title="Buka/Tutup Speaker Notes (N)" class="px-2.5 py-1.5 rounded-full hover:bg-white/15 text-xs font-medium cursor-pointer">Notes</button>
-    <button id="btn-grid" title="Lihat Semua Slide (G)" class="px-2.5 py-1.5 rounded-full hover:bg-white/15 text-xs font-medium cursor-pointer">Grid</button>
-    <button id="btn-fullscreen" title="Fullscreen (F)" class="px-2.5 py-1.5 rounded-full hover:bg-white/15 text-xs font-medium cursor-pointer">Full</button>
-    <button id="btn-print" title="Export ke PDF (P)" class="px-3 py-1.5 rounded-full bg-[#2b90e8] hover:bg-[#1d7bd0] text-xs font-bold cursor-pointer">PDF</button>
+    <div class="w-px h-5 bg-bf-border mx-1"></div>
+    <span id="slide-label" class="hidden sm:inline-block text-xs font-semibold text-bf-secondary max-w-[210px] truncate px-1">Cover — BiteFlow</span>
+    <div class="w-px h-5 bg-bf-border mx-1"></div>
+    <button id="btn-notes" title="Buka/Tutup Speaker Notes (N)" class="px-2.5 py-1 rounded-full hover:bg-bf-primarySoft text-xs font-bold text-bf-primaryDark cursor-pointer">Notes</button>
+    <button id="btn-grid" title="Lihat Semua Slide (G)" class="px-2.5 py-1 rounded-full hover:bg-bf-bg text-xs font-semibold text-bf-secondary cursor-pointer">Grid</button>
+    <button id="btn-fullscreen" title="Fullscreen (F)" class="px-2.5 py-1 rounded-full hover:bg-bf-bg text-xs font-semibold text-bf-secondary cursor-pointer">Full</button>
+    <button id="btn-print" title="Export ke PDF (P)" class="px-3 py-1 rounded-full bg-bf-primary hover:bg-bf-primaryDark text-white text-xs font-bold cursor-pointer">PDF</button>
   </nav>
 
-  <!-- Overview Grid -->
-  <div id="overview-modal" class="fixed inset-0 z-[60] bg-slate-950/85 hidden items-center justify-center p-8">
-    <div class="w-full max-w-4xl max-h-[85vh] bg-slate-900 border border-white/15 rounded-2xl p-6 flex flex-col shadow-2xl">
-      <div class="flex items-center justify-between pb-4 border-b border-white/10">
-        <div>
-          <h3 class="text-white font-extrabold text-lg">Pilih Slide (11 Slide)</h3>
-          <p class="text-slate-400 text-xs">Klik kartu untuk pindah slide, atau tekan Esc untuk tutup</p>
+  <!-- Overview Grid (Solid Light Modal) -->
+  <div id="overview-modal" class="fixed inset-0 z-[60] bg-slate-900/50 hidden items-center justify-center p-8">
+    <div class="w-full max-w-4xl max-h-[85vh] bg-white border-2 border-bf-border rounded-2xl p-6 flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-bf-border">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-7 h-7" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
+          <div>
+            <h3 class="text-bf-ink font-extrabold text-lg leading-tight">Pilih Slide (11 Slide)</h3>
+            <p class="text-bf-muted text-xs">Klik kartu untuk pindah slide, atau tekan Esc untuk tutup</p>
+          </div>
         </div>
-        <button id="btn-close-grid" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">✕</button>
+        <button id="btn-close-grid" class="w-8 h-8 rounded-lg bg-bf-bg hover:bg-bf-border text-bf-ink font-bold flex items-center justify-center cursor-pointer">✕</button>
       </div>
       <div id="overview-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 pt-4 overflow-y-auto"></div>
     </div>
@@ -1184,7 +1448,7 @@
         const vw = window.innerWidth;
         const vh = window.innerHeight;
         const pad = vw < 768 ? 16 : 48;
-        const scale = Math.min((vw - pad) / 1280, (vh - pad - 44) / 720);
+        const scale = Math.min((vw - pad) / 1280, (vh - pad - 48) / 720);
         stage.style.transform = `scale(${Math.max(0.25, scale)})`;
       }
 
@@ -1195,14 +1459,14 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = [
-            'text-left p-3.5 rounded-xl border transition cursor-pointer',
+            'text-left p-3.5 rounded-xl border-2 transition cursor-pointer',
             i === current
-              ? 'bg-[#2b90e8]/25 border-[#2b90e8] text-white'
-              : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10 hover:text-white'
+              ? 'bg-bf-primarySoft border-bf-primary text-bf-ink'
+              : 'bg-bf-bg border-bf-border text-bf-secondary hover:border-bf-primaryBorder hover:text-bf-ink'
           ].join(' ');
           btn.innerHTML = `
-            <div class="font-mono text-[11px] font-bold ${i === current ? 'text-sky-300' : 'text-slate-400'} mb-1">SLIDE ${String(i + 1).padStart(2, '0')}</div>
-            <div class="text-xs font-semibold leading-snug">${title}</div>
+            <div class="font-mono text-[11px] font-extrabold ${i === current ? 'text-bf-primaryDark' : 'text-bf-muted'} mb-1">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+            <div class="text-xs font-bold leading-snug">${title}</div>
           `;
           btn.addEventListener('click', () => { goTo(i); toggleGrid(false); });
           overviewGrid.appendChild(btn);
@@ -1230,8 +1494,9 @@
       function toggleNotes(force) {
         const show = typeof force === 'boolean' ? force : notesPopover.classList.contains('is-hidden');
         notesPopover.classList.toggle('is-hidden', !show);
-        btnNotes.classList.toggle('bg-white/20', show);
-        btnNotes.classList.toggle('text-sky-300', show);
+        btnNotes.classList.toggle('bg-bf-primary', show);
+        btnNotes.classList.toggle('text-white', show);
+        btnNotes.classList.toggle('text-bf-primaryDark', !show);
       }
 
       function toggleGrid(force) {
