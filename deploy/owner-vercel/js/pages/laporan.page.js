@@ -31,7 +31,7 @@ function heroMetricTile(label, value) {
   return `
     <div class="rounded-xl bg-white/15 border border-white/20 px-2.5 py-2 min-w-0">
       <span class="block text-[11px] text-sky-100 font-medium leading-tight truncate">${label}</span>
-      <strong class="block font-display text-sm font-semibold text-white tabular-nums mt-0.5 truncate">${value}</strong>
+      <strong class="block font-display text-sm font-semibold text-white mt-0.5 truncate">${value}</strong>
     </div>
   `;
 }
@@ -60,14 +60,14 @@ function renderReport(report) {
 
       return `
         <div class="flex flex-col items-center gap-1.5 min-w-0" title="${formatDay(day.date)}: ${formatRupiah(day.sales)}">
-          <span class="text-[11px] font-semibold ${day.sales > 0 ? "text-slate-700" : "text-slate-300"} tabular-nums truncate">
+          <span class="text-[11px] font-semibold ${day.sales > 0 ? "text-slate-700" : "text-slate-300"} truncate">
             ${formatShortNominal(day.sales)}
           </span>
           <div class="w-full max-w-[34px] h-28 rounded-lg bg-slate-100/90 flex items-end p-0.5 overflow-hidden">
             <div class="w-full rounded-md ${barColor} transition-all" style="height: ${pct}%"></div>
           </div>
           <div class="text-center leading-tight">
-            <div class="text-[11px] font-semibold ${isToday ? "text-sky-600" : "text-slate-600"} tabular-nums">${dayLabel}</div>
+            <div class="text-[11px] font-semibold ${isToday ? "text-sky-600" : "text-slate-600"}">${dayLabel}</div>
             <div class="text-[11px] text-slate-400">${monthLabel}</div>
           </div>
         </div>
@@ -91,7 +91,7 @@ function renderReport(report) {
       (r) => `
         <div class="flex items-center justify-between py-2.5">
           <span class="text-slate-500">${r.label}</span>
-          <strong class="font-semibold ${r.cls} tabular-nums">${r.value}</strong>
+          <strong class="font-semibold ${r.cls}">${r.value}</strong>
         </div>
       `
     )

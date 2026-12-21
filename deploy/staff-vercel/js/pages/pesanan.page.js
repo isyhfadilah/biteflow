@@ -106,7 +106,7 @@ function renderCollapsedRow(row, idx, metrics) {
         </div>
       </button>
       <div class="flex items-center gap-2 shrink-0">
-        <span class="text-xs font-semibold text-slate-700 tabular-nums">${formatRupiah(metrics.subtotal)}</span>
+        <span class="text-xs font-semibold text-slate-700">${formatRupiah(metrics.subtotal)}</span>
         <button type="button" data-action="expand" data-row="${idx}" class="text-[11px] text-sky-600 font-medium hover:underline">Ubah</button>
         <button type="button" data-action="remove" data-row="${idx}" class="text-slate-400 hover:text-rose-500 text-sm leading-none px-0.5" title="Hapus">&times;</button>
       </div>
@@ -126,7 +126,7 @@ function renderExpandedRow(row, idx, metrics) {
                 class="relative rounded-xl border px-2.5 py-2.5 text-left transition active:scale-[0.98] ${cls}">
           ${active ? `<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-sky-500"></span>` : ""}
           <div class="text-xs font-semibold truncate">${p.name.replace("Cimol ", "")}</div>
-          <div class="text-[11px] font-semibold text-sky-600 tabular-nums mt-0.5">${formatRupiah(p.price)}</div>
+          <div class="text-[11px] font-semibold text-sky-600 mt-0.5">${formatRupiah(p.price)}</div>
         </button>
       `;
     })
@@ -158,7 +158,7 @@ function renderExpandedRow(row, idx, metrics) {
           ${rows.length > 1 ? `Porsi #${idx + 1} (Sedang Diisi)` : "Detail Pesanan"}
         </span>
         <div class="flex items-center gap-2">
-          <span id="row-subtotal-${idx}" class="text-xs font-semibold text-sky-600 tabular-nums">${formatRupiah(metrics.subtotal)}</span>
+          <span id="row-subtotal-${idx}" class="text-xs font-semibold text-sky-600">${formatRupiah(metrics.subtotal)}</span>
           ${
             rows.length > 1
               ? `<button type="button" data-action="remove" data-row="${idx}" class="text-[11px] text-rose-500 hover:text-rose-600 font-medium">Hapus</button>`
@@ -180,8 +180,8 @@ function renderExpandedRow(row, idx, metrics) {
                  pattern="[0-9]*"
                  value="${row.isCustom ? row.customPrice : ""}"
                  placeholder="Atau ketik nominal lain (mis. 7000)"
-                 class="w-full pl-9 pr-16 py-2 rounded-xl border text-xs font-medium text-slate-800 placeholder:text-slate-400 tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-300 focus:border-sky-400 transition ${customInputBorder}" />
-          <span id="custom-grams-hint-${idx}" class="absolute right-3 text-[11px] text-sky-600 font-medium tabular-nums pointer-events-none">
+                 class="w-full pl-9 pr-16 py-2 rounded-xl border text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-300 focus:border-sky-400 transition ${customInputBorder}" />
+          <span id="custom-grams-hint-${idx}" class="absolute right-3 text-[11px] text-sky-600 font-medium pointer-events-none">
             ${row.isCustom && metrics.doughPerPortion > 0 ? `≈ ${metrics.doughPerPortion}g` : ""}
           </span>
         </div>
@@ -197,7 +197,7 @@ function renderExpandedRow(row, idx, metrics) {
         <div class="flex items-center gap-1.5">
           <button type="button" data-action="dec" data-row="${idx}" ${row.quantity <= 1 ? "disabled" : ""}
                   class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200/80 disabled:opacity-35 text-slate-700 font-medium">-</button>
-          <span class="w-6 text-center font-semibold text-sm text-slate-800 tabular-nums">${row.quantity}</span>
+          <span class="w-6 text-center font-semibold text-sm text-slate-800">${row.quantity}</span>
           <button type="button" data-action="inc" data-row="${idx}"
                   class="w-7 h-7 rounded-lg bg-sky-500 hover:bg-sky-600 text-white font-medium">+</button>
         </div>
