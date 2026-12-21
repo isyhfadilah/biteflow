@@ -175,13 +175,12 @@ function renderExpandedRow(row, idx, metrics) {
           <input id="custom-price-input-${idx}"
                  data-action="custom-input"
                  data-row="${idx}"
-                 type="number"
+                 type="text"
                  inputmode="numeric"
-                 min="1000"
-                 step="500"
+                 pattern="[0-9]*"
                  value="${row.isCustom ? row.customPrice : ""}"
                  placeholder="Atau ketik nominal lain (mis. 7000)"
-                 class="no-spinner w-full pl-9 pr-14 py-2 rounded-xl border text-xs font-medium text-slate-800 placeholder:text-slate-400 tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-300 focus:border-sky-400 transition ${customInputBorder}" />
+                 class="w-full pl-9 pr-16 py-2 rounded-xl border text-xs font-medium text-slate-800 placeholder:text-slate-400 tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-300 focus:border-sky-400 transition ${customInputBorder}" />
           <span id="custom-grams-hint-${idx}" class="absolute right-3 text-[11px] text-sky-600 font-medium tabular-nums pointer-events-none">
             ${row.isCustom && metrics.doughPerPortion > 0 ? `≈ ${metrics.doughPerPortion}g` : ""}
           </span>
@@ -290,7 +289,10 @@ rowsEl.addEventListener("input", (e) => {
   const row = rows[idx];
   if (!row) return;
 
-  const raw = input.value.trim();
+  const cleaned = input.value.replace(/[^\d]/g, "");
+  if (input.value !== cleaned) input.value = cleaned;
+
+  const raw = cleaned.trim();
   if (raw === "") {
     row.isCustom = false;
     row.customPrice = "";
