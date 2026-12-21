@@ -210,8 +210,12 @@
         }, '*');
       }
       function openNotes() {
-        notesWindow = window.open('presenter.html', 'biteflow-presenter', 'width=1060,height=780');
-        if (notesWindow) notesWindow.focus();
+        if (!notesWindow || notesWindow.closed) {
+          notesWindow = window.open('presenter.html', 'biteflow-presenter', 'width=1060,height=780');
+        } else {
+          sendPresenterState();
+          notesWindow.focus();
+        }
       }
       async function toggleFullscreen() {
         if (document.fullscreenElement) await document.exitFullscreen();
