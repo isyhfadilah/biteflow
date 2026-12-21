@@ -3,6 +3,7 @@ import { mountTopBar } from "/components/organisms/TopBar.js";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
 import { showToast } from "/components/atoms/Toast.js";
 
+const totalSalesEl = document.getElementById("report-total-sales");
 const metricsEl = document.getElementById("report-metrics");
 const chartEl = document.getElementById("report-chart");
 const periodEl = document.getElementById("report-period");
@@ -19,47 +20,82 @@ function formatDay(dateString) {
   });
 }
 
-function metricCard(label, value, tone = "") {
+function formatShortNominal(amount) {
+  if (!amount || amount <= 0) return "-";
+  if (amount >= 1000000) return `${(amount / 1000000).toFixed(1)}jt`;
+  if (amount >= 1000) return `${Math.round(amount / 1000)}rb`;
+  return String(amount);
+}
+
+function heroMetricTile(label, value) {
   return `
-    <article class="surface-card report-summary-card ${tone}">
-      <span>${label}</span>
-      <strong>${value}</strong>
-    </article>
+    <div class="rounded-xl bg-white/15 border border-white/20 px-2.5 py-2 min-w-0">
+      <span class="block text-[11px] text-sky-100 font-medium leading-tight truncate">${label}</span>
+      <strong class="block font-display text-sm font-semibold text-white tabular-nums mt-0.5 truncate">${value}</strong>
+    </div>
   `;
 }
 
 function renderReport(report) {
+  totalSalesEl.textContent = formatRupiah(report.totalCompletedSales);
+  periodEl.textContent = `${formatDay(report.from)} – ${formatDay(report.to)}`;
+
   metricsEl.innerHTML =
-    metricCard("Omzet Selesai", formatRupiah(report.totalCompletedSales), "metric-primary") +
-    metricCard("Pesanan Selesai", report.completedOrders, "metric-success") +
-    metricCard("Pesanan Dibatalkan", report.cancelledOrders, "metric-danger") +
-    metricCard("Rata-rata Pesanan", formatRupiah(report.averageCompletedOrder));
+    heroMetricTile("Selesai", report.completedOrders) +
+    heroMetricTile("Batal", report.cancelledOrders) +
+    heroMetricTile("Rata-rata", formatShortNominal(report.averageCompletedOrder));
 
   const maxSales = Math.max(...report.dailySales.map((day) => day.sales), 1);
-  chartEl.innerHTML = report.dailySales.map((day, index) => {
-    const height = day.sales > 0 ? Math.max(8, Math.round((day.sales / maxSales) * 100)) : 3;
-    const isAccent = index === report.dailySales.length - 1;
-    return `
-      <div class="report-bar-column" title="${formatDay(day.date)}: ${formatRupiah(day.sales)}">
-        <div class="report-bar-value">${day.sales > 0 ? formatRupiah(day.sales).replace("Rp", "").trim() : "-"}</div>
-        <div class="report-bar-track">
-          <div class="report-bar ${isAccent ? "is-accent" : ""}" style="height:${height}%"></div>
-        </div>
-        <span>${formatDay(day.date)}</span>
-      </div>
-    `;
-  }).join("");
+  chartEl.innerHTML = report.dailySales
+    .map((day, index) => {
+      const pct = day.sales > 0 ? Math.max(12, Math.round((day.sales / maxSales) * 100)) : 4;
+      const isToday = index === report.dailySales.length - 1;
+      const barColor = isToday
+        ? "bg-gradient-to-t from-amber-500 to-amber-400"
+        : day.sales > 0
+          ? "bg-gradient-to-t from-sky-500 to-sky-400"
+          : "bg-slate-200";
+      const dayLabel = new Date(`${day.date}T00:00:00`).toLocaleDateString("id-ID", { day: "numeric" });
+      const monthLabel = new Date(`${day.date}T00:00:00`).toLocaleDateString("id-ID", { month: "short" });
 
-  periodEl.textContent = `${formatDay(report.from)} – ${formatDay(report.to)}`;
+      return `
+        <div class="flex flex-col items-center gap-1.5 min-w-0" title="${formatDay(day.date)}: ${formatRupiah(day.sales)}">
+          <span class="text-[11px] font-semibold ${day.sales > 0 ? "text-slate-700" : "text-slate-300"} tabular-nums truncate">
+            ${formatShortNominal(day.sales)}
+          </span>
+          <div class="w-full max-w-[34px] h-28 rounded-lg bg-slate-100/90 flex items-end p-0.5 overflow-hidden">
+            <div class="w-full rounded-md ${barColor} transition-all" style="height: ${pct}%"></div>
+          </div>
+          <div class="text-center leading-tight">
+            <div class="text-[11px] font-semibold ${isToday ? "text-sky-600" : "text-slate-600"} tabular-nums">${dayLabel}</div>
+            <div class="text-[11px] text-slate-400">${monthLabel}</div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
 
   const totalCount = report.completedOrders + report.cancelledOrders + report.activeOrders;
   const completionRate = totalCount > 0 ? Math.round((report.completedOrders / totalCount) * 100) : 0;
+  const avgDaily = report.totalCompletedSales / Math.max(report.dailySales.length, 1);
 
-  performanceEl.innerHTML = `
-    <div class="performance-row"><span>Tingkat penyelesaian</span><strong>${completionRate}%</strong></div>
-    <div class="performance-row"><span>Pesanan aktif</span><strong>${report.activeOrders}</strong></div>
-    <div class="performance-row"><span>Omzet rata-rata harian</span><strong>${formatRupiah(report.totalCompletedSales / Math.max(report.dailySales.length, 1))}</strong></div>
-  `;
+  const rows = [
+    { label: "Tingkat Penyelesaian", value: `${completionRate}%`, cls: "text-emerald-600" },
+    { label: "Rata-rata Nilai Pesanan", value: formatRupiah(report.averageCompletedOrder), cls: "text-slate-800" },
+    { label: "Rata-rata Omzet Harian", value: formatRupiah(avgDaily), cls: "text-sky-600" },
+    { label: "Pesanan Masih Aktif", value: `${report.activeOrders} antrean`, cls: "text-amber-600" }
+  ];
+
+  performanceEl.innerHTML = rows
+    .map(
+      (r) => `
+        <div class="flex items-center justify-between py-2.5">
+          <span class="text-slate-500">${r.label}</span>
+          <strong class="font-semibold ${r.cls} tabular-nums">${r.value}</strong>
+        </div>
+      `
+    )
+    .join("");
 }
 
 async function loadReport() {
@@ -79,6 +115,6 @@ async function loadReport() {
   }
 }
 
-mountTopBar(document.getElementById("topbar-root"), { subtitle: "Laporan" });
+mountTopBar(document.getElementById("topbar-root"), { subtitle: "Laporan Penjualan" });
 mountBottomNav(document.getElementById("bottomnav-root"), "laporan");
 loadReport();

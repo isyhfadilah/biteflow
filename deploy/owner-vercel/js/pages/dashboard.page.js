@@ -5,15 +5,17 @@ import { showToast } from "/components/atoms/Toast.js";
 
 const metricsEl = document.getElementById("dashboard-metrics");
 const stockEl = document.getElementById("dashboard-stock");
+const stockBadgeEl = document.getElementById("dashboard-stock-badge");
 const activityEl = document.getElementById("dashboard-activity");
 const menuEl = document.getElementById("dashboard-menu");
 const revenueEl = document.getElementById("reference-revenue");
+const datePillEl = document.getElementById("dashboard-date-pill");
 
-function metricCard(label, value, tone = "") {
+function heroMetricTile(label, value) {
   return `
-    <div class="rounded-xl bg-white/15 px-2.5 py-2 border border-white/15 ${tone}">
+    <div class="rounded-xl bg-white/15 border border-white/20 px-2.5 py-2">
       <span class="block text-[11px] text-sky-100 font-medium leading-tight">${label}</span>
-      <strong class="block text-sm font-semibold text-white tabular-nums mt-0.5">${value}</strong>
+      <strong class="block font-display text-base font-semibold text-white tabular-nums mt-0.5 leading-tight">${value}</strong>
     </div>
   `;
 }
@@ -32,59 +34,86 @@ function renderDashboard(summary, movements) {
   const usagePercent = initialOrHighest > 0
     ? Math.min(100, Math.round((usedGrams / initialOrHighest) * 100))
     : 0;
+  const lowStock = summary.mainStock.availableGrams <= 2000;
+
+  if (datePillEl && summary.date) {
+    datePillEl.textContent = new Date(`${summary.date}T00:00:00`).toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "short"
+    });
+  }
 
   revenueEl.textContent = formatRupiah(summary.totalOrderValueToday);
   metricsEl.innerHTML =
-    metricCard("Selesai", status.selesai) +
-    metricCard("Antrean Aktif", active) +
-    metricCard("Dibatalkan", status.dibatalkan);
+    heroMetricTile("Selesai", status.selesai) +
+    heroMetricTile("Aktif", active) +
+    heroMetricTile("Batal", status.dibatalkan);
 
-  const lowStock = summary.mainStock.availableGrams <= 2000;
+  if (stockBadgeEl) {
+    stockBadgeEl.innerHTML = lowStock
+      ? `<span class="badge badge-Dibatalkan">Menipis</span>`
+      : `<span class="badge badge-Selesai">Aman</span>`;
+  }
 
   stockEl.innerHTML = `
-    <div class="reference-stock-row">
-      <span>Total stok bahan baku</span>
-      <strong>${summary.mainStock.availableKilograms} kg</strong>
-    </div>
-    <div class="reference-progress-block">
-      <div class="reference-progress-copy">
-        <span>Status persediaan</span>
-        <strong>${lowStock ? "Menipis" : "Aman"}</strong>
+    <div class="flex items-baseline justify-between">
+      <div>
+        <div class="font-display text-lg font-bold text-slate-900 tabular-nums leading-tight">
+          ${summary.mainStock.availableKilograms} kg
+        </div>
+        <div class="text-[11px] text-slate-400 tabular-nums mt-0.5">
+          ${summary.mainStock.availableGrams.toLocaleString("id-ID")} gram tersisa
+        </div>
       </div>
-      <div class="reference-progress-track"><div class="${lowStock ? "is-low" : ""}" style="width:${Math.min(100, Math.max(8, usagePercent))}%"></div></div>
-      <div class="reference-progress-meta">
-        <span>Pemakaian bahan baku</span>
-        <strong>${usagePercent}%</strong>
+      <div class="text-right">
+        <div class="text-[11px] text-slate-400">Terpakai</div>
+        <div class="text-xs font-semibold ${lowStock ? "text-rose-600" : "text-sky-600"} tabular-nums mt-0.5">${usagePercent}%</div>
       </div>
     </div>
-    <div class="reference-stock-info">
-      <span>Rata-rata nilai pesanan</span>
-      <strong>${formatRupiah(average)}</strong>
+
+    <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+      <div class="h-full rounded-full transition-all ${lowStock ? "bg-rose-500" : "bg-sky-500"}"
+           style="width: ${Math.min(100, Math.max(usagePercent > 0 ? 6 : 0, usagePercent))}%"></div>
+    </div>
+
+    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+      <span class="text-slate-500">Rata-rata nilai pesanan</span>
+      <span class="font-semibold text-slate-800 tabular-nums">${formatRupiah(average)}</span>
     </div>
   `;
 
   menuEl.innerHTML = summary.portions
-    .map((portion) => `
-      <div class="reference-menu-item">
-        <span>${portion.name.replace("Cimol ", "")}</span>
-        <strong>${portion.estimatedMaxPortions}</strong>
-        <small>${portion.estimatedMaxPortions <= 10 ? "Terbatas" : "Tersedia"}</small>
-      </div>
-    `)
+    .map((portion) => {
+      const limited = portion.estimatedMaxPortions <= 10;
+      return `
+        <div class="surface-card rounded-xl p-3 text-center">
+          <div class="text-[11px] font-medium text-slate-500">${portion.name.replace("Cimol ", "")}</div>
+          <div class="font-display text-lg font-semibold ${limited ? "text-rose-600" : "text-amber-600"} tabular-nums mt-0.5">
+            ${portion.estimatedMaxPortions}
+          </div>
+          <div class="text-[11px] ${limited ? "text-rose-500 font-medium" : "text-slate-400"}">
+            ${limited ? "Terbatas" : `porsi · ${portion.doughGramsPerPortion}g`}
+          </div>
+        </div>
+      `;
+    })
     .join("");
 
-  const statusRows = [
-    ["Menunggu", status.menunggu, "waiting"],
-    ["Diproses", status.diproses, "processing"],
-    ["Selesai", status.selesai, "done"]
+  const statusCards = [
+    { label: "Menunggu", value: status.menunggu, bg: "bg-sky-50/80 border-sky-200/70", text: "text-sky-700" },
+    { label: "Diproses", value: status.diproses, bg: "bg-amber-50/80 border-amber-200/70", text: "text-amber-700" },
+    { label: "Selesai", value: status.selesai, bg: "bg-emerald-50/80 border-emerald-200/70", text: "text-emerald-700" }
   ];
-  activityEl.innerHTML = statusRows
-    .map(([label, value, tone]) => `
-      <div class="reference-status-row ${tone}">
-        <span>${label}</span>
-        <strong>${value}</strong>
-      </div>
-    `)
+
+  activityEl.innerHTML = statusCards
+    .map(
+      (s) => `
+        <div class="rounded-xl border ${s.bg} p-2.5 text-center">
+          <div class="text-[11px] font-medium ${s.text}">${s.label}</div>
+          <div class="font-display text-lg font-bold ${s.text} tabular-nums mt-0.5">${s.value}</div>
+        </div>
+      `
+    )
     .join("");
 }
 
