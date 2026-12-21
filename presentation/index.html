@@ -231,6 +231,25 @@
         notesPanel.hidden = !open;
         notesToggle.setAttribute('aria-expanded', String(open));
       }
+      let noteDrag = null;
+      notesHandle.addEventListener('pointerdown', event => {
+        if (event.target.closest('button')) return;
+        const rect = notesPanel.getBoundingClientRect();
+        notesPanel.style.left = `${rect.left}px`;
+        notesPanel.style.top = `${rect.top}px`;
+        notesPanel.style.right = 'auto';
+        noteDrag = { x: event.clientX, y: event.clientY, left: rect.left, top: rect.top };
+        notesHandle.setPointerCapture(event.pointerId);
+      });
+      notesHandle.addEventListener('pointermove', event => {
+        if (!noteDrag) return;
+        const left = Math.max(0, Math.min(innerWidth - notesPanel.offsetWidth, noteDrag.left + event.clientX - noteDrag.x));
+        const top = Math.max(0, Math.min(innerHeight - notesPanel.offsetHeight, noteDrag.top + event.clientY - noteDrag.y));
+        notesPanel.style.left = `${left}px`;
+        notesPanel.style.top = `${top}px`;
+      });
+      notesHandle.addEventListener('pointerup', () => { noteDrag = null; });
+      notesHandle.addEventListener('pointercancel', () => { noteDrag = null; });
       async function toggleFullscreen() {
         if (document.fullscreenElement) await document.exitFullscreen();
         else await document.documentElement.requestFullscreen();
