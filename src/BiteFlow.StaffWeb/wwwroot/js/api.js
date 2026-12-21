@@ -112,3 +112,24 @@ export async function apiFetch(path, options = {}) {
   }
   return data;
 }
+
+export function startLiveSync(callback, intervalMs = 4000) {
+  let inFlight = false;
+  const tick = async () => {
+    if (document.hidden || inFlight) return;
+    inFlight = true;
+    try {
+      await callback({ silent: true });
+    } catch {
+      // Abaikan error sementara saat polling background
+    } finally {
+      inFlight = false;
+    }
+  };
+
+  const timer = setInterval(tick, intervalMs);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) tick();
+  });
+  return () => clearInterval(timer);
+}

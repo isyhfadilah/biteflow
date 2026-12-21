@@ -1,4 +1,4 @@
-import { apiFetch, formatRupiah, getCachedJson } from "/js/api.js?v=2";
+import { apiFetch, formatRupiah, getCachedJson, startLiveSync } from "/js/api.js?v=3";
 import { mountTopBar } from "/components/organisms/TopBar.js?v=2";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
 import { showToast } from "/components/atoms/Toast.js";
@@ -37,10 +37,11 @@ function renderDashboard(summary, movements) {
   const lowStock = summary.mainStock.availableGrams <= 2000;
 
   if (datePillEl && summary.date) {
-    datePillEl.textContent = new Date(`${summary.date}T00:00:00`).toLocaleDateString("id-ID", {
+    const label = new Date(`${summary.date}T00:00:00`).toLocaleDateString("id-ID", {
       day: "numeric",
       month: "short"
     });
+    datePillEl.innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>Live · ${label}</span>`;
   }
 
   revenueEl.textContent = formatRupiah(summary.totalOrderValueToday);
@@ -117,11 +118,16 @@ function renderDashboard(summary, movements) {
     .join("");
 }
 
-async function loadDashboard() {
-  const cachedSummary = getCachedJson("/api/dashboard/today");
-  const cachedMovements = getCachedJson("/api/inventory/movements?limit=10");
-  if (cachedSummary && cachedMovements) {
-    renderDashboard(cachedSummary, cachedMovements);
+let lastSignature = "";
+
+async function loadDashboard({ silent = false } = {}) {
+  if (!silent) {
+    const cachedSummary = getCachedJson("/api/dashboard/today");
+    const cachedMovements = getCachedJson("/api/inventory/movements?limit=10");
+    if (cachedSummary && cachedMovements) {
+      lastSignature = JSON.stringify([cachedSummary, cachedMovements]);
+      renderDashboard(cachedSummary, cachedMovements);
+    }
   }
 
   try {
@@ -129,12 +135,17 @@ async function loadDashboard() {
       apiFetch("/api/dashboard/today"),
       apiFetch("/api/inventory/movements?limit=10")
     ]);
-    renderDashboard(summary, movements);
+    const sig = JSON.stringify([summary, movements]);
+    if (sig !== lastSignature) {
+      lastSignature = sig;
+      renderDashboard(summary, movements);
+    }
   } catch (error) {
-    showToast(error.message, "error");
+    if (!silent) showToast(error.message, "error");
   }
 }
 
 mountTopBar(document.getElementById("topbar-root"), { subtitle: "Dashboard Owner" });
 mountBottomNav(document.getElementById("bottomnav-root"), "dashboard");
 loadDashboard();
+startLiveSync(loadDashboard, 3000);

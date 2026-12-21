@@ -1,4 +1,4 @@
-import { apiFetch, formatTime, getCachedJson } from "/js/api.js?v=2";
+import { apiFetch, formatTime, getCachedJson, startLiveSync } from "/js/api.js?v=3";
 import { showToast } from "/components/atoms/Toast.js";
 import { Button } from "/components/atoms/Button.js";
 import { mountTopBar } from "/components/organisms/TopBar.js?v=2";
@@ -128,11 +128,16 @@ function renderOwnerInventory(overview, movementData) {
           .join("");
 }
 
-async function loadInventory() {
-  const cachedOverview = getCachedJson("/api/inventory");
-  const cachedMovements = getCachedJson("/api/inventory/movements?limit=15");
-  if (cachedOverview && cachedMovements) {
-    renderOwnerInventory(cachedOverview, cachedMovements);
+let lastSignature = "";
+
+async function loadInventory({ silent = false } = {}) {
+  if (!silent) {
+    const cachedOverview = getCachedJson("/api/inventory");
+    const cachedMovements = getCachedJson("/api/inventory/movements?limit=15");
+    if (cachedOverview && cachedMovements) {
+      lastSignature = JSON.stringify([cachedOverview, cachedMovements]);
+      renderOwnerInventory(cachedOverview, cachedMovements);
+    }
   }
 
   try {
@@ -140,9 +145,13 @@ async function loadInventory() {
       apiFetch("/api/inventory"),
       apiFetch("/api/inventory/movements?limit=15")
     ]);
-    renderOwnerInventory(overview, movementData);
+    const sig = JSON.stringify([overview, movementData]);
+    if (sig !== lastSignature) {
+      lastSignature = sig;
+      renderOwnerInventory(overview, movementData);
+    }
   } catch (err) {
-    showToast(err.message, "error");
+    if (!silent) showToast(err.message, "error");
   }
 }
 
@@ -155,3 +164,4 @@ stockCardEl.addEventListener("click", (e) => {
 mountTopBar(document.getElementById("topbar-root"), { subtitle: "Stok & Kuota" });
 mountBottomNav(document.getElementById("bottomnav-root"), "stok");
 loadInventory();
+startLiveSync(loadInventory, 3000);

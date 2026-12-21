@@ -1,4 +1,4 @@
-import { apiFetch, CURRENT_STAFF, getCachedJson } from "/js/api.js?v=3";
+import { apiFetch, CURRENT_STAFF, getCachedJson, startLiveSync } from "/js/api.js?v=4";
 import { showToast } from "/components/atoms/Toast.js";
 import { CimolMascot } from "/components/atoms/CimolMascots.js";
 import { OrderCard } from "/components/molecules/OrderCard.js";
@@ -14,22 +14,32 @@ const filtersEl = document.getElementById("queue-filters");
 const listEl = document.getElementById("queue-list");
 const confirmModal = createConfirmModal(document.getElementById("modal-root"));
 
-async function loadQueue() {
-  const cached = getCachedJson("/api/orders/queue");
-  if (cached) {
-    orders = cached;
-    renderStats();
-    renderFilters();
-    renderList();
+let lastQueueSig = "";
+
+async function loadQueue({ silent = false } = {}) {
+  if (!silent) {
+    const cached = getCachedJson("/api/orders/queue");
+    if (cached) {
+      lastQueueSig = JSON.stringify(cached);
+      orders = cached;
+      renderStats();
+      renderFilters();
+      renderList();
+    }
   }
 
   try {
-    orders = await apiFetch("/api/orders/queue");
-    renderStats();
-    renderFilters();
-    renderList();
+    const fresh = await apiFetch("/api/orders/queue");
+    const sig = JSON.stringify(fresh);
+    if (sig !== lastQueueSig) {
+      lastQueueSig = sig;
+      orders = fresh;
+      renderStats();
+      renderFilters();
+      renderList();
+    }
   } catch (err) {
-    showToast(err.message, "error");
+    if (!silent) showToast(err.message, "error");
   }
 }
 
@@ -130,3 +140,4 @@ listEl.addEventListener("click", async (e) => {
 mountTopBar(document.getElementById("topbar-root"), { subtitle: "Antrean Pesanan" });
 mountBottomNav(document.getElementById("bottomnav-root"), "antrean");
 loadQueue();
+startLiveSync(loadQueue, 4000);

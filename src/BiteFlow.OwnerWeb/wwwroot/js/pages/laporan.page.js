@@ -1,4 +1,4 @@
-import { apiFetch, formatRupiah, getCachedJson } from "/js/api.js?v=2";
+import { apiFetch, formatRupiah, getCachedJson, startLiveSync } from "/js/api.js?v=3";
 import { mountTopBar } from "/components/organisms/TopBar.js?v=2";
 import { mountBottomNav } from "/components/organisms/BottomNav.js";
 import { showToast } from "/components/atoms/Toast.js";
@@ -98,23 +98,35 @@ function renderReport(report) {
     .join("");
 }
 
-async function loadReport() {
+let lastSignature = "";
+
+async function loadReport({ silent = false } = {}) {
   const today = new Date();
   const from = new Date(today);
   from.setDate(today.getDate() - 6);
   const path = `/api/dashboard/report?from=${encodeURIComponent(isoDate(from))}&to=${encodeURIComponent(isoDate(today))}`;
 
-  const cached = getCachedJson(path);
-  if (cached) renderReport(cached);
+  if (!silent) {
+    const cached = getCachedJson(path);
+    if (cached) {
+      lastSignature = JSON.stringify(cached);
+      renderReport(cached);
+    }
+  }
 
   try {
     const report = await apiFetch(path);
-    renderReport(report);
+    const sig = JSON.stringify(report);
+    if (sig !== lastSignature) {
+      lastSignature = sig;
+      renderReport(report);
+    }
   } catch (error) {
-    showToast(error.message, "error");
+    if (!silent) showToast(error.message, "error");
   }
 }
 
 mountTopBar(document.getElementById("topbar-root"), { subtitle: "Laporan Penjualan" });
 mountBottomNav(document.getElementById("bottomnav-root"), "laporan");
 loadReport();
+startLiveSync(loadReport, 4000);
