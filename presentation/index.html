@@ -734,7 +734,7 @@
       <section
         class="slide bg-bf-bg flex flex-col justify-between p-14"
         data-title="4. Empat lapisan sistem BiteFlow"
-        data-notes="Setelah inti BiteFlow.Domain terbukti lulus tes, kita membungkusnya ke dalam solusi BiteFlow.sln berisi 4 lapisan agar siap berjalan sebagai aplikasi utuh. BiteFlow.Domain tetap murni di pusat tanpa dependensi database. BiteFlow.Application mengatur 4 fitur utama (AuthService, OrderService, InventoryService, OwnerDashboardService) beserta DTO. BiteFlow.Infrastructure mengimplementasikan repository dengan EF Core, memetakan Value Object memakai OwnsOne(), menyatukan transaksi atomik di BiteFlowDbContext (IUnitOfWork), dan menyiapkan DbSeeder otomatis (akun internal, 3 porsi, stok 15 kg). Lapisan terluar adalah BiteFlow.API (dengan ExceptionHandlingMiddleware) plus StaffWeb dan OwnerWeb."
+        data-notes="Setelah inti BiteFlow.Domain terbukti lulus tes, kita menyusun seluruh proyek ke dalam struktur folder BiteFlow.sln berisi 4 lapisan di bawah src/ dan satu proyek tes di tests/. Layer 01 BiteFlow.Domain tetap murni di pusat (Entities, ValueObjects, Services, Events) tanpa dependensi database. Layer 02 BiteFlow.Application mengatur alur fitur lewat 4 Service dan DTO. Layer 03 BiteFlow.Infrastructure mengimplementasikan Persistence EF Core (SQLite/PostgreSQL), mapping OwnsOne(), dan DbSeeder. Layer 04 menyajikan BiteFlow.API (Controllers & Middleware) bersama StaffWeb dan OwnerWeb. Di bawahnya, tests/BiteFlow.Domain.Tests menguji inti Domain secara terpisah."
       >
         <div class="flex items-start justify-between">
           <div>
@@ -746,42 +746,82 @@
           <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64"><use href="#bf-mark-blue"/></svg>
         </div>
 
-        <div class="grid grid-cols-12 gap-12 items-center my-auto">
-          <!-- Left 7 cols: Clean Stepped Stack -->
-          <div class="col-span-7 flex flex-col items-center space-y-3">
-            <div class="w-full rounded-xl bg-white border border-bf-border px-6 py-4 flex items-center justify-between">
-              <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-bf-muted">Layer 04 • Antarmuka</div>
-                <div class="text-base font-bold text-bf-ink">BiteFlow.API, StaffWeb, OwnerWeb</div>
+        <div class="grid grid-cols-12 gap-10 items-center my-auto">
+          <!-- Left 7 cols: Real Project Folder Tree Color-Coded by 4 Layers -->
+          <div class="col-span-7 bg-white rounded-2xl border border-bf-border overflow-hidden">
+            <div class="px-5 py-2.5 bg-bf-bg border-b border-bf-border flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-bf-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+                <span class="text-xs font-extrabold text-bf-ink">BiteFlow.sln</span>
               </div>
-              <span class="text-xs font-semibold text-bf-secondary">REST &amp; Web</span>
+              <span class="text-[11px] font-semibold text-bf-muted">Struktur Folder Proyek</span>
             </div>
 
-            <div class="w-[92%] rounded-xl bg-white border border-bf-border px-6 py-4 flex items-center justify-between">
+            <div class="px-5 py-3.5 space-y-2.5">
+              <!-- src/ -->
               <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-bf-goldDark">Layer 03 • Penyimpanan</div>
-                <div class="text-base font-bold text-bf-ink">BiteFlow.Infrastructure</div>
-              </div>
-              <span class="text-xs font-semibold text-bf-secondary">EF Core • SQLite / PostgreSQL</span>
-            </div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-bf-muted mb-1.5">src/</div>
+                <div class="border-l-2 border-bf-border pl-3.5 space-y-1.5">
+                  <!-- Layer 01 -->
+                  <div class="rounded-xl bg-bf-primary text-white px-3.5 py-2.5 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-sm font-extrabold leading-tight">BiteFlow.Domain/</div>
+                      <div class="text-[11px] text-sky-100 font-medium truncate">Entities • ValueObjects • Services • Events</div>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-md bg-white text-bf-primary text-[11px] font-extrabold shrink-0">Layer 01 • Inti</span>
+                  </div>
 
-            <div class="w-[84%] rounded-xl bg-bf-primarySoft border border-bf-primaryBorder px-6 py-4 flex items-center justify-between">
-              <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-bf-primaryDark">Layer 02 • Alur Fitur</div>
-                <div class="text-base font-bold text-bf-ink">BiteFlow.Application</div>
-              </div>
-              <span class="text-xs font-semibold text-bf-primaryDark">4 Services &amp; DTO</span>
-            </div>
+                  <!-- Layer 02 -->
+                  <div class="rounded-xl bg-bf-primarySoft border border-bf-primaryBorder px-3.5 py-2 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold text-bf-ink leading-tight">BiteFlow.Application/</div>
+                      <div class="text-[11px] text-bf-primaryDark font-medium truncate">Services • DTOs • Mappings</div>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-md bg-white text-bf-primaryDark text-[11px] font-bold shrink-0">Layer 02</span>
+                  </div>
 
-            <div class="w-[76%] rounded-xl bg-bf-primary text-white px-6 py-5 flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64"><use href="#bf-mark-white"/></svg>
-                <div>
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-sky-100">Layer 01 • Inti DDD</div>
-                  <div class="text-lg font-extrabold">BiteFlow.Domain</div>
+                  <!-- Layer 03 -->
+                  <div class="rounded-xl bg-bf-bg border border-bf-border px-3.5 py-2 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold text-bf-ink leading-tight">BiteFlow.Infrastructure/</div>
+                      <div class="text-[11px] text-bf-secondary font-medium truncate">Persistence • Repositories</div>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-md bg-bf-goldSoft text-bf-goldDark text-[11px] font-bold shrink-0">Layer 03</span>
+                  </div>
+
+                  <!-- Layer 04: API -->
+                  <div class="rounded-xl bg-white border border-bf-border px-3.5 py-2 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold text-bf-ink leading-tight">BiteFlow.API/</div>
+                      <div class="text-[11px] text-bf-secondary font-medium truncate">Controllers • Middleware</div>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-bf-secondary text-[11px] font-bold shrink-0">Layer 04</span>
+                  </div>
+
+                  <!-- Layer 04: Web Apps -->
+                  <div class="rounded-xl bg-white border border-bf-border px-3.5 py-2 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold text-bf-ink leading-tight">BiteFlow.StaffWeb/ &amp; OwnerWeb/</div>
+                      <div class="text-[11px] text-bf-secondary font-medium truncate">Pages (Razor Pages • Tailwind CSS)</div>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-bf-secondary text-[11px] font-bold shrink-0">Layer 04</span>
+                  </div>
                 </div>
               </div>
-              <span class="px-2.5 py-1 rounded-md bg-white text-bf-primary text-xs font-bold">0 Dependencies</span>
+
+              <!-- tests/ -->
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-bf-muted mb-1.5">tests/</div>
+                <div class="border-l-2 border-emerald-200 pl-3.5">
+                  <div class="rounded-xl bg-bf-successSoft border border-emerald-200 px-3.5 py-2 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold text-bf-ink leading-tight">BiteFlow.Domain.Tests/</div>
+                      <div class="text-[11px] text-bf-success font-semibold truncate">BusinessRulesTests (8 / 8 lulus)</div>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-md bg-bf-success text-white text-[11px] font-bold shrink-0">Uji Inti</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
