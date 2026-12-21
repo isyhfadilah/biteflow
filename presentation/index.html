@@ -173,6 +173,7 @@
     <span id="counter">01 / 11</span>
     <button id="next" type="button" aria-label="Slide berikutnya">Berikutnya →</button>
     <button id="notes-toggle" type="button" aria-pressed="false" title="Tampilkan Speaker Notes (N)">Speaker Notes</button>
+    <button id="fullscreen" type="button" aria-pressed="false" title="Tampilkan layar penuh (F)">Full Slide</button>
     <button id="print" type="button" title="Cetak slide atau simpan PDF (P)">PDF</button>
   </nav>
   <script>
@@ -182,6 +183,7 @@
       const counter = document.getElementById('counter');
       const notesContent = document.getElementById('notes-content');
       const notesToggle = document.getElementById('notes-toggle');
+      const fullscreenButton = document.getElementById('fullscreen');
       let current = Math.min(slides.length - 1, Math.max(0, Number(location.hash.match(/^#slide-(\d+)$/)?.[1] || 1) - 1));
 
       function fit() {
@@ -203,10 +205,21 @@
         notesToggle.setAttribute('aria-pressed', String(document.body.classList.contains('notes-open')));
         fit();
       }
+      async function toggleFullscreen() {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      }
       document.getElementById('prev').addEventListener('click', () => show(current - 1));
       document.getElementById('next').addEventListener('click', () => show(current + 1));
       document.getElementById('print').addEventListener('click', () => window.print());
       notesToggle.addEventListener('click', toggleNotes);
+      fullscreenButton.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', () => {
+        const active = Boolean(document.fullscreenElement);
+        fullscreenButton.setAttribute('aria-pressed', String(active));
+        fullscreenButton.textContent = active ? 'Keluar Full' : 'Full Slide';
+        fit();
+      });
       window.addEventListener('resize', fit);
       window.addEventListener('hashchange', () => {
         const index = Number(location.hash.match(/^#slide-(\d+)$/)?.[1]);
@@ -216,6 +229,7 @@
         if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); show(current + 1); }
         if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
         if (event.key.toLowerCase() === 'n') toggleNotes();
+        if (event.key.toLowerCase() === 'f') toggleFullscreen();
         if (event.key.toLowerCase() === 'p') window.print();
       });
       let touchX = 0;
