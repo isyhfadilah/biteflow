@@ -238,8 +238,8 @@
       <p class="eyebrow">05 · Koordinasi domain</p>
       <h2>OrderDomainService menjaga <span class="accent">pesanan dan stok sejalan.</span></h2>
       <div class="content"><div class="coord-layout">
-        <div class="coord-step"><span>SAAT PESANAN MASUK</span><strong>Pesanan tercatat</strong><p>Stok −400 gram</p></div>
-        <div class="coord-step"><span>SAAT PESANAN BATAL</span><strong>Status berubah</strong><p>Stok +400 gram</p></div>
+        <div class="coord-step"><span>SAAT PESANAN MASUK</span><strong>Pesanan tercatat</strong><p>Contoh: stok −400 gram</p></div>
+        <div class="coord-step"><span>SAAT PESANAN BATAL</span><strong>Status berubah</strong><p>Contoh: stok +400 gram</p></div>
         <div class="coord-note">OrderDomainService memastikan perubahan pada pesanan dan stok berjalan bersama.</div>
       </div></div>
       <aside class="speaker-notes"><p>Saat kasir menerima pesanan, dua aggregate harus berubah bersama: Order terbentuk dan adonan berkurang. OrderDomainService menyusun item, mengecek kecukupan stok, memanggil ReduceGrams, lalu menyiapkan pesanan untuk penyimpanan. Saat pembatalan, service memanggil Cancel, RestoreGrams, dan MarkStockRestored. Tanda terakhir mencegah stok kembali dua kali. OrderService di lapisan Application kemudian menyimpan Order, CimolStock, dan StockMovement lewat satu unit of work. Inilah alasan service tersebut muncul dari aturan lintas objek, bukan sekadar karena diagram memiliki dua kotak.</p></aside>
