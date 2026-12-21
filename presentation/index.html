@@ -22,8 +22,8 @@
     .slide.cover { background: #f6f8fb; }
     .slide.cover::before { display: none; }
     .eyebrow { margin: 0 0 18px; color: #64748b; font-size: 14px; font-weight: 700; letter-spacing: .02em; }
-    h1, h2 { margin: 0; max-width: 1060px; font-weight: 800; letter-spacing: -.035em; line-height: 1.18; }
-    h1 { font-size: 58px; line-height: 1.12; }
+    h1, h2 { margin: 0; max-width: 1060px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+    h1 { font-size: 58px; line-height: 1.12; font-weight: 800; }
     h2 { font-size: 42px; }
     .slide:not(.cover):not(.showcase-slide) h2 .accent { color: inherit; }
     .slide.diagram-slide h2, .slide.showcase-slide h2 { font-size: 40px; }
@@ -100,6 +100,18 @@
     .status-cancel { width: fit-content; margin: 38px auto 0; padding: 12px 18px; border-left: 4px solid #e11d48; background: #fff1f2; color: #9f1239; font-size: 18px; font-weight: 700; }
     .closing-line { max-width: 900px; font-size: 36px; line-height: 1.35; font-weight: 700; letter-spacing: -.025em; text-align: left; }
     .closing-line em { font-style: normal; color: #1d7bd0; }
+    .coord-layout { width: 100%; max-width: 940px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; align-items: start; }
+    .coord-step { padding: 18px 0 20px; border-top: 2px solid #0f172a; }
+    .coord-step span { display: block; color: #64748b; font-size: 14px; font-weight: 700; }
+    .coord-step strong { display: block; margin: 15px 0 8px; font-size: 28px; line-height: 1.25; }
+    .coord-step p { margin: 0; color: #1d7bd0; font: 700 19px 'JetBrains Mono', monospace; }
+    .coord-note { grid-column: 1 / -1; margin-top: 38px; padding-left: 22px; border-left: 4px solid #f59e0b; color: #475569; font-size: 22px; line-height: 1.4; }
+    .clients-layout { width: 100%; max-width: 970px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .client-column { padding: 25px 0; border-top: 2px solid #0f172a; border-bottom: 1px solid #e4ebf2; }
+    .client-column small { display: block; color: #1d7bd0; font-size: 15px; font-weight: 700; }
+    .client-column strong { display: block; margin: 17px 0; font-size: 31px; line-height: 1.25; }
+    .client-column p { margin: 0; color: #475569; font-size: 19px; }
+    .clients-shared { grid-column: 1 / -1; margin-top: 10px; padding: 20px 26px; background: #ecf6ff; color: #1d7bd0; font-size: 20px; font-weight: 700; text-align: center; }
     .showcase-content { flex: 1; display: flex; align-items: center; justify-content: center; gap: 44px; padding-top: 12px; }
     .phone-group { width: 330px; }
     .phone-label { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: #475569; font-size: 19px; font-weight: 800; }
@@ -225,7 +237,11 @@
     <section class="slide" data-title="OrderDomainService menjaga pesanan dan stok sejalan">
       <p class="eyebrow">05 · Koordinasi domain</p>
       <h2>OrderDomainService menjaga <span class="accent">pesanan dan stok sejalan.</span></h2>
-      <div class="content"><div class="diagram"><div class="node"><code>Order</code></div><div class="arrow">←</div><div class="node gold"><code>OrderDomainService</code></div><div class="arrow">→</div><div class="node green"><code>CimolStock</code></div></div></div>
+      <div class="content"><div class="coord-layout">
+        <div class="coord-step"><span>SAAT PESANAN MASUK</span><strong>Pesanan tercatat</strong><p>Stok −400 gram</p></div>
+        <div class="coord-step"><span>SAAT PESANAN BATAL</span><strong>Status berubah</strong><p>Stok +400 gram</p></div>
+        <div class="coord-note">OrderDomainService memastikan perubahan pada pesanan dan stok berjalan bersama.</div>
+      </div></div>
       <aside class="speaker-notes"><p>Saat kasir menerima pesanan, dua aggregate harus berubah bersama: Order terbentuk dan adonan berkurang. OrderDomainService menyusun item, mengecek kecukupan stok, memanggil ReduceGrams, lalu menyiapkan pesanan untuk penyimpanan. Saat pembatalan, service memanggil Cancel, RestoreGrams, dan MarkStockRestored. Tanda terakhir mencegah stok kembali dua kali. OrderService di lapisan Application kemudian menyimpan Order, CimolStock, dan StockMovement lewat satu unit of work. Inilah alasan service tersebut muncul dari aturan lintas objek, bukan sekadar karena diagram memiliki dua kotak.</p></aside>
     </section>
 
@@ -266,7 +282,11 @@
     <section class="slide" data-title="Dua web berbagi aturan dari API yang sama">
       <p class="eyebrow">09 · Pakai di produk</p>
       <h2>Dua web berbagi aturan dari <span class="accent">API yang sama.</span></h2>
-      <div class="content"><div class="diagram"><div class="node">Web karyawan</div><div class="arrow">→</div><div class="node gold">API BiteFlow</div><div class="arrow">←</div><div class="node green">Web owner</div></div></div>
+      <div class="content"><div class="clients-layout">
+        <div class="client-column"><small>STAFFWEB / KARYAWAN</small><strong>Catat pesanan.<br>Jalankan antrean.</strong><p>Kasir melihat pekerjaan hari ini.</p></div>
+        <div class="client-column"><small>OWNERWEB / OWNER</small><strong>Pantau omzet.<br>Periksa persediaan.</strong><p>Owner membaca kondisi usaha.</p></div>
+        <div class="clients-shared">Keduanya memakai aturan yang sama lewat BiteFlow API.</div>
+      </div></div>
       <aside class="speaker-notes"><p>Karyawan memakai StaffWeb untuk mencatat pesanan, melihat antrean, dan mengelola stok. Owner memakai OwnerWeb untuk melihat dashboard, laporan, dan persediaan. Keduanya mengakses API yang menjalankan use case pada Application dan aturan pada Domain. Dashboard owner terutama membaca serta merangkum data; ia tidak otomatis membutuhkan aggregate baru. Pembagian dua web mengikuti kebutuhan pengguna, bukan berarti kita punya dua model aturan bisnis yang terpisah.</p></aside>
     </section>
 
