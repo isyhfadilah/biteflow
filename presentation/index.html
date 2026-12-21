@@ -102,7 +102,6 @@
           <img class="cover-ball" src="assets/cimol-ball.png" alt="">
         </div>
       </div>
-      <div class="note-hint">Tekan N untuk membuka Speaker Notes</div>
       <aside class="speaker-notes"><p>Buka dengan pertanyaan: kenapa project ini punya Order, CimolStock, dan OrderDomainService? Jawabannya berasal dari cara usaha mencatat pesanan, menjaga stok, dan melayani antrean. Activity diagram membantu kita melihat proses itu, tetapi tidak otomatis menghasilkan class. Kita tetap perlu menguji tiap keputusan terhadap aturan usaha dan implementasi.</p></aside>
     </section>
 
@@ -202,45 +201,35 @@
       const stage = document.getElementById('stage');
       const counter = document.getElementById('counter');
       const notesToggle = document.getElementById('notes-toggle');
+      const notesPanel = document.getElementById('notes-panel');
+      const notesTitle = document.getElementById('notes-title');
+      const notesBody = document.getElementById('notes-body');
+      const notesHandle = document.getElementById('notes-handle');
       const fullscreenButton = document.getElementById('fullscreen');
-      if (new URLSearchParams(location.search).has('preview')) document.body.classList.add('preview');
-      let notesWindow = null;
       let current = Math.min(slides.length - 1, Math.max(0, Number(location.hash.match(/^#slide-(\d+)$/)?.[1] || 1) - 1));
 
       function fit() {
         const viewport = document.getElementById('viewport');
-        const gutter = document.body.classList.contains('preview') ? 0 : 48;
-        const scale = Math.min((viewport.clientWidth - gutter) / 1280, (viewport.clientHeight - gutter) / 720);
+        const scale = Math.min((viewport.clientWidth - 48) / 1280, (viewport.clientHeight - 48) / 720);
         stage.style.transform = `scale(${Math.max(.2, scale)})`;
       }
       function show(index) {
         current = Math.min(slides.length - 1, Math.max(0, index));
         slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
         counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-        sendPresenterState();
+        updateNotes();
         document.getElementById('prev').disabled = current === 0;
         document.getElementById('next').disabled = current === slides.length - 1;
         history.replaceState(null, '', `#slide-${current + 1}`);
       }
-      function sendPresenterState() {
-        if (!notesWindow || notesWindow.closed) return;
-        notesWindow.postMessage({
-          app: 'biteflow-presenter',
-          type: 'state',
-          current: current + 1,
-          total: slides.length,
-          title: slides[current].dataset.title,
-          nextTitle: slides[current + 1]?.dataset.title || null,
-          notes: slides[current].querySelector('.speaker-notes').innerHTML
-        }, '*');
+      function updateNotes() {
+        notesTitle.textContent = `${current + 1} / ${slides.length} · ${slides[current].dataset.title}`;
+        notesBody.innerHTML = slides[current].querySelector('.speaker-notes').innerHTML;
       }
-      function openNotes() {
-        if (!notesWindow || notesWindow.closed) {
-          notesWindow = window.open('presenter.html', 'biteflow-presenter', 'width=1060,height=780');
-        } else {
-          sendPresenterState();
-          notesWindow.focus();
-        }
+      function toggleNotes(force) {
+        const open = typeof force === 'boolean' ? force : notesPanel.hidden;
+        notesPanel.hidden = !open;
+        notesToggle.setAttribute('aria-expanded', String(open));
       }
       async function toggleFullscreen() {
         if (document.fullscreenElement) await document.exitFullscreen();
@@ -249,18 +238,14 @@
       document.getElementById('prev').addEventListener('click', () => show(current - 1));
       document.getElementById('next').addEventListener('click', () => show(current + 1));
       document.getElementById('print').addEventListener('click', () => window.print());
-      notesToggle.addEventListener('click', openNotes);
-      window.addEventListener('message', event => {
-        if (event.source !== notesWindow || event.data?.app !== 'biteflow-presenter') return;
-        if (event.data.type === 'ready') sendPresenterState();
-        if (event.data.type === 'previous') show(current - 1);
-        if (event.data.type === 'next') show(current + 1);
-      });
+      notesToggle.addEventListener('click', () => toggleNotes());
+      document.getElementById('notes-close').addEventListener('click', () => toggleNotes(false));
       fullscreenButton.addEventListener('click', toggleFullscreen);
       document.addEventListener('fullscreenchange', () => {
         const active = Boolean(document.fullscreenElement);
         fullscreenButton.setAttribute('aria-pressed', String(active));
-        fullscreenButton.textContent = active ? 'Keluar Full' : 'Full Slide';
+        fullscreenButton.setAttribute('aria-label', active ? 'Keluar layar penuh' : 'Layar penuh');
+        fullscreenButton.title = active ? 'Keluar Full (F)' : 'Full Slide (F)';
         fit();
       });
       window.addEventListener('resize', fit);
@@ -271,7 +256,8 @@
       window.addEventListener('keydown', event => {
         if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); show(current + 1); }
         if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
-        if (event.key.toLowerCase() === 'n') openNotes();
+        if (event.key === 'Escape') toggleNotes(false);
+        if (event.key.toLowerCase() === 'n') toggleNotes();
         if (event.key.toLowerCase() === 'f') toggleFullscreen();
         if (event.key.toLowerCase() === 'p') window.print();
       });
