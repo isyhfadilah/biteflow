@@ -87,6 +87,16 @@
     .test-case { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 16px; padding: 20px 30px; border-top: 1px solid #e4ebf2; font-size: 23px; font-weight: 700; }
     .test-case .check { color: #15803d; font-size: 30px; }
     .test-case small { color: #15803d; font-size: 17px; }
+    .status-layout { width: 100%; }
+    .status-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; position: relative; }
+    .status-track::before { content: ''; position: absolute; z-index: 0; left: 15%; right: 15%; top: 38px; height: 5px; background: #bae0fd; }
+    .status-step { position: relative; z-index: 1; text-align: center; }
+    .status-dot { width: 80px; height: 80px; margin: 0 auto 18px; display: grid; place-items: center; border: 5px solid #2b90e8; border-radius: 50%; background: #ffffff; color: #1d7bd0; font: 800 27px 'JetBrains Mono', monospace; }
+    .status-step:nth-child(2) .status-dot { border-color: #f59e0b; color: #b45309; }
+    .status-step:nth-child(3) .status-dot { border-color: #16a34a; color: #15803d; }
+    .status-step strong { display: block; font-size: 28px; }
+    .status-step p { margin: 9px 0 0; color: #475569; font-size: 18px; }
+    .status-cancel { width: fit-content; margin: 38px auto 0; padding: 14px 24px; border: 2px solid #fecdd3; border-radius: 14px; background: #fff1f2; color: #9f1239; font-size: 21px; font-weight: 700; }
     .closing-line { max-width: 900px; font-size: 40px; line-height: 1.3; font-weight: 800; letter-spacing: -.035em; text-align: center; }
     .closing-line em { font-style: normal; color: #1d7bd0; }
     .showcase-content { flex: 1; display: flex; align-items: center; justify-content: center; gap: 44px; padding-top: 12px; }
@@ -221,7 +231,11 @@
     <section class="slide" data-title="Aturan status mencegah langkah keliru">
       <p class="eyebrow">06 · Jaga transisi</p>
       <h2>Aturan status mencegah <span class="accent">langkah keliru.</span></h2>
-      <div class="content"><div class="diagram"><div class="node">Menunggu</div><div class="arrow">→</div><div class="node gold">Diproses</div><div class="arrow">→</div><div class="node green">Selesai</div></div></div>
+      <div class="content"><div class="status-layout"><div class="status-track">
+        <div class="status-step"><div class="status-dot">1</div><strong>Menunggu</strong><p>Kasir mencatat pesanan.</p></div>
+        <div class="status-step"><div class="status-dot">2</div><strong>Diproses</strong><p>Koki mengambil antrean.</p></div>
+        <div class="status-step"><div class="status-dot">3</div><strong>Selesai</strong><p>Pesanan siap diserahkan.</p></div>
+      </div><div class="status-cancel">Batal hanya boleh dari Menunggu → stok kembali.</div></div></div>
       <aside class="speaker-notes"><p>Diagram menunjukkan koki mengambil pesanan dari antrean sebelum pesanan selesai. Karena itu Order.StartProcessing hanya menerima status Menunggu, dan Order.Complete hanya menerima Diproses. Order.Cancel juga hanya boleh saat Menunggu, yaitu sebelum proses dimulai. Jika ada permintaan Complete langsung dari Menunggu atau Cancel setelah Diproses, domain melempar DomainException. Urutan ini menjaga aturan yang sama walaupun nanti tampilan web berubah.</p></aside>
     </section>
 
