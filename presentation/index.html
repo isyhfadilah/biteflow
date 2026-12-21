@@ -175,16 +175,27 @@
       <div class="content"><div class="cards"><div class="card"><span class="num">01</span><strong>Gambar proses kerja nyata.</strong></div><div class="card"><span class="num">02</span><strong>Temukan identitas, nilai, dan aturan.</strong></div><div class="card"><span class="num">03</span><strong>Cocokkan model dengan kode dan tes.</strong></div></div></div>
       <aside class="speaker-notes"><p>Tutup dengan menegaskan proses penalarannya. Activity diagram membuat alur dan percabangan terlihat. Kita bertanya: benda mana yang punya identitas dan riwayat, nilai mana yang punya validasi, aksi mana yang mengubah benda itu, dan aksi mana yang menyentuh beberapa aggregate. Jawabannya kita cocokkan dengan kebutuhan nyata, lalu wujudkan sebagai domain model dan tes. Repo menunjukkan hubungan diagram, presentasi, dan kode saat ini; repo tidak membuktikan urutan historis apakah diagram dibuat sebelum implementasi.</p></aside>
     </section>
-  </div></main>
+  </div>
+    <aside id="notes-panel" aria-label="Speaker Notes" hidden>
+      <div class="notes-head" id="notes-handle">
+        <div><strong>Speaker Notes</strong><span id="notes-title"></span></div>
+        <button id="notes-close" type="button" aria-label="Tutup Speaker Notes" title="Tutup">×</button>
+      </div>
+      <div id="notes-body"></div>
+    </aside>
+  </main>
 
-  <nav id="controls" aria-label="Kontrol presentasi">
-    <button id="prev" type="button" aria-label="Slide sebelumnya">← Sebelumnya</button>
-    <span id="counter">01 / 11</span>
-    <button id="next" type="button" aria-label="Slide berikutnya">Berikutnya →</button>
-    <button id="notes-toggle" type="button" title="Buka tampilan presenter (N)">Presenter View ↗</button>
-    <button id="fullscreen" type="button" aria-pressed="false" title="Tampilkan layar penuh (F)">Full Slide</button>
-    <button id="print" type="button" title="Cetak slide atau simpan PDF (P)">PDF</button>
-  </nav>
+  <div id="control-zone">
+    <nav id="controls" aria-label="Kontrol presentasi">
+      <button id="prev" type="button" aria-label="Slide sebelumnya" title="Sebelumnya (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+      <span id="counter">01 / 11</span>
+      <button id="next" type="button" aria-label="Slide berikutnya" title="Berikutnya (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+      <span class="control-divider" aria-hidden="true"></span>
+      <button id="notes-toggle" type="button" aria-label="Tampilkan Speaker Notes" aria-expanded="false" title="Speaker Notes (N)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></button>
+      <button id="fullscreen" type="button" aria-label="Layar penuh" aria-pressed="false" title="Full Slide (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button>
+      <button id="print" type="button" aria-label="Simpan PDF" title="Simpan PDF (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4M10 13h5M10 17h5"/></svg></button>
+    </nav>
+  </div>
   <script>
     (() => {
       const slides = [...document.querySelectorAll('.slide')];
