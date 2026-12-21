@@ -1,7 +1,15 @@
 ﻿@import url("/css/tokens.css");
 
-body {
+html,
+body,
+button,
+input,
+select,
+textarea {
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+body {
   color: var(--bf-ink);
   background-color: var(--bf-bg-outer);
 }
