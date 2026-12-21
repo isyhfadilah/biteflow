@@ -16,7 +16,7 @@ export function showToast(message, type = "success") {
     container = document.createElement("div");
     container.id = "toast-container";
     container.className =
-      "fixed bottom-[82px] left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-[464px] flex flex-col gap-2 pointer-events-none";
+      "fixed bottom-[82px] left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-[388px] flex flex-col gap-2 pointer-events-none";
     document.body.appendChild(container);
   }
 
