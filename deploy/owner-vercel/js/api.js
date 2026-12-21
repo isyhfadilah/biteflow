@@ -103,3 +103,28 @@ export async function apiFetch(path, options = {}) {
   }
   return data;
 }
+
+/**
+ * Smart realtime sync: fetches periodically while tab is active,
+ * pauses when tab is hidden, and runs immediately when returning to tab.
+ */
+export function startLiveSync(callback, intervalMs = 3000) {
+  let inFlight = false;
+  const tick = async () => {
+    if (document.hidden || inFlight) return;
+    inFlight = true;
+    try {
+      await callback({ silent: true });
+    } catch {
+      // Abaikan error sementara saat polling background
+    } finally {
+      inFlight = false;
+    }
+  };
+
+  const timer = setInterval(tick, intervalMs);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) tick();
+  });
+  return () => clearInterval(timer);
+}
